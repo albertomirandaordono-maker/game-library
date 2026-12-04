@@ -387,9 +387,12 @@ function priceRows(w){
   const dk = P.deku || {};
   ['es','hk','us'].forEach(r => {
     const d = dk[r]; if(!d) return;
-    (d.stores||[]).forEach(([st, v, ty]) => {
+    const PM = {NSW:/^switch$|switch 1/i, NS2:/switch 2/i, PS4:/ps4|playstation 4|ps5|playstation 5/i, PS5:/ps5|playstation 5/i};
+    (d.stores||[]).forEach(([st, v, ty, pl]) => {
+      if(pl && PM[w.p] && !PM[w.p].test(pl)) return;
+      if(pl && w.p==='NSW' && /switch 2/i.test(pl)) return;
       if(/nintendo/i.test(st) && rows.some(x => x.src==='eshop' && x.l.includes(r==='es'?'España':r==='hk'?'Hong Kong':'EE. UU.'))) return;
-      rows.push({l:`${st}${ty?' · '+ty:''} (${r.toUpperCase()})`, v, cur:d.cur, src:'deku'});
+      rows.push({l:`${st}${ty?' · '+ty:''}${pl && w.p==='PS4' ? ' · '+pl : ''} (${r.toUpperCase()})`, v, cur:d.cur, src:'deku'});
     });
     if(r==='hk' && !rows.some(x=>x.l==='eShop Hong Kong') && d.now!=null && !(d.stores||[]).length) rows.push({l:'eShop Hong Kong', v:d.now, cur:d.cur, src:'deku'});
   });

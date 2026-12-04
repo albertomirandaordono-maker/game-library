@@ -82,6 +82,7 @@ def prices_in(text):
 
 def text_segments(h):
     h = re.sub(r'(?is)<(script|style|noscript)[^>]*>.*?</\1>', ' ', h)
+    h = re.sub(r'(?i)<img[^>]*\balt=[\'"]([^\'"]+)[\'"][^>]*>', lambda m: '\n[[' + m.group(1) + ']]\n', h)
     h = re.sub(r'(?i)<br\s*/?>|</(td|tr|div|li|p|h\d|span|a|th)>', '\n', h)
     t = html.unescape(re.sub(r'<[^>]+>', ' ', h))
     return [re.sub(r'\s+', ' ', s).strip() for s in t.split('\n') if s.strip()]
@@ -103,28 +104,58 @@ def parse_item(h, region):
         out['t'] = html.unescape(re.sub(r'<[^>]+>|\s+', ' ', m.group(1))).strip()
     segs = text_segments(h)
     stores = []
-    for i, s in enumerate(segs):
-        for st in STORES:
-            if s.lower().startswith(st.lower()) and len(s) < 60:
-                j = i + 1
-                while j < min(len(segs), i + 6) and not any(segs[j].lower().startswith(x.lower()) for x in STORES) \
-                        and not re.search(r'(?i)lowest|historical|mínimo|metacritic|release', segs[j]):
-                    j += 1
-                win = ' '.join(segs[i:j])
-                ps = prices_in(win)
-                if ps:
-                    ty = 'Físico' if re.search(r'physical|físico|físico', win, re.I) else ('Digital' if re.search(r'digital|eshop|store', win, re.I) else '')
-                    stores.append([st, min(ps[:2]), ty])
-                break
+    try:
+        a = segs.index('Current prices')
+        b = next(i for i in range(a, len(segs)) if segs[i].startswith('As of') or segs[i] == 'Price history')
+    except (ValueError, StopIteration):
+        a = b = 0
+    store = plat = ty = None
+    for seg in segs[a + 1:b]:
+        if seg.startswith('[[') and seg.endswith(']]'):
+            store = seg[2:-2].strip()
+            continue
+        if re.fullmatch(r'(Switch 2|Switch|PS4|PS5|PlayStation 4|PlayStation 5|Xbox.*|Steam|PC)', seg):
+            plat = seg
+            continue
+        if seg in ('Digital', 'Physical'):
+            ty = seg
+            continue
+        ps = prices_in(seg)
+        if ps and plat:
+            st = store
+            if not st or re.search(r'(?i)logo|image', st):
+                st = ('Nintendo eShop' if 'Switch' in plat else 'PlayStation Store' if 'PS' in plat or 'PlayStation' in plat else plat) if ty == 'Digital' else 'Tienda física'
+            stores.append([st, ps[0], 'Físico' if ty == 'Physical' else 'Digital', plat] + ([ps[1]] if len(ps) > 1 and ps[1] > ps[0] else []))
+            store = None
     seen, uniq = set(), []
-    for s in stores:
-        k = (s[0], s[2])
+    for x in stores:
+        k = (x[0], x[2], x[3])
         if k not in seen:
             seen.add(k)
-            uniq.append(s)
-    out['stores'] = uniq[:8]
+            uniq.append(x)
+    out['stores'] = uniq[:10]
+    # mínimo histórico: «All time low» seguido de etiquetas (Digital/Physical) y sus precios
+    try:
+        i = segs.index('All time low')
+        labels, vals = [], []
+        for seg in segs[i + 1:i + 12]:
+            if seg in ('Digital', 'Physical'):
+                labels.append(seg)
+            elif prices_in(seg):
+                vals.append(prices_in(seg)[0])
+            elif vals:
+                break
+        lows = dict(zip(labels, vals))
+        if lows:
+            out['low'] = min(lows.values())
+            if 'Digital' in lows:
+                out['low_d'] = lows['Digital']
+            if 'Physical' in lows:
+                out['low_p'] = lows['Physical']
+    except ValueError:
+        pass
     full = '\n'.join(segs)
-    m = re.search(r'(?i)(lowest|historical low|all[- ]time low|mínimo|precio más bajo)[^\n]{0,80}\n?[^\n]{0,60}', full)
+    m = None if 'low' in out else re.search(r'(?i)(lowest|historical low|mínimo|precio más bajo)[^\n]{0,80}\n?[^\n]{0,60}', full)
     if m:
         ps = prices_in(m.group(0))
         if ps:
@@ -147,7 +178,7 @@ def parse_item(h, region):
                 break
             except ValueError:
                 pass
-    eshop = [s for s in uniq if 'eShop' in s[0] or 'PlayStation' in s[0]]
+    eshop = [s for s in uniq if s[2] == 'Digital']
     if uniq:
         out['now'] = min(s[1] for s in uniq)
     if eshop:
@@ -236,7 +267,7 @@ def update_prices(user, deku):
             time.sleep(1.5)
         if slug:
             it['slug'] = slug
-            for region in ('es', 'hk', 'us'):
+            for region in ('es', 'us'):
                 h = get(f'https://www.dekudeals.com/items/{slug}?country={region}')
                 time.sleep(1.5)
                 if not h:
