@@ -1,0 +1,32 @@
+name: Actualizar catálogo de la eShop
+
+on:
+  schedule:
+    - cron: '41 4 * * 1'   # cada lunes
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Descargar base de datos de títulos
+        run: |
+          mkdir -p tools/cache
+          curl -sSfL -o tools/cache/US.en.json https://raw.githubusercontent.com/blawar/titledb/master/US.en.json
+          curl -sSfL -o tools/cache/ES.es.json https://raw.githubusercontent.com/blawar/titledb/master/ES.es.json
+      - run: python tools/build_catalog.py tools/cache
+      - name: Guardar cambios
+        run: |
+          git config user.name "ludoteca-bot"
+          git config user.email "ludoteca-bot@users.noreply.github.com"
+          git add data/catalog.json data/games.json
+          git diff --cached --quiet || git commit -m "Catálogo de la eShop actualizado"
+          git pull --rebase
+          git push

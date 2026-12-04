@@ -1,0 +1,350 @@
+"""Actualización diaria (la ejecuta GitHub Actions, que sí tiene acceso a internet).
+
+Hace cuatro cosas y escribe el resultado en data/:
+  1. fx.json          tipos de cambio (BCE, vía frankfurter.app)
+  2. dekudeals.json   juegos de tu wishlist pública de DekuDeals (si pusiste el enlace en Ajustes)
+  3. prices.json      precios eShop oficiales (España y EE. UU.) + DekuDeals (ES, HK, US: tiendas, PS Store, mínimo histórico)
+  4. media.json       carátulas de Wikipedia para juegos sin imagen y fotos de las consolas
+
+Nada de esto es crítico: si una fuente falla, se registra en data/update_log.json y se sigue.
+"""
+import json, os, re, sys, time, html, urllib.request, urllib.parse, io, traceback
+from datetime import datetime, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+D = lambda *p: os.path.join(ROOT, 'data', *p)
+UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+WIKI_UA = 'MiLudotecaBot/1.0 (personal game library; github actions)'
+LOG = {'started': datetime.now(timezone.utc).isoformat(), 'errors': [], 'notes': []}
+
+
+def get(url, ua=UA, tries=3, as_json=False):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': ua, 'Accept-Language': 'es-ES,es;q=0.9,en;q=0.8'})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                b = r.read()
+                return json.loads(b) if as_json else b.decode('utf-8', 'replace')
+        except Exception as e:
+            if i == tries - 1:
+                LOG['errors'].append(f'{url[:120]}: {e}')
+                return None
+            time.sleep(2 + i * 3)
+
+
+def load(path, default):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def dump(path, obj):
+    with open(path, 'w') as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
+
+
+# ---------------------------------------------------------------- 1. tipos de cambio
+def update_fx():
+    d = get('https://api.frankfurter.app/latest?from=EUR&to=USD,HKD,CNY,GBP,JPY', as_json=True)
+    if d and d.get('rates'):
+        dump(D('fx.json'), {'base': 'EUR', 'date': d.get('date'), 'rates': {'EUR': 1, **d['rates']}})
+        LOG['notes'].append(f"fx {d.get('date')}")
+
+
+# ---------------------------------------------------------------- utilidades DekuDeals
+PRICE_RE = re.compile(r'(HK\$|US\$|\$|€|£|¥)\s?(\d{1,3}(?:[.,\s]\d{3})*(?:[.,]\d{1,2})?)|(\d{1,3}(?:[.\s]\d{3})*(?:,\d{1,2})?)\s?€')
+CUR = {'HK$': 'HKD', 'US$': 'USD', '$': 'USD', '€': 'EUR', '£': 'GBP', '¥': 'JPY'}
+REGION_CUR = {'es': 'EUR', 'hk': 'HKD', 'us': 'USD'}
+
+
+def num(s):
+    s = s.replace(' ', '').replace(' ', '')
+    if ',' in s and '.' in s:
+        s = s.replace('.', '').replace(',', '.') if s.rfind(',') > s.rfind('.') else s.replace(',', '')
+    elif ',' in s:
+        s = s.replace(',', '.') if len(s.split(',')[-1]) <= 2 else s.replace(',', '')
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def prices_in(text):
+    out = []
+    for m in PRICE_RE.finditer(text):
+        v = num(m.group(2) or m.group(3))
+        if v is not None:
+            out.append(v)
+    return out
+
+
+def text_segments(h):
+    h = re.sub(r'(?is)<(script|style|noscript)[^>]*>.*?</\1>', ' ', h)
+    h = re.sub(r'(?i)<br\s*/?>|</(td|tr|div|li|p|h\d|span|a|th)>', '\n', h)
+    t = html.unescape(re.sub(r'<[^>]+>', ' ', h))
+    return [re.sub(r'\s+', ' ', s).strip() for s in t.split('\n') if s.strip()]
+
+
+STORES = ['Nintendo eShop', 'PlayStation Store', 'Amazon', 'Best Buy', 'Walmart', 'Target', 'GameStop', 'GAME', 'MediaMarkt',
+          'Fnac', 'El Corte Inglés', 'Carrefour', 'Xtralife', 'Play-Asia', 'Steam', 'Xbox', 'Microsoft Store', 'Gamestop', 'Toys']
+
+
+def parse_item(h, region):
+    """Saca de una ficha de DekuDeals: precio actual, mínimo histórico, tiendas, Metacritic, HLTB, imagen y fecha."""
+    out = {'cur': REGION_CUR[region]}
+    m = re.search(r'<meta property="og:image" content="([^"]+)"', h)
+    if m:
+        out['img'] = m.group(1)
+    m = re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S)
+    if m:
+        out['t'] = html.unescape(re.sub(r'<[^>]+>|\s+', ' ', m.group(1))).strip()
+    segs = text_segments(h)
+    stores = []
+    for i, s in enumerate(segs):
+        for st in STORES:
+            if s.lower().startswith(st.lower()) and len(s) < 60:
+                j = i + 1
+                while j < min(len(segs), i + 6) and not any(segs[j].lower().startswith(x.lower()) for x in STORES) \
+                        and not re.search(r'(?i)lowest|historical|mínimo|metacritic|release', segs[j]):
+                    j += 1
+                win = ' '.join(segs[i:j])
+                ps = prices_in(win)
+                if ps:
+                    ty = 'Físico' if re.search(r'physical|físico|físico', win, re.I) else ('Digital' if re.search(r'digital|eshop|store', win, re.I) else '')
+                    stores.append([st, min(ps[:2]), ty])
+                break
+    seen, uniq = set(), []
+    for s in stores:
+        k = (s[0], s[2])
+        if k not in seen:
+            seen.add(k)
+            uniq.append(s)
+    out['stores'] = uniq[:8]
+    full = '\n'.join(segs)
+    m = re.search(r'(?i)(lowest|historical low|all[- ]time low|mínimo|precio más bajo)[^\n]{0,80}\n?[^\n]{0,60}', full)
+    if m:
+        ps = prices_in(m.group(0))
+        if ps:
+            out['low'] = min(ps)
+    if 'low' not in out:
+        m = re.search(r'(?i)"lowest_price"\s*:\s*"?([\d.]+)', h)
+        if m:
+            out['low'] = float(m.group(1))
+    m = re.search(r'(?is)metacritic[^<]{0,40}</[^>]+>\s*(?:<[^>]+>\s*)*(\d{2,3})\b', h) or re.search(r'(?i)metacritic\D{0,30}(\d{2,3})\b', full)
+    if m and 20 <= int(m.group(1)) <= 100:
+        out['mc'] = int(m.group(1))
+    m = re.search(r'(?i)main story[^\d]{0,20}(\d+(?:[.,]\d)?|\d+½)\s*h', full) or re.search(r'(?i)how long to beat[^\d]{0,60}(\d+(?:[.,]\d)?)', full)
+    if m:
+        out['hltb'] = num(m.group(1).replace('½', '.5'))
+    m = re.search(r'(?i)release date\s*:?\s*\n?\s*([A-Za-z]{3,9}\.? \d{1,2}, \d{4}|\d{4}-\d{2}-\d{2})', full)
+    if m:
+        for fmt in ('%B %d, %Y', '%b %d, %Y', '%b. %d, %Y', '%Y-%m-%d'):
+            try:
+                out['rel'] = datetime.strptime(m.group(1), fmt).strftime('%Y%m%d')
+                break
+            except ValueError:
+                pass
+    eshop = [s for s in uniq if 'eShop' in s[0] or 'PlayStation' in s[0]]
+    if uniq:
+        out['now'] = min(s[1] for s in uniq)
+    if eshop:
+        out['now_digital'] = min(s[1] for s in eshop)
+    return out
+
+
+def deku_search(title):
+    h = get('https://www.dekudeals.com/search?q=' + urllib.parse.quote(title))
+    if not h:
+        return None
+    m = re.search(r'href="/items/([a-z0-9\-]+)"', h)
+    return m.group(1) if m else None
+
+
+def deku_wishlist(url):
+    items, seen = [], set()
+    for page in range(1, 11):
+        h = get(url + ('&' if '?' in url else '?') + f'page={page}')
+        if not h:
+            break
+        found = 0
+        for m in re.finditer(r'<a[^>]+href="/items/([a-z0-9\-]+)"[^>]*>(.*?)</a>', h, re.S):
+            slug, inner = m.group(1), m.group(2)
+            if slug in seen:
+                continue
+            t = html.unescape(re.sub(r'<[^>]+>|\s+', ' ', inner)).strip()
+            alt = re.search(r'alt="([^"]+)"', inner)
+            src = re.search(r'src="([^"]+)"', inner)
+            if not t and alt:
+                t = html.unescape(alt.group(1))
+            if not t:
+                continue
+            seen.add(slug)
+            found += 1
+            items.append({'slug': slug, 't': t, 'img': src.group(1) if src else None, 'p': 'PS5' if '-ps5' in slug or 'playstation' in slug else 'NSW'})
+        if not found:
+            break
+        time.sleep(1.5)
+    return items
+
+
+# ---------------------------------------------------------------- 3. precios
+def eshop_prices(country, lang, ids):
+    out = {}
+    ids = [str(i) for i in ids if i]
+    for k in range(0, len(ids), 50):
+        d = get(f'https://api.ec.nintendo.com/v1/price?country={country}&lang={lang}&ids=' + ','.join(ids[k:k + 50]), as_json=True)
+        for p in (d or {}).get('prices', []):
+            reg = p.get('regular_price') or {}
+            dis = p.get('discount_price') or {}
+            if not reg:
+                continue
+            out[str(p['title_id'])] = {'reg': float(reg['raw_value']), 'now': float(dis.get('raw_value', reg['raw_value'])),
+                                       'cur': reg.get('currency'), 'end': dis.get('end_datetime')}
+    return out
+
+
+def update_prices(user, deku):
+    wish = list(user.get('wish', []))
+    for d in deku or []:
+        if not any(w.get('dd') == d['slug'] for w in wish):
+            wish.append({'id': 'dd:' + d['slug'], 't': d['t'], 'dd': d['slug'], 'p': d.get('p', 'NSW')})
+    prev = load(D('prices.json'), {'items': {}})
+    items = {}
+    us = eshop_prices('US', 'en', [w.get('nu') for w in wish])
+    es = eshop_prices('ES', 'es', [w.get('ne') for w in wish])
+    LOG['notes'].append(f'eshop US {len(us)} · ES {len(es)} precios')
+    debug_done = False
+    for w in wish:
+        it = {'eshop': {}, 'deku': {}}
+        if w.get('nu') and str(w['nu']) in us:
+            it['eshop']['US'] = us[str(w['nu'])]
+        if w.get('ne') and str(w['ne']) in es:
+            it['eshop']['ES'] = es[str(w['ne'])]
+        slug = w.get('dd') or (prev['items'].get(w['id'], {}).get('slug'))
+        if not slug:
+            slug = deku_search(w['t'])
+            time.sleep(1.5)
+        if slug:
+            it['slug'] = slug
+            for region in ('es', 'hk', 'us'):
+                h = get(f'https://www.dekudeals.com/items/{slug}?country={region}')
+                time.sleep(1.5)
+                if not h:
+                    continue
+                if not debug_done:
+                    # guarda un trozo de la primera ficha para poder ajustar el lector si DekuDeals cambia su web
+                    with open(D('debug_dekudeals.txt'), 'w') as f:
+                        f.write('\n'.join(text_segments(h))[:20000])
+                    debug_done = True
+                try:
+                    it['deku'][region] = parse_item(h, region)
+                except Exception as e:
+                    LOG['errors'].append(f'parse {slug} {region}: {e}')
+        # conserva el mínimo histórico observado por nosotros mismos
+        old = prev['items'].get(w['id'], {})
+        seen_low = old.get('seen_low')
+        for region, d in it['deku'].items():
+            v = d.get('now_digital') or d.get('now')
+            if v is not None:
+                e = v / (load(D('fx.json'), {}).get('rates', {}).get(d['cur'], 1) or 1)
+                seen_low = min(seen_low, e) if seen_low else e
+        for r, e in it['eshop'].items():
+            v = e['now'] / (load(D('fx.json'), {}).get('rates', {}).get(e['cur'], 1) or 1)
+            seen_low = min(seen_low, v) if seen_low else v
+        if seen_low:
+            it['seen_low'] = round(seen_low, 2)
+        items[w['id']] = it
+    dump(D('prices.json'), {'updated': datetime.now(timezone.utc).isoformat(), 'items': items})
+    LOG['notes'].append(f'precios de {len(items)} juegos')
+
+
+# ---------------------------------------------------------------- 4. imágenes
+CONSOLE_ARTICLES = {
+    'NES': 'Nintendo Entertainment System', 'GB': 'Game Boy', 'GBC': 'Game Boy Color', 'DOS': 'IBM Personal Computer',
+    'SNES': 'Super Nintendo Entertainment System', 'N64': 'Nintendo 64', 'WIN': 'Windows 98', 'PS2': 'PlayStation 2',
+    'PSP': 'PlayStation Portable', 'DS': 'Nintendo DS', 'WII': 'Wii', 'WIIU': 'Wii U', 'PS4': 'PlayStation 4',
+    'NSW': 'Nintendo Switch', 'NS2': 'Nintendo Switch 2', 'PS5': 'PlayStation 5'}
+WIKI = 'https://en.wikipedia.org/w/api.php?format=json&action=query&prop=pageimages&piprop=thumbnail&pithumbsize=640&redirects=1&'
+
+
+def wiki_thumb(title=None, search=None):
+    q = ('titles=' + urllib.parse.quote(title)) if title else ('generator=search&gsrlimit=1&gsrsearch=' + urllib.parse.quote(search))
+    d = get(WIKI + q, ua=WIKI_UA, as_json=True)
+    for p in ((d or {}).get('query') or {}).get('pages', {}).values():
+        t = p.get('thumbnail')
+        if t:
+            return t['source']
+    return None
+
+
+def save_img(url, path, w):
+    try:
+        from PIL import Image
+        req = urllib.request.Request(url, headers={'User-Agent': WIKI_UA})
+        b = urllib.request.urlopen(req, timeout=30).read()
+        im = Image.open(io.BytesIO(b))
+        im = im.convert('RGBA' if path.endswith('.png') else 'RGB')
+        if im.width > w:
+            im = im.resize((w, round(im.height * w / im.width)))
+        im.save(os.path.join(ROOT, path), quality=82)
+        return True
+    except Exception as e:
+        LOG['errors'].append(f'img {url[:80]}: {e}')
+        return False
+
+
+def update_media(user):
+    media = load(D('media.json'), {'wk': {}, 'cons': {}})
+    os.makedirs(os.path.join(ROOT, 'consoles'), exist_ok=True)
+    for p, art in CONSOLE_ARTICLES.items():
+        if p in media['cons']:
+            continue
+        u = wiki_thumb(title=art)
+        if u and save_img(u, f'consoles/{p}.png', 420):
+            media['cons'][p] = f'consoles/{p}.png'
+        time.sleep(.5)
+    games = load(D('games.json'), [])
+    todo = [('L%d' % g['i'], g['t'], g['p']) for g in games if not g.get('c') and not (g.get('sw') or {}).get('ic')]
+    todo += [('U' + g['id'], g['t'], g['p']) for g in user.get('lib', []) if not g.get('img')]
+    n = 0
+    for k, t, p in todo:
+        if k in media['wk'] or n >= 60:
+            continue
+        u = wiki_thumb(search=f'{t} video game')
+        if u and save_img(u, f'covers/wk_{k}.jpg', 360):
+            media['wk'][k] = f'covers/wk_{k}.jpg'
+            n += 1
+        time.sleep(.5)
+    dump(D('media.json'), media)
+    LOG['notes'].append(f"consolas {len(media['cons'])} · carátulas Wikipedia {len(media['wk'])}")
+
+
+def main():
+    user = load(D('user.json'), {})
+    for step, fn in (('fx', update_fx), ('media', lambda: update_media(user))):
+        try:
+            fn()
+        except Exception:
+            LOG['errors'].append(step + ': ' + traceback.format_exc()[-400:])
+    deku = []
+    url = (user.get('cfg') or {}).get('dd')
+    if url and 'dekudeals.com' in url:
+        try:
+            deku = deku_wishlist(url.split('#')[0])
+            dump(D('dekudeals.json'), {'updated': datetime.now(timezone.utc).isoformat(), 'url': url, 'items': deku})
+            LOG['notes'].append(f'wishlist DekuDeals: {len(deku)} juegos')
+        except Exception:
+            LOG['errors'].append('deku wishlist: ' + traceback.format_exc()[-400:])
+    try:
+        update_prices(user, deku)
+    except Exception:
+        LOG['errors'].append('prices: ' + traceback.format_exc()[-400:])
+    LOG['finished'] = datetime.now(timezone.utc).isoformat()
+    dump(D('update_log.json'), LOG)
+    print(json.dumps(LOG, ensure_ascii=False, indent=1))
+
+
+if __name__ == '__main__':
+    main()

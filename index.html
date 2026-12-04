@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mi Ludoteca">
+<title>Mi Ludoteca</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-tab="timeline">
+
+<!-- 1 · LÍNEA DEL TIEMPO -->
+<section id="v-timeline" class="view" aria-label="Línea del tiempo">
+  <div id="tl"></div>
+  <nav id="rail" aria-label="Años"></nav>
+</section>
+
+<!-- 2 · BIBLIOTECA -->
+<section id="v-library" class="view" aria-label="Biblioteca" hidden>
+  <header class="top">
+    <h1>Biblioteca</h1>
+    <div class="seg" role="tablist" aria-label="Vista">
+      <button data-lv="grid" aria-pressed="true">Colección</button>
+      <button data-lv="rank" aria-pressed="false">Mi ranking</button>
+    </div>
+    <div class="searchrow">
+      <input type="search" id="lq" placeholder="Buscar en tu biblioteca" aria-label="Buscar juego">
+      <select id="lsort" aria-label="Ordenar">
+        <option value="mine">Mi nota</option>
+        <option value="mc">Metacritic</option>
+        <option value="h">Duración (HLTB)</option>
+        <option value="y">Año</option>
+        <option value="t">Título</option>
+      </select>
+    </div>
+    <div class="chips" id="lplat" aria-label="Sistema"></div>
+    <div class="chips" id="lgen" aria-label="Género"></div>
+    <div class="chips" id="lst" aria-label="Estado"></div>
+  </header>
+  <p class="count" id="lcount"></p>
+  <div id="lgrid" class="lgrid"></div>
+</section>
+
+<!-- 3 · PRÓXIMOS -->
+<section id="v-wish" class="view" aria-label="Próximos juegos" hidden>
+  <header class="top">
+    <h1>Próximos</h1>
+    <div class="seg" role="tablist" aria-label="Vista">
+      <button data-wv="list" aria-pressed="true">Wishlist</button>
+      <button data-wv="lists" aria-pressed="false">Listas y presupuesto</button>
+    </div>
+    <div class="actions">
+      <button class="btn" id="addGame">＋ Añadir juego</button>
+      <button class="btn ghost" id="pasteList">Pegar lista</button>
+    </div>
+    <div class="searchrow" id="wctl">
+      <select id="wsort" aria-label="Ordenar">
+        <option value="score">Mejor compra ahora</option>
+        <option value="interest">Mis ganas</option>
+        <option value="price">Precio más bajo</option>
+        <option value="mc">Metacritic</option>
+        <option value="h">Más cortos</option>
+        <option value="date">Fecha de salida</option>
+      </select>
+      <select id="wplat" aria-label="Sistema"><option value="">Todos los sistemas</option></select>
+    </div>
+    <p class="note" id="pupd"></p>
+  </header>
+  <div id="wbody"></div>
+</section>
+
+<!-- Ajustes -->
+<section id="v-settings" class="view" aria-label="Ajustes" hidden>
+  <header class="top"><h1>Ajustes</h1></header>
+  <div id="sbody" class="sbody"></div>
+</section>
+
+<nav id="tabs" aria-label="Secciones">
+  <button data-tab="timeline" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M7 8v8M12 6v12M17 9v6"/></svg><span>Mi historia</span></button>
+  <button data-tab="library"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><path d="M16.5 5.2l3.8 14.4"/></svg><span>Biblioteca</span></button>
+  <button data-tab="wish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.5 11h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Próximos</span></button>
+  <button data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span>Ajustes</span></button>
+</nav>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="scrim" data-close></div>
+  <article class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="x" data-close aria-label="Cerrar">✕</button>
+    <div id="sheetBody"></div>
+  </article>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
