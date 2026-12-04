@@ -1,39 +1,10 @@
 [
 {
-"k": "L82",
-"t": "Killer Instinct",
-"p": "Super Nintendo Entertainment System",
-"q": [
-"killer instinct"
-],
-"max": 10
-},
-{
 "k": "L141",
-"t": "Counter-Strike",
-"p": "Windows",
-"q": [
-"counter strike"
-],
-"max": 10
-},
-{
-"k": "L1",
-"t": "Solomon's Club",
-"p": "Nintendo Game Boy",
-"q": [
-"solomon"
-],
-"max": 8
+"wiki": "Counter-Strike (video game)"
 },
 {
 "k": "L121",
-"t": "Dr. Kawashima's Brain Training",
-"p": "Nintendo Wii U",
-"q": [
-"brain",
-"kawashima"
-],
-"max": 8
+"wiki": "Brain Age: Train Your Brain in Minutes a Day!"
 }
 ]
