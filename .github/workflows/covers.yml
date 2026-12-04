@@ -1,0 +1,28 @@
+name: Buscar portadas (LaunchBox)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python tools/cover_candidates.py
+      - name: Subir candidatas a la rama cover-candidates
+        run: |
+          git config user.name "ludoteca-bot"
+          git config user.email "ludoteca-bot@users.noreply.github.com"
+          git checkout --orphan cover-candidates
+          git rm -rq --cached .
+          git add candidates
+          git commit -qm "Portadas candidatas"
+          git push -f origin cover-candidates
