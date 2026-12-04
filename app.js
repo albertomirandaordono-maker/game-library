@@ -56,7 +56,7 @@ let DEKU = null;       // juegos importados de tu wishlist de DekuDeals
 let CATALOG = null;    // buscador de la eShop (se carga al buscar)
 let S = blank();
 
-function blank(){ return {v:1, ts:0, sc:{}, wish:[], lists:[], lib:[], crit:{...DEF_CRIT}, cfg:{dd:'', hide:[]}}; }
+function blank(){ return {v:1, ts:0, sc:{}, blo:[], wish:[], lists:[], lib:[], crit:{...DEF_CRIT}, cfg:{dd:'', hide:[]}}; }
 function load(){ const s=lsGet('gl-state',null); if(s && s.v===1){ S={...blank(),...s}; S.crit={...DEF_CRIT,...(s.crit||{})}; S.cfg={...blank().cfg,...(s.cfg||{})}; } }
 let saveT;
 function save(){ S.ts=Date.now(); lsSet('gl-state', S); clearTimeout(saveT); if(gh().token) saveT=setTimeout(()=>ghSave(true), 4000); }
@@ -91,7 +91,7 @@ function ostBox(g){
   return `<div class="box ost"><h4><span>Banda sonora</span>${auto?`<span class="note">${esc(auto.n)}</span>`:''}</h4>
     ${sp ? spEmbed(sp) : NINP.has(g.p)
       ? `<p class="note">Nintendo no suele publicar su música en Spotify: búscala en la app <b>Nintendo Music</b>.</p>`
-      : `<p class="note">No la he encontrado en Spotify.</p>`}
+      : `<p class="note">${(MUSIC.miss||{})[g.k] ? 'No la he encontrado en Spotify.' : 'Aún no la he buscado en Spotify: la búsqueda automática va por partes cada día.'}</p>`}
     <details><summary>${sp?'¿No es esta? Cámbiala':'Poner un enlace de Spotify'}</summary>
       <label class="field">Enlace de un álbum, playlist o canción de Spotify<input id="spIn" inputmode="url" placeholder="https://open.spotify.com/album/…" value="${(S.sc[g.k]||{}).sp && (S.sc[g.k]||{}).sp!=='none' ? 'https://open.spotify.com/'+esc(S.sc[g.k].sp) : ''}"></label>
       <div class="actions"><button class="btn sm" id="spSave">Guardar</button>${sp?`<button class="btn sm ghost" id="spNone">No tiene banda sonora</button>`:''}${(S.sc[g.k]||{}).sp?`<button class="btn sm ghost" id="spAuto">Volver a la automática</button>`:''}
@@ -110,18 +110,86 @@ function bannerOf(g){
   if(g.bn) return g.bn;
   const i = imgOf(g); return i ? i.src : '';
 }
+const isBl = k => { const s = S.sc[k]; return !!(s && s.st==='back' && s.bl); };
 function myScore(k){
-  const s = S.sc[k]; if(!s) return null;
+  const s = S.sc[k]; if(!s || isBl(k)) return null;
   if(typeof s.q === 'number') return s.q;
   const vals = CATS.map(([c]) => s[c]).filter(v => typeof v === 'number');
   if(!vals.length) return null;
   return Math.round(vals.reduce((a,b)=>a+b,0) / vals.length * 5);
 }
+// Colores de tu nota: 95+ verde oscuro · 90-94 verde · 85-89 naranja · 80-84 amarillo · 70-79 gris · <70 rojo
 function tier(v){
   if(v==null) return null;
-  return v>=90?['Obra maestra','#ffd23f']:v>=80?['Imprescindible','#6bd88a']:v>=70?['Muy bueno','#9be38a']:v>=60?['Bueno','#cfe08a']:v>=50?['Pasable','#ffb36b']:['Flojo','#ff8a7a'];
+  return v>=95?['Obra maestra','#1d6b3a','#fff']:v>=90?['Imprescindible','#3fb760','#0b2a14']:v>=85?['Muy bueno','#f08c2e','#2a1400']
+    :v>=80?['Bueno','#f2c94c','#2a2100']:v>=70?['Correcto','#9aa0a6','#16181a']:['Flojo','#d93b30','#fff'];
 }
+const tierStyle = v => { const t = tier(v); return t ? `background:${t[1]};color:${t[2]}` : ''; };
 function phHTML(g){ return `<div class="ph" style="--c:${pc(g.p)}"><em>${esc(pn(g.p))}</em><span>${esc(g.t)}</span></div>`; }
+
+/* ================= Backlog ================= */
+let BLP = '';   // plataforma elegida
+function blList(){
+  const ks = libAll().filter(g => isBl(g.k)).map(g => g.k);
+  const order = S.blo.filter(k => ks.includes(k));
+  ks.forEach(k => { if(!order.includes(k)) order.push(k); });
+  if(order.join() !== S.blo.join()) S.blo = order;
+  return order.map(findGame);
+}
+function renderBacklog(){
+  const all = blList();
+  const cp = {}; all.forEach(g => cp[g.p] = (cp[g.p]||0)+1);
+  if(BLP && !cp[BLP]) BLP = '';
+  $('#blplat').innerHTML = `<button class="chip" data-bp="" aria-pressed="${!BLP}">Todas <small>${all.length}</small></button>` +
+    PORDER.filter(p => cp[p]).map(p => `<button class="chip" data-bp="${p}" aria-pressed="${BLP===p}"><i style="--c:${pc(p)}"></i>${esc(pn(p))} <small>${cp[p]}</small></button>`).join('');
+  const list = all.filter(g => !BLP || g.p===BLP);
+  const hrs = list.reduce((a,g) => a + (g.h||0), 0);
+  $('#blcount').textContent = list.length ? `${list.length} juego${list.length===1?'':'s'}${hrs?` · unas ${hrs} h de juego`:''} · arrastra ⠿ para ordenar` : '';
+  $('#blist').innerHTML = list.length ? list.map((g,i) => { const im = imgOf(g);
+    return `<li data-k="${g.k}"><span class="pos">${i+1}</span><div class="im">${frameHTML(g, im)}</div>
+      <div class="bt"><h3>${esc(g.t)}</h3><div class="meta"><span class="pl" style="--c:${pc(g.p)}">${esc(pn(g.p))}</span>${g.h?`<span>⏱ ${g.h} h</span>`:''}${g.m?`<span class="mc" style="background:${mcCol(g.m)}">${g.m}</span>`:''}</div></div>
+      <span class="hdl" aria-label="Arrastrar para ordenar">⠿</span></li>`; }).join('')
+    : `<p class="empty">Tu backlog está vacío.<br>Abre un juego en la Biblioteca, ponle el estado <b>Pendiente</b> y activa <b>En mi backlog</b>.</p>`;
+}
+$('#blplat').addEventListener('click', e => { const c = e.target.closest('[data-bp]'); if(c){ BLP = c.dataset.bp; renderBacklog(); } });
+$('#blist').addEventListener('click', e => { if(e.target.closest('.hdl')) return; const li = e.target.closest('li[data-k]'); if(li) openGame(li.dataset.k); });
+// Arrastrar y soltar (dedo o ratón) desde el asa ⠿
+(() => {
+  let li = null, startY = 0, raf = 0, lastY = 0;
+  const gap = 10;
+  const step = () => {
+    if(!li) return;
+    const edge = 90, vh = innerHeight; let d = 0;
+    if(lastY < edge) d = -Math.ceil((edge-lastY)/6); else if(lastY > vh - edge - 80) d = Math.ceil((lastY-(vh-edge-80))/6);
+    if(d){ const y0 = scrollY; scrollBy(0, d); startY -= (scrollY - y0); move(lastY); }
+    raf = requestAnimationFrame(step);
+  };
+  function move(y){
+    let dy = y - startY;
+    const prev = li.previousElementSibling, next = li.nextElementSibling;
+    if(prev && dy < -(prev.offsetHeight/2 + gap)){ li.parentNode.insertBefore(li, prev); startY -= prev.offsetHeight + gap; dy = y - startY; }
+    else if(next && dy > next.offsetHeight/2 + gap){ li.parentNode.insertBefore(next, li); startY += next.offsetHeight + gap; dy = y - startY; }
+    li.style.transform = `translateY(${dy}px)`;
+  }
+  $('#blist').addEventListener('pointerdown', e => {
+    const h = e.target.closest('.hdl'); if(!h) return;
+    e.preventDefault(); li = h.closest('li'); startY = lastY = e.clientY;
+    li.classList.add('drag'); h.setPointerCapture(e.pointerId);
+    if(navigator.vibrate) navigator.vibrate(10);
+    raf = requestAnimationFrame(step);
+  });
+  $('#blist').addEventListener('pointermove', e => { if(!li) return; lastY = e.clientY; move(e.clientY); });
+  const end = () => {
+    if(!li) return; cancelAnimationFrame(raf);
+    li.style.transform = ''; li.classList.remove('drag'); li = null;
+    const vis = $$('#blist li[data-k]').map(x => x.dataset.k);
+    const slots = S.blo.map((k,i) => vis.includes(k) ? i : -1).filter(i => i >= 0);
+    slots.forEach((slot, j) => S.blo[slot] = vis[j]);
+    save(); $$('#blist .pos').forEach((p,i) => p.textContent = i+1);
+  };
+  $('#blist').addEventListener('pointerup', end);
+  $('#blist').addEventListener('pointercancel', end);
+})();
 
 /* ================= Navegación ================= */
 let curTab = 'timeline';
@@ -132,6 +200,7 @@ function setTab(t){
   $$('#tabs button').forEach(b => { if(b.dataset.tab===t) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   if(t==='timeline'){ requestAnimationFrame(()=>{ layoutTL(); onScroll(); }); }
   if(t==='library') renderLib();
+  if(t==='backlog') renderBacklog();
   if(t==='wish') renderWish();
   if(t==='settings') renderSettings();
   lsSet('gl-tab', t);
@@ -193,7 +262,7 @@ function tileHTML(g, star){
   const im = imgOf(g); const ms = myScore(g.k);
   return `<button class="tile${star?' star':''}" data-k="${g.k}" style="--ar:${im?im.ar:.72}" aria-label="${esc(g.t)}">
     <div class="im">${im?`<img data-src="${esc(im.src)}" alt="">`:phHTML(g)}</div>
-    ${ms!=null?`<span class="badge">${ms}</span>`:''}
+    ${ms!=null?`<span class="badge" style="${tierStyle(ms)}">${ms}</span>`:''}
     <div class="cap">${esc(g.t)}</div></button>`;
 }
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; [a[i],a[j]]=[a[j],a[i]]; } return a; }
@@ -301,7 +370,7 @@ function buildLibFilters(){
   $('#lst').innerHTML = `<button class="chip" data-f="st" data-v="rated" aria-pressed="false">★ Con mi nota</button><button class="chip" data-f="st" data-v="unrated" aria-pressed="false">Sin puntuar</button>` + Object.entries(STATUS).map(([k,v]) => `<button class="chip" data-f="st" data-v="${k}" aria-pressed="false">${esc(v)}</button>`).join('');
   syncChips();
 }
-function syncChips(){ $$('#v-library .chip').forEach(b => b.setAttribute('aria-pressed', LF[b.dataset.f].has(b.dataset.v))); }
+function syncChips(){ $$('#v-library .chip').forEach(b => b.setAttribute('aria-pressed', LF[b.dataset.f].has(b.dataset.v))); syncFiltBtn(); }
 $('#v-library').addEventListener('click', e => {
   const c = e.target.closest('.chip');
   if(c){ const set = LF[c.dataset.f]; set.has(c.dataset.v) ? set.delete(c.dataset.v) : set.add(c.dataset.v); syncChips(); return renderLib(); }
@@ -309,6 +378,12 @@ $('#v-library').addEventListener('click', e => {
   if(sg){ LF.view = sg.dataset.lv; $$('[data-lv]').forEach(b=>b.setAttribute('aria-pressed', b===sg)); return renderLib(); }
   const g = e.target.closest('[data-k]'); if(g) openGame(g.dataset.k);
 });
+function syncFiltBtn(){
+  const open = lsGet('gl-lfilt', false), n = LF.plat.size + LF.gen.size + LF.st.size;
+  $('#lfilt').hidden = !open; $('#lfbtn').setAttribute('aria-expanded', open);
+  $('#lfbtn').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtros${n?` <b>${n}</b>`:''}`;
+}
+$('#lfbtn').addEventListener('click', () => { lsSet('gl-lfilt', !lsGet('gl-lfilt', false)); syncFiltBtn(); });
 $('#lq').addEventListener('input', e => { LF.q = norm(e.target.value); renderLib(); });
 $('#lsort').addEventListener('change', e => { LF.sort = e.target.value; renderLib(); });
 
@@ -339,7 +414,7 @@ function renderLib(){
     $('#lgrid').innerHTML = r.length ? `<ol class="rank">${r.map((g,i)=>{ const im=imgOf(g), ms=myScore(g.k), t=tier(ms);
       return `<li data-k="${g.k}"><span class="pos">${i+1}</span><div class="im">${frameHTML(g, im)}</div>
         <div><h3>${esc(g.t)}</h3><div class="meta"><span class="pl" style="--c:${pc(g.p)}">${esc(pn(g.p))}</span>${g.g?`<span>${esc(GEN[g.g])}</span>`:''}${g.m?`<span>MC ${g.m}</span>`:''}</div>
-        <div class="meta"><span class="tier" style="background:${t[1]}">${t[0]}</span></div></div><span class="big">${ms}</span></li>`; }).join('')}</ol>`
+        <div class="meta"><span class="tier" style="background:${t[1]};color:${t[2]}">${t[0]}</span></div></div><span class="big" style="${tierStyle(ms)}">${ms}</span></li>`; }).join('')}</ol>`
       : `<p class="empty">Aún no has puntuado ningún juego con estos filtros.<br>Abre cualquier juego y ponle tu nota estilo SwitchUp: Historia, Jugabilidad, Sonido, Gráficos y Valor, cada una sobre 20.</p>`;
     return;
   }
@@ -347,7 +422,7 @@ function renderLib(){
   $('#lgrid').className = 'lgrid';
   $('#lgrid').innerHTML = list.length ? list.map(g => {
     const im = imgOf(g), ms = myScore(g.k), st = (S.sc[g.k]||{}).st;
-    return `<button class="gc" data-k="${g.k}"><div class="im">${frameHTML(g, im, `${st?`<span class="st">${esc(STATUS[st])}</span>`:''}${ms!=null?`<span class="score">${ms}</span>`:''}`)}</div>
+    return `<button class="gc" data-k="${g.k}"><div class="im">${frameHTML(g, im, `${st?`<span class="st">${esc(STATUS[st])}</span>`:''}${ms!=null?`<span class="score" style="${tierStyle(ms)}">${ms}</span>`:''}`)}</div>
       <h3>${esc(g.t)}</h3><div class="meta"><span class="pl" style="--c:${pc(g.p)}">${esc(pn(g.p))}</span><span>${g.y}</span>
       ${g.m?`<span class="mc" style="background:${mcCol(g.m)}">${g.m}</span>`:''}${g.h?`<span>⏱ ${g.h} h</span>`:''}</div></button>`;
   }).join('') : `<p class="empty">Ningún juego coincide con los filtros.</p>`;
@@ -381,7 +456,7 @@ function openGame(k){
   const ms = myScore(k), t = tier(ms);
   const shots = (g.sw && g.sw.ss || []).map(h => CDN+h);
   const head = bn ? `<div class="dh" style="background-image:url('${CDN+bn}')"></div>`
-    : `<div class="dh blur">${im?`<div class="bgb" style="background-image:url('${esc(im.src)}')"></div><div class="cov"><img src="${esc(im.src)}" alt=""></div>`:''}</div>`;
+    : `<div class="dh blur">${im?`<div class="bgb" style="background-image:url('${esc(im.src)}')"></div><div class="cov${im.ar>=1?' wide':''}" style="--ar:${im.ar}"><img src="${esc(im.src)}" alt="" onload="__fr(this)"></div>`:''}</div>`;
   const q = encodeURIComponent(g.t);
   openSheet(`${head}<div class="db">
     <h2 id="sheetTitle">${esc(g.t)}</h2>
@@ -391,32 +466,41 @@ function openGame(k){
     ${g.s?`<p class="s">${esc(g.s)}</p>`:''}
     ${shots.length?`<div class="shots">${shots.map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join('')}</div>`:''}
     ${ostBox(g)}
-    <div class="box" id="scorebox"><h4><span>Mi nota · sistema SwitchUp</span><span class="tot" id="tot">${ms??'—'}</span></h4>
-      <div id="tierline" style="margin:-4px 0 8px">${t?`<span class="tier" style="background:${t[1]}">${t[0]}</span>`:'<span class="note">Mueve los deslizadores: cada categoría vale hasta 20 puntos.</span>'}</div>
+    ${isBl(k)?`<div class="box"><h4>Mi nota</h4><p class="note" style="margin:0">Está en tu <b>backlog</b>: lo puntuarás cuando lo juegues. Cambia su estado para poder ponerle nota.</p></div>`:`<div class="box" id="scorebox"><h4><span>Mi nota · sistema SwitchUp</span><span class="tot" id="tot">${ms??'—'}</span></h4>
+      <div id="tierline" style="margin:-4px 0 8px">${t?`<span class="tier" style="background:${t[1]};color:${t[2]}">${t[0]}</span>`:'<span class="note">Mueve los deslizadores: cada categoría vale hasta 20 puntos.</span>'}</div>
       ${CATS.map(([c,l]) => `<label class="sl"><span>${l}</span><input type="range" min="0" max="20" step="1" data-c="${c}" value="${sc[c]??10}"><output>${sc[c]??'–'}</output></label>`).join('')}
-      <div class="actions" style="margin:8px 0 0"><button class="btn sm ghost" id="clrScore">Borrar nota</button></div></div>
+      <div class="actions" style="margin:8px 0 0"><button class="btn sm ghost" id="clrScore">Borrar nota</button></div></div>`}
     <div class="box"><h4>Estado</h4><div class="pillset" id="stset">${Object.entries(STATUS).map(([s,l])=>`<button data-s="${s}" aria-pressed="${sc.st===s}">${esc(l)}</button>`).join('')}</div>
+      ${sc.st==='back'?`<button class="bltog" id="blT" aria-pressed="${!!sc.bl}"><span class="sw"></span><span><b>En mi backlog</b><small>Aparece en la pestaña Backlog y no se puntúa</small></span></button>`:''}
       <label class="field">Mis notas<textarea id="gnote" placeholder="Qué te pareció, con quién lo jugaste, recuerdos…">${esc(sc.n||'')}</textarea></label></div>
     <div class="links"><a href="https://www.youtube.com/results?search_query=${encodeURIComponent('SwitchUp review '+g.t)}" target="_blank" rel="noopener">▶ Review de SwitchUp</a>
       <a href="https://www.metacritic.com/search/${q}/" target="_blank" rel="noopener">Metacritic</a>
       <a href="https://howlongtobeat.com/?q=${q}" target="_blank" rel="noopener">HowLongToBeat</a></div>
     ${k[0]==='U'?`<div class="actions" style="margin-top:16px"><button class="btn ghost" id="delLib">Quitar de la biblioteca</button></div>`:''}
-  </div>`, () => { if(curTab==='library') renderLib(); });
+  </div>`, () => { if(curTab==='library') renderLib(); if(curTab==='backlog') renderBacklog(); });
 
   bindOst(k);
+  const reopen = () => { const y = $('.panel').scrollTop; openSheet.cb = null; openGame(k); $('.panel').scrollTop = y; };
+  $('#stset').onclick = e => { const b=e.target.closest('button'); if(!b) return; const cur=S.sc[k]=S.sc[k]||{};
+    cur.st = cur.st===b.dataset.s ? undefined : b.dataset.s;
+    if(cur.st!=='back' && cur.bl){ delete cur.bl; S.blo = S.blo.filter(x => x!==k); }
+    save(); reopen(); };
+  const bt = $('#blT'); if(bt) bt.onclick = () => { const cur=S.sc[k];
+    if(cur.bl){ delete cur.bl; S.blo = S.blo.filter(x => x!==k); toast('Quitado del backlog'); }
+    else { cur.bl = true; S.blo = S.blo.filter(x => x!==k).concat(k); toast('Añadido al final de tu backlog'); }
+    save(); reopen(); };
   const box = $('#scorebox');
-  box.addEventListener('input', e => {
+  if(box) box.addEventListener('input', e => {
     const r = e.target.closest('input[type=range]'); if(!r) return;
     const cur = S.sc[k] = S.sc[k] || {};
     CATS.forEach(([c]) => { if(typeof cur[c] !== 'number'){ cur[c] = +$(`input[data-c="${c}"]`, box).value; } });
     cur[r.dataset.c] = +r.value; delete cur.q;
     $$('input[type=range]', box).forEach(i => i.nextElementSibling.textContent = cur[i.dataset.c]);
     const v = myScore(k), tt = tier(v);
-    $('#tot').textContent = v; $('#tierline').innerHTML = `<span class="tier" style="background:${tt[1]}">${tt[0]}</span>`;
+    $('#tot').textContent = v; $('#tierline').innerHTML = `<span class="tier" style="background:${tt[1]};color:${tt[2]}">${tt[0]}</span>`;
     save();
   });
-  $('#clrScore').onclick = () => { const cur=S.sc[k]; if(cur){ CATS.forEach(([c])=>delete cur[c]); delete cur.q; } save(); closeSheet(); openGame(k); };
-  $('#stset').onclick = e => { const b=e.target.closest('button'); if(!b) return; const cur=S.sc[k]=S.sc[k]||{}; cur.st = cur.st===b.dataset.s ? undefined : b.dataset.s; $$('#stset button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.s===cur.st)); save(); };
+  if(box) $('#clrScore').onclick = () => { const cur=S.sc[k]; if(cur){ CATS.forEach(([c])=>delete cur[c]); delete cur.q; } save(); closeSheet(); openGame(k); };
   $('#gnote').oninput = e => { (S.sc[k]=S.sc[k]||{}).n = e.target.value; save(); };
   const del = $('#delLib'); if(del) del.onclick = () => { if(!confirm('¿Quitar este juego de tu biblioteca?')) return; S.lib = S.lib.filter(x => 'U'+x.id !== k); delete S.sc[k]; save(); closeSheet(); rebuildAll(); };
 }

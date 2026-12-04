@@ -43,13 +43,26 @@
         <option value="y">Año</option>
         <option value="t">Título</option>
       </select>
+      <button class="fbtn" id="lfbtn" aria-expanded="false" aria-controls="lfilt">Filtros</button>
     </div>
-    <div class="chips" id="lplat" aria-label="Sistema"></div>
-    <div class="chips" id="lgen" aria-label="Género"></div>
-    <div class="chips" id="lst" aria-label="Estado"></div>
+    <div id="lfilt" hidden>
+      <div class="chips" id="lplat" aria-label="Sistema"></div>
+      <div class="chips" id="lgen" aria-label="Género"></div>
+      <div class="chips" id="lst" aria-label="Estado"></div>
+    </div>
   </header>
   <p class="count" id="lcount"></p>
   <div id="lgrid" class="lgrid"></div>
+</section>
+
+<!-- BACKLOG -->
+<section id="v-backlog" class="view" aria-label="Backlog" hidden>
+  <header class="top">
+    <h1>Backlog</h1>
+    <div class="chips" id="blplat" aria-label="Plataforma"></div>
+    <p class="count" id="blcount" style="margin:4px 0 0"></p>
+  </header>
+  <ol id="blist" class="rank bl"></ol>
 </section>
 
 <!-- 3 · PRÓXIMOS -->
@@ -89,6 +102,7 @@
 <nav id="tabs" aria-label="Secciones">
   <button data-tab="timeline" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M7 8v8M12 6v12M17 9v6"/></svg><span>Mi historia</span></button>
   <button data-tab="library"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><path d="M16.5 5.2l3.8 14.4"/></svg><span>Biblioteca</span></button>
+  <button data-tab="backlog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5.5l1 1 1.8-2M4 11.5l1 1 1.8-2"/><circle cx="5" cy="18" r="1"/></svg><span>Backlog</span></button>
   <button data-tab="wish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.5 11h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Próximos</span></button>
   <button data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span>Ajustes</span></button>
 </nav>

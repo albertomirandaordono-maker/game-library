@@ -25,7 +25,7 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 
 /* ---------- Barra de pestañas ---------- */
-#tabs{position:fixed;z-index:40;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);
+#tabs{position:fixed;z-index:40;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);
   height:calc(var(--tabh) + var(--safe));padding-bottom:var(--safe);
   background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);
   border-top:1px solid var(--line)}
@@ -212,9 +212,10 @@ body[data-tab=timeline] #tabs button[aria-current=page]{color:#fff}
 .dh{position:relative;aspect-ratio:16/9;background:#111 center/cover no-repeat;display:flex;align-items:flex-end}
 .dh.blur{background:#111}
 .dh .bgb{position:absolute;inset:0;background:center/cover no-repeat;filter:blur(20px) brightness(.5);transform:scale(1.2)}
-.dh .cov{position:relative;height:82%;aspect-ratio:3/4;margin:0 auto 6%;border-radius:10px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.6)}
-.dh .cov img{width:100%;height:100%;object-fit:cover}
-.dh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,var(--bg));pointer-events:none}
+.dh .cov{position:relative;z-index:2;height:84%;aspect-ratio:var(--ar,.72);max-width:86%;margin:0 auto 5%;border-radius:10px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.dh .cov.wide{height:auto;width:86%}
+.dh .cov img{display:block;width:100%;height:100%;object-fit:cover}
+.dh::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 70%,var(--bg));pointer-events:none}
 .db{padding:0 18px}
 .db h2{font-size:26px;line-height:1.15;margin:4px 0 8px;letter-spacing:-.01em}
 .db p.s{color:var(--mute);margin:8px 0 14px}
@@ -263,3 +264,29 @@ body{font-synthesis-weight:none}
 .ost details summary{cursor:pointer;font-size:13px;color:var(--mute);margin-top:4px}
 .ostb{display:block;margin:10px 0 0 auto;border:0;border-radius:999px;padding:6px 12px;font:700 12px var(--sans);color:#fff;background:#1db954;
   box-shadow:0 4px 14px rgba(29,185,84,.35)}
+/* Filtros plegables */
+.fbtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px;font:600 15px var(--sans);color:inherit}
+.fbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.fbtn b{background:var(--acc);color:#fff;border-radius:999px;font-size:12px;padding:1px 7px}
+.fbtn[aria-expanded=true]{background:var(--ink,#111);color:var(--bg);border-color:transparent}
+.searchrow select{min-width:0}
+/* Notas con color */
+.score,.tile .badge,.rank .big{font-weight:700}
+.rank .big{border-radius:10px;padding:6px 8px;min-width:44px;text-align:center}
+/* Interruptor de backlog */
+.bltog{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 4px;border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:10px 12px;text-align:left;color:inherit;font:inherit}
+.bltog .sw{flex:none;width:44px;height:26px;border-radius:999px;background:#c7c7cc;position:relative;transition:background .2s}
+.bltog .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.bltog[aria-pressed=true] .sw{background:#34c759}
+.bltog[aria-pressed=true] .sw::after{transform:translateX(18px)}
+.bltog b{display:block;font-size:15px}.bltog small{display:block;font-size:12px;color:var(--mute)}
+/* Pestaña Backlog */
+.rank.bl{margin-top:8px}
+.rank.bl li{grid-template-columns:30px 64px minmax(0,1fr) 40px;touch-action:pan-y;transition:box-shadow .2s}
+.rank.bl .pos{font-size:18px}
+.rank.bl .hdl{display:flex;align-items:center;justify-content:center;height:100%;min-height:44px;font-size:22px;color:var(--mute);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.rank.bl li.drag{position:relative;z-index:5;box-shadow:0 16px 40px rgba(0,0,0,.25);transition:none;background:var(--card)}
+.rank.bl .bt h3{margin:0 0 4px}
+#v-library .searchrow{flex-wrap:wrap}
+#v-library .searchrow #lq{flex:1 1 100%}
+#v-library .searchrow select{flex:1 1 auto;max-width:none}
