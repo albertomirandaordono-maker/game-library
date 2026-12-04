@@ -4,7 +4,7 @@ Hace cuatro cosas y escribe el resultado en data/:
   1. fx.json          tipos de cambio (BCE, vía frankfurter.app)
   2. dekudeals.json   juegos de tu wishlist pública de DekuDeals (si pusiste el enlace en Ajustes)
   3. prices.json      precios eShop oficiales (España y EE. UU.) + DekuDeals (ES, HK, US: tiendas, PS Store, mínimo histórico)
-  4. media.json       carátulas de Wikipedia para juegos sin imagen y fotos de las consolas
+  4. media.json       portadas (Steam, DekuDeals o Wikipedia) para juegos sin imagen y fotos de las consolas
 
 Nada de esto es crítico: si una fuente falla, se registra en data/update_log.json y se sigue.
 """
@@ -334,8 +334,57 @@ def save_img(url, path, w):
         return False
 
 
+def similar(a, b):
+    import difflib
+    n = lambda x: re.sub(r'[^a-z0-9]+', ' ', x.lower().replace('&', 'and')).strip()
+    return difflib.SequenceMatcher(None, n(a), n(b)).ratio()
+
+
+def steam_cover(t):
+    """Carátula vertical de Steam (600x900) si el juego está en Steam con un nombre parecido."""
+    d = get('https://store.steampowered.com/api/storesearch/?l=spanish&cc=es&term=' + urllib.parse.quote(t), as_json=True, tries=2)
+    best = max(((d or {}).get('items') or []), key=lambda i: similar(t, i.get('name', '')), default=None)
+    if not best or similar(t, best['name']) < .72:
+        return []
+    a = best['id']
+    return [f'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{a}/library_600x900_2x.jpg',
+            f'https://cdn.akamai.steamstatic.com/steam/apps/{a}/library_600x900.jpg',
+            f'https://cdn.akamai.steamstatic.com/steam/apps/{a}/header.jpg']
+
+
+def deku_cover(t):
+    """Imagen de la ficha de DekuDeals (sirve para Switch, Switch 2 y PlayStation)."""
+    slug = deku_search(t)
+    if not slug or similar(t, slug.replace('-', ' ')) < .6:
+        return []
+    h = get('https://www.dekudeals.com/items/' + slug, tries=2)
+    m = h and (re.search(r'<meta[^>]+property=[\'"]og:image[\'"][^>]*content=[\'"]([^\'"]+)', h) or
+               re.search(r'<meta[^>]+content=[\'"]([^\'"]+)[\'"][^>]*property=[\'"]og:image', h))
+    return [html.unescape(m.group(1))] if m else []
+
+
+def wiki_cover(t, p):
+    """Portada del cuadro de la ficha de Wikipedia (las carátulas no salen en las miniaturas normales)."""
+    d = get(WIKI.split('?')[0] + '?format=json&action=query&list=search&srlimit=3&srsearch=' + urllib.parse.quote(f'{t} video game'), ua=WIKI_UA, as_json=True, tries=2)
+    hits = ((d or {}).get('query') or {}).get('search') or []
+    hits = [x for x in hits if similar(t, re.sub(r'\s*\(.*?\)', '', x['title'])) > .6]
+    if not hits:
+        return []
+    d = get(WIKI.split('?')[0] + '?format=json&action=parse&prop=wikitext&section=0&redirects=1&page=' + urllib.parse.quote(hits[0]['title']), ua=WIKI_UA, as_json=True, tries=2)
+    wt = (((d or {}).get('parse') or {}).get('wikitext') or {}).get('*', '')
+    m = re.search(r'\|\s*(?:image|cover)\s*=\s*(?:\[\[)?(?:File:|Image:)?([^|\]\n]+?\.(?:jpe?g|png|gif|webp))', wt, re.I)
+    if not m:
+        return []
+    d = get(WIKI.split('?')[0] + '?format=json&action=query&prop=imageinfo&iiprop=url&iiurlwidth=480&titles=' + urllib.parse.quote('File:' + m.group(1).strip()), ua=WIKI_UA, as_json=True, tries=2)
+    for pg in ((d or {}).get('query') or {}).get('pages', {}).values():
+        for ii in pg.get('imageinfo') or []:
+            return [ii.get('thumburl') or ii.get('url')]
+    return []
+
+
 def update_media(user):
     media = load(D('media.json'), {'wk': {}, 'cons': {}})
+    media.setdefault('ar', {})
     os.makedirs(os.path.join(ROOT, 'consoles'), exist_ok=True)
     for p, art in CONSOLE_ARTICLES.items():
         if p in media['cons']:
@@ -347,17 +396,34 @@ def update_media(user):
     games = load(D('games.json'), [])
     todo = [('L%d' % g['i'], g['t'], g['p']) for g in games if not g.get('c') and not (g.get('sw') or {}).get('ic')]
     todo += [('U' + g['id'], g['t'], g['p']) for g in user.get('lib', []) if not g.get('img')]
-    n = 0
+    n, src = 0, {}
     for k, t, p in todo:
-        if k in media['wk'] or n >= 25:
+        if k in media['wk'] or n >= 60:
             continue
-        u = wiki_thumb(search=f'{t} video game')
-        if u and save_img(u, f'covers/wk_{k}.jpg', 360):
-            media['wk'][k] = f'covers/wk_{k}.jpg'
-            n += 1
-        time.sleep(3)
+        nintendo = p in ('NSW', 'NS2', 'WIIU', 'WII', '3DS', 'DS')
+        order = (deku_cover, steam_cover) if nintendo or p.startswith('PS') else (steam_cover, deku_cover)
+        for fn in order + (lambda x: wiki_cover(x, p),):
+            urls = []
+            try:
+                urls = fn(t)
+            except Exception as e:
+                LOG['errors'].append(f'portada {t}: {e}')
+            path = f'covers/wk_{k}.jpg'
+            ok = next((u for u in urls if save_img(u, path, 400)), None)
+            time.sleep(1.5)
+            if ok:
+                from PIL import Image
+                with Image.open(os.path.join(ROOT, path)) as im:
+                    media['ar'][k] = round(im.width / im.height, 3)
+                media['wk'][k] = path
+                name = fn.__name__ if fn.__name__ != '<lambda>' else 'wiki_cover'
+                src[name] = src.get(name, 0) + 1
+                n += 1
+                break
+        else:
+            LOG['notes'].append(f'sin portada: {t}')
     dump(D('media.json'), media)
-    LOG['notes'].append(f"consolas {len(media['cons'])} · carátulas Wikipedia {len(media['wk'])}")
+    LOG['notes'].append(f"consolas {len(media['cons'])} · portadas nuevas {n} {src} · total {len(media['wk'])}")
 
 
 def main():

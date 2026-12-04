@@ -6,7 +6,7 @@
   --acc:#e60012;--good:#1f9d55;--warn:#d98a00;--bad:#d64545;--coin:#ffd23f;
   --tabh:64px;--safe:env(safe-area-inset-bottom,0px);--safet:env(safe-area-inset-top,0px);
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;
-  --pix:"Pixelify Sans",var(--sans);
+  --pix:"Jersey 15","Pixelify Sans",var(--sans);
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
@@ -76,7 +76,7 @@ body[data-tab=timeline] #tabs button[aria-current=page]{color:#fff}
 /* Año */
 .yr .stage{justify-content:flex-start;padding-top:calc(var(--safet) + 18px)}
 .yhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 20px}
-.ynum{font:700 clamp(84px,26vw,190px)/.82 var(--pix);margin:0;letter-spacing:-.02em;
+.ynum{font:400 clamp(96px,30vw,210px)/.8 var(--pix);margin:0;letter-spacing:0;
   transform-origin:left bottom;transform:scale(calc(1.3 - min(1,var(--p,0)*5)*.3));opacity:calc(min(1,var(--p,0)*6 + .15) - max(0,var(--p,0) - .9)*8)}
 .ymeta{text-align:right;padding-bottom:8px;opacity:calc(min(1,max(0,var(--p,0) - .03)*8))}
 .ymeta b{font:700 28px/1 var(--pix);display:block}
@@ -90,10 +90,11 @@ body[data-tab=timeline] #tabs button[aria-current=page]{color:#fff}
 .pl{font:700 11px var(--sans);color:#fff;border-radius:5px;padding:3px 7px;background:var(--c);white-space:nowrap}
 .strip{flex:1;display:flex;align-items:center;margin-top:8px;padding-bottom:calc(var(--tabh) + var(--safe) + 44px)}
 .strip.fit{justify-content:center}
-.track{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows,2),auto);gap:12px;padding:0 20px;will-change:transform;
+.track{display:flex;flex-direction:column;gap:14px;width:max-content;padding:0 20px;will-change:transform;
   transform:translate3d(calc(var(--shift,0) * -1px),0,0)}
-.tile{position:relative;width:var(--tw,132px);border:0;padding:0;background:none;text-align:left;color:#fff}
-.tile .im{position:relative;width:100%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#1a1a20;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.trow{display:flex;gap:12px;align-items:flex-start}
+.tile{position:relative;flex:none;width:calc(var(--th,180px) * var(--ar,.72));border:0;padding:0;background:none;text-align:left;color:#fff}
+.tile .im{position:relative;width:100%;height:var(--th,180px);border-radius:12px;overflow:hidden;background:#1a1a20;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .tile img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .tile img.ok{opacity:1}
 
@@ -250,3 +251,5 @@ body[data-tab=timeline] #tabs button[aria-current=page]{color:#fff}
   .panel,.scrim{animation:none}
 }
 .sug-comprar{background:rgba(31,157,85,.18)!important;color:var(--good)}.sug-quiza,.sug-quiz{background:rgba(217,138,0,.18)!important;color:var(--warn)}.sug-no{background:rgba(214,69,69,.15)!important;color:var(--bad)}
+/* Los números usan Jersey 15 (solo tiene grosor normal): sin negrita falsa */
+body{font-synthesis-weight:none}

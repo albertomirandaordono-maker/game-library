@@ -68,10 +68,11 @@ function libAll(){
 }
 function findGame(k){ return libAll().find(g => g.k===k); }
 function imgOf(g){
-  if(g.c) return {src:'covers/'+g.c, box:true};
-  if(MEDIA.wk && MEDIA.wk[g.k]) return {src:MEDIA.wk[g.k], box:true};
-  if(g.img) return {src:g.img, box:false};
-  if(g.sw && g.sw.ic) return {src:CDN+g.sw.ic, box:false};
+  const ar = (MEDIA.ar||{})[g.k];
+  if(g.c) return {src:'covers/'+g.c, ar:g.a||.72};
+  if(MEDIA.wk && MEDIA.wk[g.k]) return {src:MEDIA.wk[g.k], ar:ar||.72};
+  if(g.img) return {src:g.img, ar:ar||.72};
+  if(g.sw && g.sw.ic) return {src:CDN+g.sw.ic, ar:1};
   return null;
 }
 function bannerOf(g){
@@ -160,8 +161,8 @@ function buildTL(){
 function rankVal(g){ const m = myScore(g.k); return m!=null ? 1000+m : (g.m||0); }
 function tileHTML(g, star){
   const im = imgOf(g); const ms = myScore(g.k);
-  return `<button class="tile${star?' star':''}" data-k="${g.k}" aria-label="${esc(g.t)}">
-    <div class="im${im&&im.box?' box':''}">${im?`<img data-src="${esc(im.src)}" alt="">`:phHTML(g)}</div>
+  return `<button class="tile${star?' star':''}" data-k="${g.k}" style="--ar:${im?im.ar:.72}" aria-label="${esc(g.t)}">
+    <div class="im">${im?`<img data-src="${esc(im.src)}" alt="">`:phHTML(g)}</div>
     ${ms!=null?`<span class="badge">${ms}</span>`:''}
     <div class="cap">${esc(g.t)}</div></button>`;
 }
@@ -175,15 +176,23 @@ function layoutTL(){
     $('.stage', s.el).style.zIndex = i+1;
     if(s.kind === 'hero'){ s.el.style.height = (VH*1.7)+'px'; return; }
     if(s.kind === 'era'){ s.el.style.height = (VH*1.35)+'px'; return; }
-    const tr = $('.track', s.el), n = tr.children.length;
+    const tr = $('.track', s.el);
+    if(!s.tiles) s.tiles = $$('.tile', tr);
+    const n = s.tiles.length, gap = 12, capH = 40;
     const headH = 250, footH = 150;
     const avail = Math.max(240, VH - headH - footH);
     const rows = n<=3 ? 1 : (avail > 620 ? 3 : 2);
-    let tw = Math.min(VW<500?150:190, ((avail - (rows-1)*12)/rows - 40) * .75);
-    tw = Math.max(78, tw);
-    tr.style.setProperty('--rows', rows); tr.style.setProperty('--tw', tw+'px');
-    const cols = Math.ceil(n/rows);
-    const trackW = cols*tw + (cols-1)*12 + 40;
+    // Altura fija por fila; el ancho de cada carátula sale de su formato (vertical, cuadrada o apaisada)
+    const th = Math.round(Math.max(104, Math.min(VW<500?200:250, (avail - (rows-1)*14)/rows - capH)));
+    tr.style.setProperty('--th', th+'px');
+    const widths = new Array(rows).fill(0), groups = Array.from({length:rows}, () => []);
+    s.tiles.forEach(t => {
+      const w = th * parseFloat(t.style.getPropertyValue('--ar') || .72);
+      let r = 0; widths.forEach((x,i) => { if(x < widths[r]) r = i; });
+      groups[r].push(t); widths[r] += w + gap;
+    });
+    tr.replaceChildren(...groups.filter(g => g.length).map(g => { const d = document.createElement('div'); d.className = 'trow'; d.append(...g); return d; }));
+    const trackW = Math.max(...widths) - gap + 40;
     s.shiftMax = Math.max(0, trackW - VW);
     tr.parentElement.classList.toggle('fit', !s.shiftMax);
     s.el.style.height = (VH*1.15 + s.shiftMax*1.2) + 'px';
@@ -228,9 +237,18 @@ function onScroll(){
     }
   });
 }
+// Si la carátula real tiene otro formato del previsto, se ajusta la ventana y se recoloca el año
+let relayT;
+function fixRatio(img){
+  const t = img.closest('.tile'); if(!t || !img.naturalWidth) return;
+  const r = Math.min(1.9, Math.max(.5, img.naturalWidth / img.naturalHeight));
+  if(Math.abs(r - parseFloat(t.style.getPropertyValue('--ar') || .72)) < .04) return;
+  t.style.setProperty('--ar', r.toFixed(3));
+  clearTimeout(relayT); relayT = setTimeout(layoutTL, 250);
+}
 function loadScene(s){
   s.loaded = true;
-  $$('img[data-src]', s.el).forEach(img => { img.onload = () => img.classList.add('ok'); img.onerror = () => { const g=findGame(img.closest('.tile').dataset.k); img.parentElement.innerHTML = phHTML(g); }; img.src = img.dataset.src; img.removeAttribute('data-src'); });
+  $$('img[data-src]', s.el).forEach(img => { img.onload = () => { img.classList.add('ok'); fixRatio(img); }; img.onerror = () => { const g=findGame(img.closest('.tile').dataset.k); img.parentElement.innerHTML = phHTML(g); }; img.src = img.dataset.src; img.removeAttribute('data-src'); });
   const bg = $('.bgimg[data-bg]', s.el); if(bg && bg.dataset.bg){ bg.style.backgroundImage = `url('${bg.dataset.bg}')`; bg.removeAttribute('data-bg'); }
 }
 addEventListener('scroll', onScroll, {passive:true});
@@ -297,7 +315,7 @@ function renderLib(){
   $('#lgrid').className = 'lgrid';
   $('#lgrid').innerHTML = list.length ? list.map(g => {
     const im = imgOf(g), ms = myScore(g.k), st = (S.sc[g.k]||{}).st;
-    return `<button class="gc" data-k="${g.k}"><div class="im${im&&im.box?' box':''}">${im?`<img src="${esc(im.src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(window.__ph('${g.k}')))">`:phHTML(g)}
+    return `<button class="gc" data-k="${g.k}"><div class="im">${im?`<img src="${esc(im.src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(window.__ph('${g.k}')))">`:phHTML(g)}
       ${st?`<span class="st">${esc(STATUS[st])}</span>`:''}${ms!=null?`<span class="score">${ms}</span>`:''}</div>
       <h3>${esc(g.t)}</h3><div class="meta"><span class="pl" style="--c:${pc(g.p)}">${esc(pn(g.p))}</span><span>${g.y}</span>
       ${g.m?`<span class="mc" style="background:${mcCol(g.m)}">${g.m}</span>`:''}${g.h?`<span>⏱ ${g.h} h</span>`:''}</div></button>`;
