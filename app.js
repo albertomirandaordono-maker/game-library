@@ -441,6 +441,7 @@ function evalWish(w){
   const rel = +String(info.rel||'').slice(0,8);
   let v;
   if(rel && rel > today()) v = ['Aún no ha salido','v-soon'];
+  else if(pr.best && pr.low && pr.best.eur <= pr.low*1.05 && rel && today() - rel < 600) v = ['Recién salido · aún no ha bajado','v-wait'];
   else if(pr.best && pr.low && pr.best.eur <= pr.low*1.05) v = ['Mínimo histórico · cómpralo','v-buy'];
   else if(score>=70 && deal>=.6) v = ['Buen momento para comprar','v-buy'];
   else if((qual<.6 && (w.int||3)<=2) || /^no\b/i.test(w.sug||'')) v = ['Quizá no merece la pena','v-skip'];
