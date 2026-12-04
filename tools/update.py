@@ -491,6 +491,7 @@ def spotify_search(tok, q):
                 wait = int(e.headers.get('Retry-After', '30') or 30)
                 if wait > 30 or i:
                     SPOTIFY_STOP['why'] = f'Spotify pide esperar {wait} s'
+                    SPOTIFY_STOP['wait'] = wait
                     return []
                 time.sleep(wait + 1)
                 continue
@@ -526,6 +527,10 @@ def update_music(user):
     if not tok:
         LOG['notes'].append('Spotify: sin clave (añade SPOTIFY_ID y SPOTIFY_SECRET en Settings → Secrets)')
         return
+    now = time.time()
+    if mus.get('pause_until', 0) > now:
+        LOG['notes'].append(f"Spotify: en pausa {round((mus['pause_until'] - now) / 3600, 1)} h más (límite de peticiones)")
+        return
     games = [('L%d' % g['i'], g['t'], g['p']) for g in load(D('games.json'), [])][::-1]   # primero los más recientes
     games += [('U' + g['id'], g['t'], g['p']) for g in user.get('lib', [])]
     today = datetime.now(timezone.utc).strftime('%Y%m%d')
@@ -557,6 +562,8 @@ def update_music(user):
         else:
             mus['miss'][k] = today
         time.sleep(1)
+    if SPOTIFY_STOP.get('wait'):
+        mus['pause_until'] = int(now + SPOTIFY_STOP['wait'] + 600)
     mus['updated'] = datetime.now(timezone.utc).isoformat()
     dump(D('music.json'), mus)
     LOG['notes'].append(f"Spotify: {found} bandas sonoras nuevas de {tried} juegos · total {len(mus['items'])}" + (f" · parado: {SPOTIFY_STOP['why']}" if SPOTIFY_STOP['why'] else ''))
