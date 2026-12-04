@@ -94,7 +94,8 @@ STORES = ['Nintendo eShop', 'PlayStation Store', 'Amazon', 'Best Buy', 'Walmart'
 def parse_item(h, region):
     """Saca de una ficha de DekuDeals: precio actual, mínimo histórico, tiendas, Metacritic, HLTB, imagen y fecha."""
     out = {'cur': REGION_CUR[region]}
-    m = re.search(r'<meta property="og:image" content="([^"]+)"', h)
+    m = re.search(r'<meta[^>]+property=[\'"]og:image[\'"][^>]*content=[\'"]([^\'"]+)', h) or \
+        re.search(r'<meta[^>]+content=[\'"]([^\'"]+)[\'"][^>]*property=[\'"]og:image', h)
     if m:
         out['img'] = m.group(1)
     m = re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S)
@@ -160,9 +161,13 @@ def deku_search(title):
         return None
     if not os.path.exists(D('debug_search.txt')):
         with open(D('debug_search.txt'), 'w') as f:
-            f.write(h[:30000])
-    m = re.search(r'href="(?:https?://www\.dekudeals\.com)?/items/([^"?#/]+)', h)
-    return m.group(1) if m else None
+            f.write(h[:400000])
+    slugs = list(dict.fromkeys(re.findall(r'href=[\'"](?:https?://www\.dekudeals\.com)?/items/([^\'"?#/]+)', h)))
+    if not slugs:
+        return None
+    import difflib
+    want = re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
+    return max(slugs[:30], key=lambda s: difflib.SequenceMatcher(None, want, s).ratio())
 
 
 def deku_wishlist(url):
@@ -172,13 +177,13 @@ def deku_wishlist(url):
         if not h:
             break
         found = 0
-        for m in re.finditer(r'<a[^>]+href="(?:https?://www\.dekudeals\.com)?/items/([^"?#/]+)"[^>]*>(.*?)</a>', h, re.S):
+        for m in re.finditer(r'<a[^>]+href=[\'"](?:https?://www\.dekudeals\.com)?/items/([^\'"?#/]+)[\'"][^>]*>(.*?)</a>', h, re.S):
             slug, inner = m.group(1), m.group(2)
             if slug in seen:
                 continue
             t = html.unescape(re.sub(r'<[^>]+>|\s+', ' ', inner)).strip()
-            alt = re.search(r'alt="([^"]+)"', inner)
-            src = re.search(r'src="([^"]+)"', inner)
+            alt = re.search(r'alt=[\'"]([^\'"]+)', inner)
+            src = re.search(r'src=[\'"]([^\'"]+)', inner)
             if not t and alt:
                 t = html.unescape(alt.group(1))
             if not t:
@@ -239,7 +244,7 @@ def update_prices(user, deku):
                 if not debug_done:
                     # guarda un trozo de la primera ficha para poder ajustar el lector si DekuDeals cambia su web
                     with open(D('debug_dekudeals.txt'), 'w') as f:
-                        f.write('\n'.join(text_segments(h))[:20000])
+                        f.write('\n'.join(text_segments(h))[:40000])
                     debug_done = True
                 try:
                     it['deku'][region] = parse_item(h, region)
