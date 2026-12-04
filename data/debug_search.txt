@@ -8,7 +8,7 @@
 <link as='font' crossorigin='anonymous' href='/assets/webfonts/fa-solid-900-bdb9ca4674e16a180ad38ba1b55ea1224a38677e604f5c5e560b85194970b85a.woff2' rel='preload' type='font/woff2'>
 <link as='font' crossorigin='anonymous' href='/assets/webfonts/fa-regular-400-b85c4d4bcb7be039d30281d940426203622394a85d4cd2b43048b57a924a7d51.woff2' rel='preload' type='font/woff2'>
 <link as='font' crossorigin='anonymous' href='/assets/webfonts/fa-brands-400-063b9237e402c98dfb77a66e5de0d02d953640fc8fe44911808c2fdcb80df26e.woff2' rel='preload' type='font/woff2'>
-<script async src='https://www.googletagmanager.com/gtag/js?id=G-1YLPJBNVTB'></script><script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);};gtag('js', new Date());gtag('config', 'G-1YLPJBNVTB');gtag('event',"search",{"search_term":"marvel's spider-man: miles morales","result_count":0,"result_count_tier":0});</script>
+<script async src='https://www.googletagmanager.com/gtag/js?id=G-1YLPJBNVTB'></script><script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);};gtag('js', new Date());gtag('config', 'G-1YLPJBNVTB');gtag('event',"search",{"search_term":"life is strange","result_count":14,"result_count_tier":10});</script>
 
 <link href='https://cdn.intergient.com' rel='preconnect'>
 <link href='https://securepubads.g.doubleclick.net' rel='preconnect'>
@@ -49,9 +49,9 @@
 <meta content='https://cdn.dekudeals.com/social_headers/default_social_header.png' name='og:image' property='og:image'>
 <meta content='https://cdn.dekudeals.com/social_headers/default_social_header.png' name='twitter:image' property='twitter:image'>
 <meta content='noindex' name='robots' property='robots'>
-<meta content='Search - Marvel&#39;s Spider-Man: Miles Morales | Deku Deals' name='og:title' property='og:title'>
-<meta content='Search - Marvel&#39;s Spider-Man: Miles Morales | Deku Deals' name='twitter:title' property='twitter:title'>
-<title>Search - Marvel's Spider-Man: Miles Morales | Deku Deals</title>
+<meta content='Search - Life is Strange | Deku Deals' name='og:title' property='og:title'>
+<meta content='Search - Life is Strange | Deku Deals' name='twitter:title' property='twitter:title'>
+<title>Search - Life is Strange | Deku Deals</title>
 </head>
 <body class='d-flex flex-column'>
 <div class='nav-area'>
@@ -184,7 +184,7 @@ or
 <div class='d-none d-md-block' style='width: 50%; max-width: 25rem;'>
 <form action='/search' class='form-inline d-none d-md-flex' method='GET' style='flex: 1'>
 <div class='input-group flex-nowrap w-100'>
-<input aria-label='Search' class='form-control search-field' enterkeyhint='search' name='q' placeholder='Search' type='text' value='Marvel&#39;s Spider-Man: Miles Morales'>
+<input aria-label='Search' class='form-control search-field' enterkeyhint='search' name='q' placeholder='Search' type='text' value='Life is Strange'>
 <div class='input-group-append'>
 <button class='btn btn-primary fa' type='submit'>&#x1f50d;</button>
 </div>
@@ -204,7 +204,7 @@ or
 <div class='container-fluidish search-container'>
 <form action='/search' class='form-inline ml-1px w-100' method='GET' style='flex: 1'>
 <div class='input-group flex-nowrap w-100'>
-<input aria-label='Search' class='form-control search-field' enterkeyhint='search' name='q' placeholder='Search' type='text' value='Marvel&#39;s Spider-Man: Miles Morales'>
+<input aria-label='Search' class='form-control search-field' enterkeyhint='search' name='q' placeholder='Search' type='text' value='Life is Strange'>
 <div class='input-group-append'>
 <button class='btn btn-primary fa' type='submit'>&#x232a;&#x232a;</button>
 </div>
@@ -221,11 +221,57 @@ or
 <div class='mr-2 mb-2'>
 <h1 class='display-5 mb-0' id='search-title'>
 Search:
-<i>Marvel&#39;s Spider-Man: Miles Morales</i>
+<i>Life is Strange</i>
 </h1>
 
 </div>
 <div class='ml-auto mb-2'>
+<div class='d-flex justify-content-end'>
+<div class='search_sort mb-2'>
+<div class='dropdown text-right'>
+<button aria-expanded='false' aria-haspopup='true' class='btn btn-outline-secondary border-lightish' data-toggle='dropdown' id='sort-dropdown' type='button'>
+Sort by:
+Best match
+</button>
+<div aria-labelledby='sort-dropdown' class='dropdown-menu dropdown-menu-right'>
+<a class='dropdown-item' href='?q=Life+is+Strange&amp;sort=hottest'>Hottest deals</a>
+<a class='dropdown-item' href='?q=Life+is+Strange&amp;sort=name'>Name</a>
+<a class='dropdown-item' href='?q=Life+is+Strange&amp;sort=price'>Price</a>
+<a class='dropdown-item' href='?q=Life+is+Strange&amp;sort=discount'>Discount %</a>
+<a class='dropdown-item' href='?q=Life+is+Strange&amp;sort=discount_amount'>Discount amount</a>
+<a class='dropdown-item' href='?q=Life+is+Strange&amp;sort=release_date'>Release date</a>
+<a class='dropdown-item' href='?q=Life+is+Strange&amp;sort=most_wanted'>Most wanted</a>
+<a class='dropdown-item' href='?q=Life+is+Strange&amp;sort=most_owned'>Most owned</a>
+<a class='dropdown-item' href='?q=Life+is+Strange&amp;sort=community_rating'>Community rating</a>
+<a class='dropdown-item' href='?q=Life+is+Strange&amp;sort=metacritic'>Metacritic (metascore)</a>
+<a class='dropdown-item' href='?q=Life+is+Strange&amp;sort=metacritic_user'>Metacritic (user score)</a>
+<a class='dropdown-item' href='?q=Life+is+Strange&amp;sort=ends_at'>Sale end date</a>
+<a class='dropdown-item' href='?q=Life+is+Strange&amp;sort=recent_drop'>Sale start time</a>
+<a class='dropdown-item' href='?q=Life+is+Strange&amp;sort=game_length'>Game length</a>
+<a class='dropdown-item' href='?q=Life+is+Strange&amp;sort=added_to_site'>Added to site</a>
+<a class='dropdown-item' href='?q=Life+is+Strange&amp;sort=bang_per_buck'>Bang for your buck</a>
+</div>
+</div>
+</div>
+
+<div class='mb-2 ml-2 d-none d-md-block'>
+<ul class='pagination justify-content-end mb-0'>
+<li class='page-item'>
+<a class='page-link fa' href='?q=Life+is+Strange&amp;view=list' title='List view'>&#xf0c9;</a>
+</li>
+<li class='page-item active'>
+<a class='page-link fa' href='?q=Life+is+Strange&amp;view=grid' title='Grid view'>&#xe195;</a>
+</li>
+</ul>
+</div>
+
+</div>
+<div class='d-none d-md-block'>
+<div class='pagination_controls text-right mb-2'>
+14 items
+</div>
+
+</div>
 <div class='text-right d-md-none d-flex justify-content-end'>
 <button class='btn d-md-none btn-outline-secondary mb-2 collapse-control collapsed border-lightish' data-target='#search-left-content' data-toggle='collapse'>
 <span class='text'>Filters&nbsp;</span>
@@ -233,10 +279,10 @@ Search:
 <div class='mb-2 ml-2'>
 <ul class='pagination justify-content-end mb-0'>
 <li class='page-item'>
-<a class='page-link fa' href='?q=Marvel%27s+Spider-Man%3A+Miles+Morales&amp;view=list' title='List view'>&#xf0c9;</a>
+<a class='page-link fa' href='?q=Life+is+Strange&amp;view=list' title='List view'>&#xf0c9;</a>
 </li>
 <li class='page-item active'>
-<a class='page-link fa' href='?q=Marvel%27s+Spider-Man%3A+Miles+Morales&amp;view=grid' title='Grid view'>&#xe195;</a>
+<a class='page-link fa' href='?q=Life+is+Strange&amp;view=grid' title='Grid view'>&#xe195;</a>
 </li>
 </ul>
 </div>
@@ -248,15 +294,72 @@ Search:
 <div class='search-left'>
 <div class='collapse d-md-block' id='search-left-content'>
 <div class='search-facet card hide-tail search-left-item'>
+<h6 class='card-header'>Type</h6>
+<div class='card-body'>
+<ul>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[type]=game'>Game</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[type]=bundle'>Game + DLC</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[type]=dlc'>DLC</a></li>
+</ul>
+</div>
+</div>
+<div class='search-facet card hide-tail search-left-item'>
+<h6 class='card-header'>Platform</h6>
+<div class='card-body'>
+<ul>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[platform]=switch'>Switch</a></li>
+</ul>
+</div>
+</div>
+<div class='search-facet card hide-tail search-left-item'>
+<h6 class='card-header'>Format</h6>
+<div class='card-body'>
+<ul>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[format]=digital'>Digital</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[format]=physical'>Physical</a></li>
+</ul>
+</div>
+</div>
+<div class='search-facet card hide-tail search-left-item'>
+<h6 class='card-header'>Store</h6>
+<div class='card-body'>
+<ul>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[store]=amazon'>Amazon.com</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[store]=gamestop'>GameStop</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[store]=eshop'>Nintendo eShop</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[store]=target'>Target</a></li>
+</ul>
+</div>
+</div>
+<div class='search-facet card hide-tail search-left-item'>
+<h6 class='card-header'>Discount</h6>
+<div class='card-body'>
+<ul>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[discount]=discounted'>Currently discounted</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[discount]=lowest'>At all-time low</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[discount]=new_low'>New lowest price</a></li>
+</ul>
+</div>
+</div>
+<div class='search-facet card hide-tail search-left-item'>
 <h6 class='card-header'>Price</h6>
 <div class='card-body'>
 <form class='form-inline flex-nowrap' method='GET'>
 <input class='form-control form-control-sm p-1' maxlength='10' name='filter[price_range][min]' placeholder='Min' style='min-width: 0;' type='text'>
 &nbsp;to&nbsp;
 <input class='form-control form-control-sm p-1' maxlength='10' name='filter[price_range][max]' placeholder='Max' style='min-width: 0;' type='text'>
-<input name='q' type='hidden' value='Marvel&#39;s Spider-Man: Miles Morales'>
+<input name='q' type='hidden' value='Life is Strange'>
 <button class='form-control form-control-sm fa ml-1' type='submit'>&#xf054;</button>
 </form>
+</div>
+</div>
+<div class='search-facet card hide-tail search-left-item'>
+<h6 class='card-header'>Genre</h6>
+<div class='card-body'>
+<ul>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[genre]=Action'>Action</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[genre]=Adventure'>Adventure</a></li>
+</ul>
 </div>
 </div>
 <div class='search-facet card hide-tail search-left-item'>
@@ -265,7 +368,7 @@ Search:
 <form class='form-inline flex-nowrap' method='GET'>
 At&nbsp;least&nbsp;
 <input class='form-control form-control-sm p-1' name='filter[community_rating]' placeholder='3.5' style='min-width: 0;' type='text'>
-<input name='q' type='hidden' value='Marvel&#39;s Spider-Man: Miles Morales'>
+<input name='q' type='hidden' value='Life is Strange'>
 <button class='form-control form-control-sm fa ml-1' type='submit'>&#xf054;</button>
 </form>
 </div>
@@ -276,20 +379,45 @@ At&nbsp;least&nbsp;
 <form class='form-inline flex-nowrap' method='GET'>
 At&nbsp;least&nbsp;
 <input class='form-control form-control-sm p-1' name='filter[critic_score]' placeholder='70' style='min-width: 0;' type='text'>
-<input name='q' type='hidden' value='Marvel&#39;s Spider-Man: Miles Morales'>
+<input name='q' type='hidden' value='Life is Strange'>
 <button class='form-control form-control-sm fa ml-1' type='submit'>&#xf054;</button>
 </form>
+</div>
+</div>
+<div class='search-facet card hide-tail search-left-item'>
+<h6 class='card-header'>Language</h6>
+<div class='card-body'>
+<ul>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[language]=de'>German</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[language]=en'>English</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[language]=es'>Spanish</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[language]=fr'>French</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[language]=it'>Italian</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[language]=ja'>Japanese</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[language]=pt'>Portuguese</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[language]=ru'>Russian</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[language]=zh_CN'>Chinese (Simplified)</a></li>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[language]=zh_TW'>Chinese (Traditional)</a></li>
+</ul>
+</div>
+</div>
+<div class='search-facet card hide-tail search-left-item'>
+<h6 class='card-header'>ESRB Rating</h6>
+<div class='card-body'>
+<ul>
+<li class='initial'><a class='search-facet-item' href='?q=Life+is+Strange&amp;filter[esrb]=m'>Mature</a></li>
+</ul>
 </div>
 </div>
 <div class='search-facet card search-left-item'>
 <h6 class='card-header'>Exclude</h6>
 <div class='card-body'>
 <ul>
-<li><a class='search-facet-item justify-content-start' href='?q=Marvel%27s+Spider-Man%3A+Miles+Morales&amp;exclude[spam]=true'><span class='far pr-2'>&#x25a0;</span>
+<li><a class='search-facet-item justify-content-start' href='?q=Life+is+Strange&amp;exclude[spam]=true'><span class='far pr-2'>&#x25a0;</span>
 Items identified as spam</a></li>
-<li><a class='search-facet-item justify-content-start' href='?q=Marvel%27s+Spider-Man%3A+Miles+Morales&amp;include[all_platforms]=true'><span class='far pr-2'>&#x2611;</span>
+<li><a class='search-facet-item justify-content-start' href='?q=Life+is+Strange&amp;include[all_platforms]=true'><span class='far pr-2'>&#x2611;</span>
 Other platforms</a></li>
-<li><a class='search-facet-item justify-content-start' href='?q=Marvel%27s+Spider-Man%3A+Miles+Morales&amp;include[hidden_stores]=true'><span class='far pr-2'>&#x2611;</span>
+<li><a class='search-facet-item justify-content-start' href='?q=Life+is+Strange&amp;include[hidden_stores]=true'><span class='far pr-2'>&#x2611;</span>
 Opt-in stores you haven&#39;t enabled</a></li>
 </ul>
 </div>
@@ -298,7 +426,1002 @@ Opt-in stores you haven&#39;t enabled</a></li>
 </div>
 </div>
 <div class='search-main pl-md-3'>
-<div class='p-4'>No items matched your search</div>
+<div class='browse-cards view-grid'>
+<div class='row row-cols-2 row-cols-lg-3 row-cols-xl-4'>
+<div class='col d-block'>
+<div class='h-100'>
+<div class='position-relative'>
+<div class='d-flex flex-column img-frame' style='aspect-ratio: 1.75 / 1'>
+<div class='w-100 h-100'>
+<picture style='display: contents;'><source type='image/webp' srcset='https://cdn.dekudeals.com/images/0cfee5695b2ca988c37ea3e1d33df752b42f9675/w540.webp'/><img class='w-100 h-100 tiny' style=' background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASACADAREAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAABAUAAgMG/8QAKBAAAgEDBAAEBwAAAAAAAAAAAQIDAAQRBRIhMQZBYXETIzJRgZHB/8QAGQEAAgMBAAAAAAAAAAAAAAAAAQMAAgQF/8QAHBEAAgMBAQEBAAAAAAAAAAAAAAECESExAxIT/9oADAMBAAIRAxEAPwB7rup21tYmN5mVpxtDR9qPM58uKa86SKtmvhy8trnR4jBO77MofiHLD3pF2tHOO5wYG5RWI7x3zUoFEWdJE3A4HrQYUmcBfyqLUM6tI/K7d2APsab6LbDDnyEafPjfJJgM7cqoGCMcNikQ1GxLaQxW/TGDu9cUcLfjIHub7MZCseh2P3VWhsPNp6JNUPyvyP7WqfDnwL2H0D2pJuhwKoDjGU80An//2Q==); background-size: cover;' src='https://cdn.dekudeals.com/images/0cfee5695b2ca988c37ea3e1d33df752b42f9675/w540.jpg' width='1920' height='1080' alt=''  /></picture>
+</div>
+</div>
+<div class='d-flex flex-column' style='gap: 0.2rem;'>
+<div class='d-flex'>
+<a class='main-link flex-grow-1 w-100' href='/items/life-is-strange-2-complete-season'>
+<h6 class='line-clamp-3-to-2 mt-1 tw:wrap-break-word' style='margin-bottom: 0rem;'>Life is Strange 2</h6>
+</a>
+</div>
+<div class='d-flex align-items-center text-tight flex-wrap text-responsive' style='gap: 0.5rem; row-gap: 0.2rem;'>
+<strong>$31.99</strong>
+</div>
+<div class='d-none d-md-flex align-items-center' style='gap: 0.25rem'>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M60.67 13.246c2.935-.513 9.599-.653 31.778-.7 27.305-.046 28.097 0 28.563.84.326.652.466 36.243.466 111.805 0 101.93-.047 110.921-.746 111.62-.698.699-3.401.745-29.494.559-25.209-.14-29.123-.28-32.198-.978-23.577-5.497-40.165-22.129-45.337-45.468-.932-4.333-.979-5.637-1.119-61.726-.233-61.074-.093-65.686 1.957-73.56 5.685-21.801 23.717-38.386 46.13-42.392Zm42.169 17.423-18.033.046c-19.943.047-22.785.326-28.935 2.795-12.255 4.892-21.341 15.746-24.137 28.837-.978 4.612-.978 120.518.047 125.223 3.122 15.047 14.258 26.6 29.262 30.467 3.494.885 5.358.978 22.831 1.164l18.965.233V30.67ZM64.677 59.133c11.742-2.33 23.111 5.683 25.115 17.656 1.724 10.062-4.38 19.892-14.491 23.293-2.47.838-3.774.978-7.455.838-4.054-.14-4.846-.326-7.968-1.863-4.52-2.236-7.828-5.544-10.018-10.063-1.491-2.981-1.724-3.96-1.91-7.64-.373-7.08 2.05-13.09 6.942-17.33 2.376-2.096 6.85-4.332 9.785-4.891Zm79.492-46.307c.14-.186 9.459-.326 20.642-.326 16.215 0 21.247.14 24.509.7 24.323 4.192 42.821 22.5 47.434 46.771.653 3.401.746 11.367.746 64.801 0 66.944.093 64.615-2.843 73.373-.792 2.282-2.33 5.963-3.494 8.152-9.086 17.097-25.768 28.604-44.685 30.747-4.473.466-40.632.652-41.89.186-.699-.28-.745-10.575-.745-112.178 0-61.587.14-112.086.326-112.226Zm49.764 101.464c-11.649-3.028-23.764 3.68-27.258 15.094-1.165 3.634-1.212 9.597-.187 13.137 3.402 11.554 15.796 18.588 27.445 15.56 7.176-1.91 12.767-7.081 15.61-14.442 1.537-4.006 1.584-10.435.046-14.814-2.423-7.081-8.387-12.625-15.656-14.535Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M124.805 12.5c62.239 0 112.695 50.367 112.695 112.504 0 62.126-50.453 112.496-112.695 112.496-51.59 0-95.048-34.62-108.423-81.841l43.199 17.817c2.924 14.57 15.835 25.572 31.276 25.572 17.59 0 31.9-14.283 31.9-31.846 0-.503-.013-1.01-.038-1.505l38.31-27.288c.32.025.642.025.965.025 23.435 0 42.498-19.035 42.498-42.43 0-23.394-19.063-42.427-42.498-42.427-23.437 0-42.5 19.033-42.5 42.427v.55L92.633 135.42a37.425 37.425 0 0 0-1.779-.054 31.739 31.739 0 0 0-17.952 5.542L12.5 115.979C17.108 58.068 65.606 12.5 124.805 12.5ZM83.12 183.201c8.985 3.741 19.31-.5 23.048-9.473 3.744-8.97-.505-19.27-9.49-23.008l-14.3-5.902c5.514-2.078 11.788-2.167 17.645.267 5.903 2.456 10.493 7.06 12.926 12.962a23.674 23.674 0 0 1-.036 18.283c-5.077 12.171-19.121 17.942-31.304 12.876-5.635-2.345-9.879-6.615-12.332-11.714l13.843 5.71Zm107.187-87.197c0 15.587-12.702 28.267-28.318 28.267-15.614 0-28.318-12.677-28.318-28.267 0-15.587 12.704-28.27 28.318-28.27 15.616 0 28.318 12.683 28.318 28.27Zm-49.544-.048c0 11.726 9.525 21.235 21.274 21.235 11.75 0 21.275-9.506 21.275-21.235s-9.525-21.235-21.275-21.235c-11.749 0-21.274 9.506-21.274 21.235Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M235.498 171.082c-4.395 5.545-15.162 9.5-15.162 9.5l-80.105 28.773v-21.219l58.951-21.004c6.69-2.398 7.717-5.785 2.28-7.565-5.427-1.783-15.256-1.271-21.95 1.135l-39.28 13.834v-22.021l2.264-.766s11.35-4.017 27.311-5.785c15.96-1.758 35.503.24 50.845 6.055 17.29 5.464 19.236 13.517 14.846 19.063Zm-87.64-36.132V80.686c0-6.373-1.177-12.24-7.156-13.9-4.579-1.467-7.42 2.785-7.42 9.152v135.89l-36.648-11.631V38.17c15.582 2.892 38.283 9.73 50.487 13.844 31.036 10.656 41.56 23.918 41.56 53.8 0 29.125-17.98 40.164-40.824 29.135Zm-118.47 50.968c-17.748-4.999-20.703-15.413-12.612-21.413 7.476-5.54 20.192-9.71 20.192-9.71l52.546-18.685v21.301l-37.813 13.533c-6.68 2.397-7.707 5.79-2.278 7.569 5.431 1.778 15.264 1.272 21.954-1.13l18.137-6.582v19.057c-1.15.205-2.432.41-3.618.608-18.143 2.965-37.465 1.727-56.507-4.548Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" fill="currentColor" viewBox="0 0 250 250"><path d="M3.393 13.268A6.96 6.96 0 0 0 8 15a6.963 6.963 0 0 0 4.61-1.732C13.704 12.154 10.092 8.189 8 6.61c-2.09 1.579-5.703 5.544-4.607 6.658Zm6.51-8.4c1.458 1.726 4.366 6.014 3.546 7.53A6.968 6.968 0 0 0 15 8.002a6.963 6.963 0 0 0-2.082-4.979c-1.335-1.312-.016-.014-.048-.025a.457.457 0 0 0-.164-.024c-.344 0-1.157.252-2.802 1.893l-.001.001Zm-6.772-1.87c-.032.011-.048.025-.05.025A6.974 6.974 0 0 0 1 8.003c0 1.665.581 3.192 1.552 4.392-.816-1.517 2.087-5.803 3.548-7.528-1.645-1.644-2.461-1.894-2.805-1.894a.388.388 0 0 0-.165.028v-.002l.001-.001ZM8 3.072S6.281 2.067 4.94 2.018c-.527-.017-.848.172-.888.199C5.305 1.377 6.635 1 7.991 1H8c1.363 0 2.686.376 3.947 1.217-.04-.028-.359-.217-.887-.199C9.718 2.067 8 3.069 8 3.069v.004-.001Z" style="fill-rule:nonzero" transform="translate(-3.571 -3.571) scale(16.0714)"/></svg>
+
+</div>
+</div>
+</div>
+<div>
+
+</div>
+</div>
+<div style='margin-top: 0.2rem'>
+<div class='watch-area'>
+<div class='details-area'>
+</div>
+<div>
+<div class='dropdown add-dropdown w-100'>
+<div class='w-100 add-dropdown-toggle cursor-pointer' data-toggle='dropdown'>
+<button class='btn btn-outline-secondary dropdown-toggle add-button text-responsive' type='button'>
+Add to ..
+</button>
+</div>
+<div class='dropdown-menu watch-button-dropdown'>
+<div class='btn-group-vertical w-100'>
+<a class='btn watch-button text-responsive watch btn-outline-info' href='/signup'><span class='symbol far'>&#x1f514;</span>&nbsp;<span class='text'>Add to wishlist</span></a>
+
+<a class='btn watch-button text-responsive owned btn-outline-primary' href='/signup'><span class='symbol far'>&#xf058;</span>&nbsp;<span class='text'>Add to collection</span></a>
+
+<form action='/items/46196c1e-4cce-4300-ade7-c13607273981/rating' class='rating-input btn-group dummy-rating-input' method='POST'><div class='btn btn-outline-secondary'>
+<span><a aria-label='1 star' class='star' data-value='1'></a><a aria-label='2 stars' class='star' data-value='2'></a><a aria-label='3 stars' class='star' data-value='3'></a><a aria-label='4 stars' class='star' data-value='4'></a><a aria-label='5 stars' class='star' data-value='5'></a></span>
+</div></form>
+<a class='btn watch-button text-responsive hide btn-outline-dark' href='/signup'><span class='symbol fas'>&#xf070;</span>&nbsp;<span class='text'>Hide</span></a>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<div class='col d-block'>
+<div class='h-100'>
+<div class='position-relative'>
+<div class='d-flex flex-column img-frame' style='aspect-ratio: 1.75 / 1'>
+<div class='w-100 h-100'>
+<picture style='display: contents;'><source type='image/webp' srcset='https://cdn.dekudeals.com/images/f8101d33d7b461c1c629ab4fb7526cfbd6600e92/w540.webp'/><img class='w-100 h-100 tiny' style=' background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASACADAREAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQQD/8QAJhAAAgEDAwMEAwAAAAAAAAAAAQIDAAQRBRIxEyEiBkFRYTNCcf/EABkBAAIDAQAAAAAAAAAAAAAAAAMEAAIFAf/EACMRAAIBBAIABwAAAAAAAAAAAAECAAMEESESMRMyM0FRYYH/2gAMAwEAAhEDEQA/ACdNna5tWWXDovCsMimLexRwxGiZu2tRHUq8see3gtyTbA7cbcdzn4oAsmpLzqHr6jLnguQ2phcvH0nU2qwSKfLsMjtn2Pwao6qyZWDoimyFx7QLpvOxCg7s1cJjUyHIc5iemywxWzguMt4gZ71q0GRF2Z2k+FmsRiRE3yFZM5BJHPtkUjUrl8p2s74nBc53Kbq1mNqOsqbSw84/3AGAfriiW6qaZX43KCozZOdQ176OyOEjDnFCY7gGMn0FQ2qxBgCMHn+UtcEimZKfmjvqiGJbUusaByV8gozyaXsiShzGqwHAGR2LudPUFmI8uT9Vo2/qfhiy9QS9/Oaj9wZn/9k=); background-size: cover;' src='https://cdn.dekudeals.com/images/f8101d33d7b461c1c629ab4fb7526cfbd6600e92/w540.jpg' width='1920' height='1080' alt=''  /></picture>
+</div>
+</div>
+<div class='d-flex flex-column' style='gap: 0.2rem;'>
+<div class='d-flex'>
+<a class='main-link flex-grow-1 w-100' href='/items/life-is-strange-true-colors'>
+<h6 class='line-clamp-3-to-2 mt-1 tw:wrap-break-word' style='margin-bottom: 0rem;'>Life is Strange: True Colors</h6>
+</a>
+</div>
+<div class='d-flex align-items-center text-tight flex-wrap text-responsive' style='gap: 0.5rem; row-gap: 0.2rem;'>
+<s class='text-muted'>$59.99</s>
+<strong>$35.98</strong>
+<span class='badge badge-danger p-1'>-40%</span>
+</div>
+<div class='d-none d-md-flex align-items-center' style='gap: 0.25rem'>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M60.67 13.246c2.935-.513 9.599-.653 31.778-.7 27.305-.046 28.097 0 28.563.84.326.652.466 36.243.466 111.805 0 101.93-.047 110.921-.746 111.62-.698.699-3.401.745-29.494.559-25.209-.14-29.123-.28-32.198-.978-23.577-5.497-40.165-22.129-45.337-45.468-.932-4.333-.979-5.637-1.119-61.726-.233-61.074-.093-65.686 1.957-73.56 5.685-21.801 23.717-38.386 46.13-42.392Zm42.169 17.423-18.033.046c-19.943.047-22.785.326-28.935 2.795-12.255 4.892-21.341 15.746-24.137 28.837-.978 4.612-.978 120.518.047 125.223 3.122 15.047 14.258 26.6 29.262 30.467 3.494.885 5.358.978 22.831 1.164l18.965.233V30.67ZM64.677 59.133c11.742-2.33 23.111 5.683 25.115 17.656 1.724 10.062-4.38 19.892-14.491 23.293-2.47.838-3.774.978-7.455.838-4.054-.14-4.846-.326-7.968-1.863-4.52-2.236-7.828-5.544-10.018-10.063-1.491-2.981-1.724-3.96-1.91-7.64-.373-7.08 2.05-13.09 6.942-17.33 2.376-2.096 6.85-4.332 9.785-4.891Zm79.492-46.307c.14-.186 9.459-.326 20.642-.326 16.215 0 21.247.14 24.509.7 24.323 4.192 42.821 22.5 47.434 46.771.653 3.401.746 11.367.746 64.801 0 66.944.093 64.615-2.843 73.373-.792 2.282-2.33 5.963-3.494 8.152-9.086 17.097-25.768 28.604-44.685 30.747-4.473.466-40.632.652-41.89.186-.699-.28-.745-10.575-.745-112.178 0-61.587.14-112.086.326-112.226Zm49.764 101.464c-11.649-3.028-23.764 3.68-27.258 15.094-1.165 3.634-1.212 9.597-.187 13.137 3.402 11.554 15.796 18.588 27.445 15.56 7.176-1.91 12.767-7.081 15.61-14.442 1.537-4.006 1.584-10.435.046-14.814-2.423-7.081-8.387-12.625-15.656-14.535Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M124.805 12.5c62.239 0 112.695 50.367 112.695 112.504 0 62.126-50.453 112.496-112.695 112.496-51.59 0-95.048-34.62-108.423-81.841l43.199 17.817c2.924 14.57 15.835 25.572 31.276 25.572 17.59 0 31.9-14.283 31.9-31.846 0-.503-.013-1.01-.038-1.505l38.31-27.288c.32.025.642.025.965.025 23.435 0 42.498-19.035 42.498-42.43 0-23.394-19.063-42.427-42.498-42.427-23.437 0-42.5 19.033-42.5 42.427v.55L92.633 135.42a37.425 37.425 0 0 0-1.779-.054 31.739 31.739 0 0 0-17.952 5.542L12.5 115.979C17.108 58.068 65.606 12.5 124.805 12.5ZM83.12 183.201c8.985 3.741 19.31-.5 23.048-9.473 3.744-8.97-.505-19.27-9.49-23.008l-14.3-5.902c5.514-2.078 11.788-2.167 17.645.267 5.903 2.456 10.493 7.06 12.926 12.962a23.674 23.674 0 0 1-.036 18.283c-5.077 12.171-19.121 17.942-31.304 12.876-5.635-2.345-9.879-6.615-12.332-11.714l13.843 5.71Zm107.187-87.197c0 15.587-12.702 28.267-28.318 28.267-15.614 0-28.318-12.677-28.318-28.267 0-15.587 12.704-28.27 28.318-28.27 15.616 0 28.318 12.683 28.318 28.27Zm-49.544-.048c0 11.726 9.525 21.235 21.274 21.235 11.75 0 21.275-9.506 21.275-21.235s-9.525-21.235-21.275-21.235c-11.749 0-21.274 9.506-21.274 21.235Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M235.498 171.082c-4.395 5.545-15.162 9.5-15.162 9.5l-80.105 28.773v-21.219l58.951-21.004c6.69-2.398 7.717-5.785 2.28-7.565-5.427-1.783-15.256-1.271-21.95 1.135l-39.28 13.834v-22.021l2.264-.766s11.35-4.017 27.311-5.785c15.96-1.758 35.503.24 50.845 6.055 17.29 5.464 19.236 13.517 14.846 19.063Zm-87.64-36.132V80.686c0-6.373-1.177-12.24-7.156-13.9-4.579-1.467-7.42 2.785-7.42 9.152v135.89l-36.648-11.631V38.17c15.582 2.892 38.283 9.73 50.487 13.844 31.036 10.656 41.56 23.918 41.56 53.8 0 29.125-17.98 40.164-40.824 29.135Zm-118.47 50.968c-17.748-4.999-20.703-15.413-12.612-21.413 7.476-5.54 20.192-9.71 20.192-9.71l52.546-18.685v21.301l-37.813 13.533c-6.68 2.397-7.707 5.79-2.278 7.569 5.431 1.778 15.264 1.272 21.954-1.13l18.137-6.582v19.057c-1.15.205-2.432.41-3.618.608-18.143 2.965-37.465 1.727-56.507-4.548Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" fill="currentColor" viewBox="0 0 250 250"><path d="M3.393 13.268A6.96 6.96 0 0 0 8 15a6.963 6.963 0 0 0 4.61-1.732C13.704 12.154 10.092 8.189 8 6.61c-2.09 1.579-5.703 5.544-4.607 6.658Zm6.51-8.4c1.458 1.726 4.366 6.014 3.546 7.53A6.968 6.968 0 0 0 15 8.002a6.963 6.963 0 0 0-2.082-4.979c-1.335-1.312-.016-.014-.048-.025a.457.457 0 0 0-.164-.024c-.344 0-1.157.252-2.802 1.893l-.001.001Zm-6.772-1.87c-.032.011-.048.025-.05.025A6.974 6.974 0 0 0 1 8.003c0 1.665.581 3.192 1.552 4.392-.816-1.517 2.087-5.803 3.548-7.528-1.645-1.644-2.461-1.894-2.805-1.894a.388.388 0 0 0-.165.028v-.002l.001-.001ZM8 3.072S6.281 2.067 4.94 2.018c-.527-.017-.848.172-.888.199C5.305 1.377 6.635 1 7.991 1H8c1.363 0 2.686.376 3.947 1.217-.04-.028-.359-.217-.887-.199C9.718 2.067 8 3.069 8 3.069v.004-.001Z" style="fill-rule:nonzero" transform="translate(-3.571 -3.571) scale(16.0714)"/></svg>
+
+</div>
+</div>
+</div>
+<div>
+
+</div>
+</div>
+<div style='margin-top: 0.2rem'>
+<div class='watch-area'>
+<div class='details-area'>
+</div>
+<div>
+<div class='dropdown add-dropdown w-100'>
+<div class='w-100 add-dropdown-toggle cursor-pointer' data-toggle='dropdown'>
+<button class='btn btn-outline-secondary dropdown-toggle add-button text-responsive' type='button'>
+Add to ..
+</button>
+</div>
+<div class='dropdown-menu watch-button-dropdown'>
+<div class='btn-group-vertical w-100'>
+<a class='btn watch-button text-responsive watch btn-outline-info' href='/signup'><span class='symbol far'>&#x1f514;</span>&nbsp;<span class='text'>Add to wishlist</span></a>
+
+<a class='btn watch-button text-responsive owned btn-outline-primary' href='/signup'><span class='symbol far'>&#xf058;</span>&nbsp;<span class='text'>Add to collection</span></a>
+
+<form action='/items/ecf8da6b-3a5e-419d-bfd7-b2ad079f0200/rating' class='rating-input btn-group dummy-rating-input' method='POST'><div class='btn btn-outline-secondary'>
+<span><a aria-label='1 star' class='star' data-value='1'></a><a aria-label='2 stars' class='star' data-value='2'></a><a aria-label='3 stars' class='star' data-value='3'></a><a aria-label='4 stars' class='star' data-value='4'></a><a aria-label='5 stars' class='star' data-value='5'></a></span>
+</div></form>
+<a class='btn watch-button text-responsive hide btn-outline-dark' href='/signup'><span class='symbol fas'>&#xf070;</span>&nbsp;<span class='text'>Hide</span></a>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<div class='col d-block'>
+<div class='h-100'>
+<div class='position-relative'>
+<div class='d-flex flex-column img-frame' style='aspect-ratio: 1.75 / 1'>
+<div class='w-100 h-100'>
+<picture style='display: contents;'><source type='image/webp' srcset='https://cdn.dekudeals.com/images/4ba4471d533c16e433fa25516e07e5e89359a844/w540.webp'/><img class='w-100 h-100 tiny' style=' background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASACADASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAUBAwQC/8QAJhAAAgEDAwQBBQAAAAAAAAAAAQIDAAQREiExBRNBkRQiUWFxgf/EABcBAAMBAAAAAAAAAAAAAAAAAAEDBAD/xAAaEQADAAMBAAAAAAAAAAAAAAAAAQIREjED/9oADAMBAAIRAxEAPwBHdyzkwmPYY0/SPArXY2t5cyBBKB5ywxtVEcrRuCGPHinPS75XmUHVkHhjt791S51WEavR29q6cPD8dF0Sd08ksNO2RsP5k5/Fa7ZVZ9SykRPupzkbcjPnmi5PTDIySW6yJ3AGzLlmbfAJ507+Nqxt1B7m8KnZEAVEQYVF+wFL1dJquBVJPMiiDk1JooqoSUlVLcD1TS2ABjwMfqiilvoT/9k=); background-size: cover;' src='https://cdn.dekudeals.com/images/4ba4471d533c16e433fa25516e07e5e89359a844/w540.jpg' width='1920' height='1080' alt=''  /></picture>
+</div>
+</div>
+<div class='d-flex flex-column' style='gap: 0.2rem;'>
+<div class='d-flex'>
+<a class='main-link flex-grow-1 w-100' href='/items/life-is-strange-double-exposure'>
+<h6 class='line-clamp-3-to-2 mt-1 tw:wrap-break-word' style='margin-bottom: 0rem;'>Life is Strange: Double Exposure</h6>
+</a>
+</div>
+<div class='d-flex align-items-center text-tight flex-wrap text-responsive' style='gap: 0.5rem; row-gap: 0.2rem;'>
+<s class='text-muted'>$49.99</s>
+<strong>$24.99</strong>
+<span class='badge badge-danger p-1'>-50%</span>
+</div>
+<div class='d-none d-md-flex align-items-center' style='gap: 0.25rem'>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M60.67 13.246c2.935-.513 9.599-.653 31.778-.7 27.305-.046 28.097 0 28.563.84.326.652.466 36.243.466 111.805 0 101.93-.047 110.921-.746 111.62-.698.699-3.401.745-29.494.559-25.209-.14-29.123-.28-32.198-.978-23.577-5.497-40.165-22.129-45.337-45.468-.932-4.333-.979-5.637-1.119-61.726-.233-61.074-.093-65.686 1.957-73.56 5.685-21.801 23.717-38.386 46.13-42.392Zm42.169 17.423-18.033.046c-19.943.047-22.785.326-28.935 2.795-12.255 4.892-21.341 15.746-24.137 28.837-.978 4.612-.978 120.518.047 125.223 3.122 15.047 14.258 26.6 29.262 30.467 3.494.885 5.358.978 22.831 1.164l18.965.233V30.67ZM64.677 59.133c11.742-2.33 23.111 5.683 25.115 17.656 1.724 10.062-4.38 19.892-14.491 23.293-2.47.838-3.774.978-7.455.838-4.054-.14-4.846-.326-7.968-1.863-4.52-2.236-7.828-5.544-10.018-10.063-1.491-2.981-1.724-3.96-1.91-7.64-.373-7.08 2.05-13.09 6.942-17.33 2.376-2.096 6.85-4.332 9.785-4.891Zm79.492-46.307c.14-.186 9.459-.326 20.642-.326 16.215 0 21.247.14 24.509.7 24.323 4.192 42.821 22.5 47.434 46.771.653 3.401.746 11.367.746 64.801 0 66.944.093 64.615-2.843 73.373-.792 2.282-2.33 5.963-3.494 8.152-9.086 17.097-25.768 28.604-44.685 30.747-4.473.466-40.632.652-41.89.186-.699-.28-.745-10.575-.745-112.178 0-61.587.14-112.086.326-112.226Zm49.764 101.464c-11.649-3.028-23.764 3.68-27.258 15.094-1.165 3.634-1.212 9.597-.187 13.137 3.402 11.554 15.796 18.588 27.445 15.56 7.176-1.91 12.767-7.081 15.61-14.442 1.537-4.006 1.584-10.435.046-14.814-2.423-7.081-8.387-12.625-15.656-14.535Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M124.805 12.5c62.239 0 112.695 50.367 112.695 112.504 0 62.126-50.453 112.496-112.695 112.496-51.59 0-95.048-34.62-108.423-81.841l43.199 17.817c2.924 14.57 15.835 25.572 31.276 25.572 17.59 0 31.9-14.283 31.9-31.846 0-.503-.013-1.01-.038-1.505l38.31-27.288c.32.025.642.025.965.025 23.435 0 42.498-19.035 42.498-42.43 0-23.394-19.063-42.427-42.498-42.427-23.437 0-42.5 19.033-42.5 42.427v.55L92.633 135.42a37.425 37.425 0 0 0-1.779-.054 31.739 31.739 0 0 0-17.952 5.542L12.5 115.979C17.108 58.068 65.606 12.5 124.805 12.5ZM83.12 183.201c8.985 3.741 19.31-.5 23.048-9.473 3.744-8.97-.505-19.27-9.49-23.008l-14.3-5.902c5.514-2.078 11.788-2.167 17.645.267 5.903 2.456 10.493 7.06 12.926 12.962a23.674 23.674 0 0 1-.036 18.283c-5.077 12.171-19.121 17.942-31.304 12.876-5.635-2.345-9.879-6.615-12.332-11.714l13.843 5.71Zm107.187-87.197c0 15.587-12.702 28.267-28.318 28.267-15.614 0-28.318-12.677-28.318-28.267 0-15.587 12.704-28.27 28.318-28.27 15.616 0 28.318 12.683 28.318 28.27Zm-49.544-.048c0 11.726 9.525 21.235 21.274 21.235 11.75 0 21.275-9.506 21.275-21.235s-9.525-21.235-21.275-21.235c-11.749 0-21.274 9.506-21.274 21.235Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M235.498 171.082c-4.395 5.545-15.162 9.5-15.162 9.5l-80.105 28.773v-21.219l58.951-21.004c6.69-2.398 7.717-5.785 2.28-7.565-5.427-1.783-15.256-1.271-21.95 1.135l-39.28 13.834v-22.021l2.264-.766s11.35-4.017 27.311-5.785c15.96-1.758 35.503.24 50.845 6.055 17.29 5.464 19.236 13.517 14.846 19.063Zm-87.64-36.132V80.686c0-6.373-1.177-12.24-7.156-13.9-4.579-1.467-7.42 2.785-7.42 9.152v135.89l-36.648-11.631V38.17c15.582 2.892 38.283 9.73 50.487 13.844 31.036 10.656 41.56 23.918 41.56 53.8 0 29.125-17.98 40.164-40.824 29.135Zm-118.47 50.968c-17.748-4.999-20.703-15.413-12.612-21.413 7.476-5.54 20.192-9.71 20.192-9.71l52.546-18.685v21.301l-37.813 13.533c-6.68 2.397-7.707 5.79-2.278 7.569 5.431 1.778 15.264 1.272 21.954-1.13l18.137-6.582v19.057c-1.15.205-2.432.41-3.618.608-18.143 2.965-37.465 1.727-56.507-4.548Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" fill="currentColor" viewBox="0 0 250 250"><path d="M3.393 13.268A6.96 6.96 0 0 0 8 15a6.963 6.963 0 0 0 4.61-1.732C13.704 12.154 10.092 8.189 8 6.61c-2.09 1.579-5.703 5.544-4.607 6.658Zm6.51-8.4c1.458 1.726 4.366 6.014 3.546 7.53A6.968 6.968 0 0 0 15 8.002a6.963 6.963 0 0 0-2.082-4.979c-1.335-1.312-.016-.014-.048-.025a.457.457 0 0 0-.164-.024c-.344 0-1.157.252-2.802 1.893l-.001.001Zm-6.772-1.87c-.032.011-.048.025-.05.025A6.974 6.974 0 0 0 1 8.003c0 1.665.581 3.192 1.552 4.392-.816-1.517 2.087-5.803 3.548-7.528-1.645-1.644-2.461-1.894-2.805-1.894a.388.388 0 0 0-.165.028v-.002l.001-.001ZM8 3.072S6.281 2.067 4.94 2.018c-.527-.017-.848.172-.888.199C5.305 1.377 6.635 1 7.991 1H8c1.363 0 2.686.376 3.947 1.217-.04-.028-.359-.217-.887-.199C9.718 2.067 8 3.069 8 3.069v.004-.001Z" style="fill-rule:nonzero" transform="translate(-3.571 -3.571) scale(16.0714)"/></svg>
+
+</div>
+</div>
+</div>
+<div>
+
+</div>
+</div>
+<div style='margin-top: 0.2rem'>
+<div class='watch-area'>
+<div class='details-area'>
+</div>
+<div>
+<div class='dropdown add-dropdown w-100'>
+<div class='w-100 add-dropdown-toggle cursor-pointer' data-toggle='dropdown'>
+<button class='btn btn-outline-secondary dropdown-toggle add-button text-responsive' type='button'>
+Add to ..
+</button>
+</div>
+<div class='dropdown-menu watch-button-dropdown'>
+<div class='btn-group-vertical w-100'>
+<a class='btn watch-button text-responsive watch btn-outline-info' href='/signup'><span class='symbol far'>&#x1f514;</span>&nbsp;<span class='text'>Add to wishlist</span></a>
+
+<a class='btn watch-button text-responsive owned btn-outline-primary' href='/signup'><span class='symbol far'>&#xf058;</span>&nbsp;<span class='text'>Add to collection</span></a>
+
+<form action='/items/9f037797-c493-4e12-b773-a1a9293fa68a/rating' class='rating-input btn-group dummy-rating-input' method='POST'><div class='btn btn-outline-secondary'>
+<span><a aria-label='1 star' class='star' data-value='1'></a><a aria-label='2 stars' class='star' data-value='2'></a><a aria-label='3 stars' class='star' data-value='3'></a><a aria-label='4 stars' class='star' data-value='4'></a><a aria-label='5 stars' class='star' data-value='5'></a></span>
+</div></form>
+<a class='btn watch-button text-responsive hide btn-outline-dark' href='/signup'><span class='symbol fas'>&#xf070;</span>&nbsp;<span class='text'>Hide</span></a>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<div class='col d-block'>
+<div class='h-100'>
+<div class='position-relative'>
+<div class='d-flex flex-column img-frame' style='aspect-ratio: 1.75 / 1'>
+<div class='w-100 h-100'>
+<picture style='display: contents;'><source type='image/webp' srcset='https://cdn.dekudeals.com/images/a4e5a3c2f79b27f9f0a07cb330a79d8769a36313/w540.webp'/><img class='w-100 h-100 tiny' style=' background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASACADAREAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgQFBv/EACoQAAIBAgUBBwUAAAAAAAAAAAECAwQRAAUSITFBBhMUMlGBsSJhcZGh/8QAGAEAAwEBAAAAAAAAAAAAAAAAAQIDAAT/xAAbEQADAQADAQAAAAAAAAAAAAAAAQIREiExA//aAAwDAQACEQMRAD8ADtWlbNXNIzMkEJ0xxhvLtzt1ON82vC3HEmKUud55eGKGpJ7u4UFQxYfe/wDMCsQZjWbHJcxevy7xE40NCWSVF4v6/r5wojWPCjTzpUIWQMLdGFsABErafL3l1TuNQcswvsT1wjeLovPJrwRmWibNVqqa6IBbQtt+nH4wHWlJlpdlWHLYIqUiJms7GRmDfU1/bDJnPWt9hwxrSyh+/ka19ne/PtgcgKTJ1zNr5PmPXDyVp4gMtZi+5PPrgUhobNZTk+GTc8H5whO/RSYnvDucYdeH/9k=); background-size: cover;' src='https://cdn.dekudeals.com/images/a4e5a3c2f79b27f9f0a07cb330a79d8769a36313/w540.jpg' width='1920' height='1080' alt=''  /></picture>
+</div>
+</div>
+<div class='d-flex flex-column' style='gap: 0.2rem;'>
+<div class='d-flex'>
+<a class='main-link flex-grow-1 w-100' href='/items/life-is-strange-arcadia-bay-collection'>
+<h6 class='line-clamp-3-to-2 mt-1 tw:wrap-break-word' style='margin-bottom: 0rem;'>Life is Strange Arcadia Bay Collection</h6>
+</a>
+</div>
+<div class='d-flex align-items-center text-tight flex-wrap text-responsive' style='gap: 0.5rem; row-gap: 0.2rem;'>
+<strong>$39.99</strong>
+</div>
+<div class='d-none d-md-flex align-items-center' style='gap: 0.25rem'>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M60.67 13.246c2.935-.513 9.599-.653 31.778-.7 27.305-.046 28.097 0 28.563.84.326.652.466 36.243.466 111.805 0 101.93-.047 110.921-.746 111.62-.698.699-3.401.745-29.494.559-25.209-.14-29.123-.28-32.198-.978-23.577-5.497-40.165-22.129-45.337-45.468-.932-4.333-.979-5.637-1.119-61.726-.233-61.074-.093-65.686 1.957-73.56 5.685-21.801 23.717-38.386 46.13-42.392Zm42.169 17.423-18.033.046c-19.943.047-22.785.326-28.935 2.795-12.255 4.892-21.341 15.746-24.137 28.837-.978 4.612-.978 120.518.047 125.223 3.122 15.047 14.258 26.6 29.262 30.467 3.494.885 5.358.978 22.831 1.164l18.965.233V30.67ZM64.677 59.133c11.742-2.33 23.111 5.683 25.115 17.656 1.724 10.062-4.38 19.892-14.491 23.293-2.47.838-3.774.978-7.455.838-4.054-.14-4.846-.326-7.968-1.863-4.52-2.236-7.828-5.544-10.018-10.063-1.491-2.981-1.724-3.96-1.91-7.64-.373-7.08 2.05-13.09 6.942-17.33 2.376-2.096 6.85-4.332 9.785-4.891Zm79.492-46.307c.14-.186 9.459-.326 20.642-.326 16.215 0 21.247.14 24.509.7 24.323 4.192 42.821 22.5 47.434 46.771.653 3.401.746 11.367.746 64.801 0 66.944.093 64.615-2.843 73.373-.792 2.282-2.33 5.963-3.494 8.152-9.086 17.097-25.768 28.604-44.685 30.747-4.473.466-40.632.652-41.89.186-.699-.28-.745-10.575-.745-112.178 0-61.587.14-112.086.326-112.226Zm49.764 101.464c-11.649-3.028-23.764 3.68-27.258 15.094-1.165 3.634-1.212 9.597-.187 13.137 3.402 11.554 15.796 18.588 27.445 15.56 7.176-1.91 12.767-7.081 15.61-14.442 1.537-4.006 1.584-10.435.046-14.814-2.423-7.081-8.387-12.625-15.656-14.535Z"/></svg>
+
+</div>
+</div>
+</div>
+<div>
+
+</div>
+</div>
+<div style='margin-top: 0.2rem'>
+<div class='watch-area'>
+<div class='details-area'>
+</div>
+<div>
+<div class='dropdown add-dropdown w-100'>
+<div class='w-100 add-dropdown-toggle cursor-pointer' data-toggle='dropdown'>
+<button class='btn btn-outline-secondary dropdown-toggle add-button text-responsive' type='button'>
+Add to ..
+</button>
+</div>
+<div class='dropdown-menu watch-button-dropdown'>
+<div class='btn-group-vertical w-100'>
+<a class='btn watch-button text-responsive watch btn-outline-info' href='/signup'><span class='symbol far'>&#x1f514;</span>&nbsp;<span class='text'>Add to wishlist</span></a>
+
+<a class='btn watch-button text-responsive owned btn-outline-primary' href='/signup'><span class='symbol far'>&#xf058;</span>&nbsp;<span class='text'>Add to collection</span></a>
+
+<form action='/items/35101b52-4c84-45e1-a6f9-da1982bd6f76/rating' class='rating-input btn-group dummy-rating-input' method='POST'><div class='btn btn-outline-secondary'>
+<span><a aria-label='1 star' class='star' data-value='1'></a><a aria-label='2 stars' class='star' data-value='2'></a><a aria-label='3 stars' class='star' data-value='3'></a><a aria-label='4 stars' class='star' data-value='4'></a><a aria-label='5 stars' class='star' data-value='5'></a></span>
+</div></form>
+<a class='btn watch-button text-responsive hide btn-outline-dark' href='/signup'><span class='symbol fas'>&#xf070;</span>&nbsp;<span class='text'>Hide</span></a>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<div style='flex: 0 0 100%; max-width: 100%;'>
+<style>#mid_items_mobile{display:none}@media(min-width:320px){#mid_items_mobile{display:flex;min-width:320px;aspect-ratio:32/5;width:100%}}@media(min-width:576px){#mid_items_mobile{display:none;}}</style><div id="mid_items_mobile" class='ad-unit align-items-center justify-content-center mb-3'></div><script>if(window.innerWidth >= 320 && window.innerWidth < 576){window.ramp.que.push(function(){ window.ramp.spaAddAds([{"type":"leaderboard_btf","selectorId":"mid_items_mobile"}]) })};</script>
+</div>
+<div class='col d-block'>
+<div class='h-100'>
+<div class='position-relative'>
+<div class='d-flex flex-column img-frame' style='aspect-ratio: 1.75 / 1'>
+<div class='w-100 h-100'>
+<picture style='display: contents;'><source type='image/webp' srcset='https://cdn.dekudeals.com/images/590130cdb767f0022f4fa9929c919e198844c8dd/w540.webp'/><img class='w-100 h-100 tiny' style=' background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASACADAREAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABQMEBv/EACYQAAIBAwMDBAMAAAAAAAAAAAECAwAEEQUSISIxgRMzQXFCUWH/xAAZAQACAwEAAAAAAAAAAAAAAAACAwABBAX/xAAiEQACAgIDAAEFAAAAAAAAAAABAgADBBESITETMjNBgZH/2gAMAwEAAhEDEQA/AALC0s7mBi9uvT8hiCadVivYpYN3OxjUUWqQw7iCW2l21sxaN128kljzSEpu1ycjQjmxKUG2A1I3UFhNb9Eb7gfzLdPg1HGl2plV4lDrzHYgJhVyfTXxVgHyctkU9rGtLCRWshLAZGPNdfGAVdxtTaXcrEpeJS0gZt2drDg4Pb+VjvyOfKpv7D+Zgmydyt5FLJCxljaN2YBnJyDhQOP2OKqipWqI/IMBb30wXwzCJraybLpubHxQMRvqZC0PsCTeRKTkZ7UDk8TIn1CadYJS8YKdoGMAcYrPT2g3Ds9j6szaRFuYnk9z91txvufqRPJyl97o+qF/Ykz/2Q==); background-size: cover;' src='https://cdn.dekudeals.com/images/590130cdb767f0022f4fa9929c919e198844c8dd/w540.jpg' width='1920' height='1080' alt=''  /></picture>
+</div>
+</div>
+<div class='d-flex flex-column' style='gap: 0.2rem;'>
+<div class='d-flex'>
+<a class='main-link flex-grow-1 w-100' href='/items/life-is-strange-true-colors-deluxe-edition'>
+<h6 class='line-clamp-3-to-2 mt-1 tw:wrap-break-word' style='margin-bottom: 0rem;'>Life is Strange: True Colors - Deluxe Edition</h6>
+</a>
+</div>
+<div class='d-flex align-items-center text-tight flex-wrap text-responsive' style='gap: 0.5rem; row-gap: 0.2rem;'>
+<strong>$69.99</strong>
+</div>
+<div class='d-none d-md-flex align-items-center' style='gap: 0.25rem'>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M60.67 13.246c2.935-.513 9.599-.653 31.778-.7 27.305-.046 28.097 0 28.563.84.326.652.466 36.243.466 111.805 0 101.93-.047 110.921-.746 111.62-.698.699-3.401.745-29.494.559-25.209-.14-29.123-.28-32.198-.978-23.577-5.497-40.165-22.129-45.337-45.468-.932-4.333-.979-5.637-1.119-61.726-.233-61.074-.093-65.686 1.957-73.56 5.685-21.801 23.717-38.386 46.13-42.392Zm42.169 17.423-18.033.046c-19.943.047-22.785.326-28.935 2.795-12.255 4.892-21.341 15.746-24.137 28.837-.978 4.612-.978 120.518.047 125.223 3.122 15.047 14.258 26.6 29.262 30.467 3.494.885 5.358.978 22.831 1.164l18.965.233V30.67ZM64.677 59.133c11.742-2.33 23.111 5.683 25.115 17.656 1.724 10.062-4.38 19.892-14.491 23.293-2.47.838-3.774.978-7.455.838-4.054-.14-4.846-.326-7.968-1.863-4.52-2.236-7.828-5.544-10.018-10.063-1.491-2.981-1.724-3.96-1.91-7.64-.373-7.08 2.05-13.09 6.942-17.33 2.376-2.096 6.85-4.332 9.785-4.891Zm79.492-46.307c.14-.186 9.459-.326 20.642-.326 16.215 0 21.247.14 24.509.7 24.323 4.192 42.821 22.5 47.434 46.771.653 3.401.746 11.367.746 64.801 0 66.944.093 64.615-2.843 73.373-.792 2.282-2.33 5.963-3.494 8.152-9.086 17.097-25.768 28.604-44.685 30.747-4.473.466-40.632.652-41.89.186-.699-.28-.745-10.575-.745-112.178 0-61.587.14-112.086.326-112.226Zm49.764 101.464c-11.649-3.028-23.764 3.68-27.258 15.094-1.165 3.634-1.212 9.597-.187 13.137 3.402 11.554 15.796 18.588 27.445 15.56 7.176-1.91 12.767-7.081 15.61-14.442 1.537-4.006 1.584-10.435.046-14.814-2.423-7.081-8.387-12.625-15.656-14.535Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M124.805 12.5c62.239 0 112.695 50.367 112.695 112.504 0 62.126-50.453 112.496-112.695 112.496-51.59 0-95.048-34.62-108.423-81.841l43.199 17.817c2.924 14.57 15.835 25.572 31.276 25.572 17.59 0 31.9-14.283 31.9-31.846 0-.503-.013-1.01-.038-1.505l38.31-27.288c.32.025.642.025.965.025 23.435 0 42.498-19.035 42.498-42.43 0-23.394-19.063-42.427-42.498-42.427-23.437 0-42.5 19.033-42.5 42.427v.55L92.633 135.42a37.425 37.425 0 0 0-1.779-.054 31.739 31.739 0 0 0-17.952 5.542L12.5 115.979C17.108 58.068 65.606 12.5 124.805 12.5ZM83.12 183.201c8.985 3.741 19.31-.5 23.048-9.473 3.744-8.97-.505-19.27-9.49-23.008l-14.3-5.902c5.514-2.078 11.788-2.167 17.645.267 5.903 2.456 10.493 7.06 12.926 12.962a23.674 23.674 0 0 1-.036 18.283c-5.077 12.171-19.121 17.942-31.304 12.876-5.635-2.345-9.879-6.615-12.332-11.714l13.843 5.71Zm107.187-87.197c0 15.587-12.702 28.267-28.318 28.267-15.614 0-28.318-12.677-28.318-28.267 0-15.587 12.704-28.27 28.318-28.27 15.616 0 28.318 12.683 28.318 28.27Zm-49.544-.048c0 11.726 9.525 21.235 21.274 21.235 11.75 0 21.275-9.506 21.275-21.235s-9.525-21.235-21.275-21.235c-11.749 0-21.274 9.506-21.274 21.235Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M235.498 171.082c-4.395 5.545-15.162 9.5-15.162 9.5l-80.105 28.773v-21.219l58.951-21.004c6.69-2.398 7.717-5.785 2.28-7.565-5.427-1.783-15.256-1.271-21.95 1.135l-39.28 13.834v-22.021l2.264-.766s11.35-4.017 27.311-5.785c15.96-1.758 35.503.24 50.845 6.055 17.29 5.464 19.236 13.517 14.846 19.063Zm-87.64-36.132V80.686c0-6.373-1.177-12.24-7.156-13.9-4.579-1.467-7.42 2.785-7.42 9.152v135.89l-36.648-11.631V38.17c15.582 2.892 38.283 9.73 50.487 13.844 31.036 10.656 41.56 23.918 41.56 53.8 0 29.125-17.98 40.164-40.824 29.135Zm-118.47 50.968c-17.748-4.999-20.703-15.413-12.612-21.413 7.476-5.54 20.192-9.71 20.192-9.71l52.546-18.685v21.301l-37.813 13.533c-6.68 2.397-7.707 5.79-2.278 7.569 5.431 1.778 15.264 1.272 21.954-1.13l18.137-6.582v19.057c-1.15.205-2.432.41-3.618.608-18.143 2.965-37.465 1.727-56.507-4.548Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" fill="currentColor" viewBox="0 0 250 250"><path d="M3.393 13.268A6.96 6.96 0 0 0 8 15a6.963 6.963 0 0 0 4.61-1.732C13.704 12.154 10.092 8.189 8 6.61c-2.09 1.579-5.703 5.544-4.607 6.658Zm6.51-8.4c1.458 1.726 4.366 6.014 3.546 7.53A6.968 6.968 0 0 0 15 8.002a6.963 6.963 0 0 0-2.082-4.979c-1.335-1.312-.016-.014-.048-.025a.457.457 0 0 0-.164-.024c-.344 0-1.157.252-2.802 1.893l-.001.001Zm-6.772-1.87c-.032.011-.048.025-.05.025A6.974 6.974 0 0 0 1 8.003c0 1.665.581 3.192 1.552 4.392-.816-1.517 2.087-5.803 3.548-7.528-1.645-1.644-2.461-1.894-2.805-1.894a.388.388 0 0 0-.165.028v-.002l.001-.001ZM8 3.072S6.281 2.067 4.94 2.018c-.527-.017-.848.172-.888.199C5.305 1.377 6.635 1 7.991 1H8c1.363 0 2.686.376 3.947 1.217-.04-.028-.359-.217-.887-.199C9.718 2.067 8 3.069 8 3.069v.004-.001Z" style="fill-rule:nonzero" transform="translate(-3.571 -3.571) scale(16.0714)"/></svg>
+
+</div>
+</div>
+</div>
+<div>
+
+</div>
+</div>
+<div style='margin-top: 0.2rem'>
+<div class='watch-area'>
+<div class='details-area'>
+</div>
+<div>
+<div class='dropdown add-dropdown w-100'>
+<div class='w-100 add-dropdown-toggle cursor-pointer' data-toggle='dropdown'>
+<button class='btn btn-outline-secondary dropdown-toggle add-button text-responsive' type='button'>
+Add to ..
+</button>
+</div>
+<div class='dropdown-menu watch-button-dropdown'>
+<div class='btn-group-vertical w-100'>
+<a class='btn watch-button text-responsive watch btn-outline-info' href='/signup'><span class='symbol far'>&#x1f514;</span>&nbsp;<span class='text'>Add to wishlist</span></a>
+
+<a class='btn watch-button text-responsive owned btn-outline-primary' href='/signup'><span class='symbol far'>&#xf058;</span>&nbsp;<span class='text'>Add to collection</span></a>
+
+<form action='/items/50e3fd40-b651-42e1-9ebb-1521c4af8d77/rating' class='rating-input btn-group dummy-rating-input' method='POST'><div class='btn btn-outline-secondary'>
+<span><a aria-label='1 star' class='star' data-value='1'></a><a aria-label='2 stars' class='star' data-value='2'></a><a aria-label='3 stars' class='star' data-value='3'></a><a aria-label='4 stars' class='star' data-value='4'></a><a aria-label='5 stars' class='star' data-value='5'></a></span>
+</div></form>
+<a class='btn watch-button text-responsive hide btn-outline-dark' href='/signup'><span class='symbol fas'>&#xf070;</span>&nbsp;<span class='text'>Hide</span></a>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<div class='col d-block'>
+<div class='h-100'>
+<div class='position-relative'>
+<div class='d-flex flex-column img-frame' style='aspect-ratio: 1.75 / 1'>
+<div class='w-100 h-100'>
+<picture style='display: contents;'><source type='image/webp' srcset='https://cdn.dekudeals.com/images/59628cb60c322cdcd81ae4a543b2bc27f2cd1dda/w540.webp'/><img class='w-100 h-100 tiny' style=' background-image:url(data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASACADASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAUDBAYB/8QAJhAAAgEDAwQCAwEAAAAAAAAAAQIDEQQABSETMUESYSKBM0Jxkf/EABcBAAMBAAAAAAAAAAAAAAAAAAECAwT/xAAYEQADAQEAAAAAAAAAAAAAAAAAAQIRQf/aAAwDAQACEQMRAD8Azljp0sq/joOxO1f9xxp+hrJKwlIUKPI99vWQ290Y1CtI3SgoMd6fco0oPIZKCtKg7HrXNDnAaQtDbQRpwo8dWAZnajFO/jTpvT6OR2dLlFsWZJplr4hfmfdT2FKfeMLiHT0aQcUjtIjBpJGLcanso/UZUubq306yMGlARiQfOcmrye6jJpVujOlwzyE8YHvHGkgIU8AFqD02wwzTRHh27lkW7v6OwrQGh67DKd+KW8QGw412H8GGGJIWf//Z); background-size: cover;' src='https://cdn.dekudeals.com/images/59628cb60c322cdcd81ae4a543b2bc27f2cd1dda/w540.jpg' width='1920' height='1080' alt=''  /></picture>
+</div>
+</div>
+<div class='d-flex flex-column' style='gap: 0.2rem;'>
+<div class='d-flex'>
+<a class='main-link flex-grow-1 w-100' href='/items/life-is-strange-double-exposure-ultimate-edition'>
+<h6 class='line-clamp-3-to-2 mt-1 tw:wrap-break-word' style='margin-bottom: 0rem;'>Life is Strange: Double Exposure Ultimate Edition</h6>
+</a>
+</div>
+<div class='d-flex align-items-center text-tight flex-wrap text-responsive' style='gap: 0.5rem; row-gap: 0.2rem;'>
+<strong>$79.99</strong>
+</div>
+<div class='d-none d-md-flex align-items-center' style='gap: 0.25rem'>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M60.67 13.246c2.935-.513 9.599-.653 31.778-.7 27.305-.046 28.097 0 28.563.84.326.652.466 36.243.466 111.805 0 101.93-.047 110.921-.746 111.62-.698.699-3.401.745-29.494.559-25.209-.14-29.123-.28-32.198-.978-23.577-5.497-40.165-22.129-45.337-45.468-.932-4.333-.979-5.637-1.119-61.726-.233-61.074-.093-65.686 1.957-73.56 5.685-21.801 23.717-38.386 46.13-42.392Zm42.169 17.423-18.033.046c-19.943.047-22.785.326-28.935 2.795-12.255 4.892-21.341 15.746-24.137 28.837-.978 4.612-.978 120.518.047 125.223 3.122 15.047 14.258 26.6 29.262 30.467 3.494.885 5.358.978 22.831 1.164l18.965.233V30.67ZM64.677 59.133c11.742-2.33 23.111 5.683 25.115 17.656 1.724 10.062-4.38 19.892-14.491 23.293-2.47.838-3.774.978-7.455.838-4.054-.14-4.846-.326-7.968-1.863-4.52-2.236-7.828-5.544-10.018-10.063-1.491-2.981-1.724-3.96-1.91-7.64-.373-7.08 2.05-13.09 6.942-17.33 2.376-2.096 6.85-4.332 9.785-4.891Zm79.492-46.307c.14-.186 9.459-.326 20.642-.326 16.215 0 21.247.14 24.509.7 24.323 4.192 42.821 22.5 47.434 46.771.653 3.401.746 11.367.746 64.801 0 66.944.093 64.615-2.843 73.373-.792 2.282-2.33 5.963-3.494 8.152-9.086 17.097-25.768 28.604-44.685 30.747-4.473.466-40.632.652-41.89.186-.699-.28-.745-10.575-.745-112.178 0-61.587.14-112.086.326-112.226Zm49.764 101.464c-11.649-3.028-23.764 3.68-27.258 15.094-1.165 3.634-1.212 9.597-.187 13.137 3.402 11.554 15.796 18.588 27.445 15.56 7.176-1.91 12.767-7.081 15.61-14.442 1.537-4.006 1.584-10.435.046-14.814-2.423-7.081-8.387-12.625-15.656-14.535Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M124.805 12.5c62.239 0 112.695 50.367 112.695 112.504 0 62.126-50.453 112.496-112.695 112.496-51.59 0-95.048-34.62-108.423-81.841l43.199 17.817c2.924 14.57 15.835 25.572 31.276 25.572 17.59 0 31.9-14.283 31.9-31.846 0-.503-.013-1.01-.038-1.505l38.31-27.288c.32.025.642.025.965.025 23.435 0 42.498-19.035 42.498-42.43 0-23.394-19.063-42.427-42.498-42.427-23.437 0-42.5 19.033-42.5 42.427v.55L92.633 135.42a37.425 37.425 0 0 0-1.779-.054 31.739 31.739 0 0 0-17.952 5.542L12.5 115.979C17.108 58.068 65.606 12.5 124.805 12.5ZM83.12 183.201c8.985 3.741 19.31-.5 23.048-9.473 3.744-8.97-.505-19.27-9.49-23.008l-14.3-5.902c5.514-2.078 11.788-2.167 17.645.267 5.903 2.456 10.493 7.06 12.926 12.962a23.674 23.674 0 0 1-.036 18.283c-5.077 12.171-19.121 17.942-31.304 12.876-5.635-2.345-9.879-6.615-12.332-11.714l13.843 5.71Zm107.187-87.197c0 15.587-12.702 28.267-28.318 28.267-15.614 0-28.318-12.677-28.318-28.267 0-15.587 12.704-28.27 28.318-28.27 15.616 0 28.318 12.683 28.318 28.27Zm-49.544-.048c0 11.726 9.525 21.235 21.274 21.235 11.75 0 21.275-9.506 21.275-21.235s-9.525-21.235-21.275-21.235c-11.749 0-21.274 9.506-21.274 21.235Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M235.498 171.082c-4.395 5.545-15.162 9.5-15.162 9.5l-80.105 28.773v-21.219l58.951-21.004c6.69-2.398 7.717-5.785 2.28-7.565-5.427-1.783-15.256-1.271-21.95 1.135l-39.28 13.834v-22.021l2.264-.766s11.35-4.017 27.311-5.785c15.96-1.758 35.503.24 50.845 6.055 17.29 5.464 19.236 13.517 14.846 19.063Zm-87.64-36.132V80.686c0-6.373-1.177-12.24-7.156-13.9-4.579-1.467-7.42 2.785-7.42 9.152v135.89l-36.648-11.631V38.17c15.582 2.892 38.283 9.73 50.487 13.844 31.036 10.656 41.56 23.918 41.56 53.8 0 29.125-17.98 40.164-40.824 29.135Zm-118.47 50.968c-17.748-4.999-20.703-15.413-12.612-21.413 7.476-5.54 20.192-9.71 20.192-9.71l52.546-18.685v21.301l-37.813 13.533c-6.68 2.397-7.707 5.79-2.278 7.569 5.431 1.778 15.264 1.272 21.954-1.13l18.137-6.582v19.057c-1.15.205-2.432.41-3.618.608-18.143 2.965-37.465 1.727-56.507-4.548Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" fill="currentColor" viewBox="0 0 250 250"><path d="M3.393 13.268A6.96 6.96 0 0 0 8 15a6.963 6.963 0 0 0 4.61-1.732C13.704 12.154 10.092 8.189 8 6.61c-2.09 1.579-5.703 5.544-4.607 6.658Zm6.51-8.4c1.458 1.726 4.366 6.014 3.546 7.53A6.968 6.968 0 0 0 15 8.002a6.963 6.963 0 0 0-2.082-4.979c-1.335-1.312-.016-.014-.048-.025a.457.457 0 0 0-.164-.024c-.344 0-1.157.252-2.802 1.893l-.001.001Zm-6.772-1.87c-.032.011-.048.025-.05.025A6.974 6.974 0 0 0 1 8.003c0 1.665.581 3.192 1.552 4.392-.816-1.517 2.087-5.803 3.548-7.528-1.645-1.644-2.461-1.894-2.805-1.894a.388.388 0 0 0-.165.028v-.002l.001-.001ZM8 3.072S6.281 2.067 4.94 2.018c-.527-.017-.848.172-.888.199C5.305 1.377 6.635 1 7.991 1H8c1.363 0 2.686.376 3.947 1.217-.04-.028-.359-.217-.887-.199C9.718 2.067 8 3.069 8 3.069v.004-.001Z" style="fill-rule:nonzero" transform="translate(-3.571 -3.571) scale(16.0714)"/></svg>
+
+</div>
+</div>
+</div>
+<div>
+
+</div>
+</div>
+<div style='margin-top: 0.2rem'>
+<div class='watch-area'>
+<div class='details-area'>
+</div>
+<div>
+<div class='dropdown add-dropdown w-100'>
+<div class='w-100 add-dropdown-toggle cursor-pointer' data-toggle='dropdown'>
+<button class='btn btn-outline-secondary dropdown-toggle add-button text-responsive' type='button'>
+Add to ..
+</button>
+</div>
+<div class='dropdown-menu watch-button-dropdown'>
+<div class='btn-group-vertical w-100'>
+<a class='btn watch-button text-responsive watch btn-outline-info' href='/signup'><span class='symbol far'>&#x1f514;</span>&nbsp;<span class='text'>Add to wishlist</span></a>
+
+<a class='btn watch-button text-responsive owned btn-outline-primary' href='/signup'><span class='symbol far'>&#xf058;</span>&nbsp;<span class='text'>Add to collection</span></a>
+
+<form action='/items/7a34a549-aa34-43ff-9b81-74979818dbcb/rating' class='rating-input btn-group dummy-rating-input' method='POST'><div class='btn btn-outline-secondary'>
+<span><a aria-label='1 star' class='star' data-value='1'></a><a aria-label='2 stars' class='star' data-value='2'></a><a aria-label='3 stars' class='star' data-value='3'></a><a aria-label='4 stars' class='star' data-value='4'></a><a aria-label='5 stars' class='star' data-value='5'></a></span>
+</div></form>
+<a class='btn watch-button text-responsive hide btn-outline-dark' href='/signup'><span class='symbol fas'>&#xf070;</span>&nbsp;<span class='text'>Hide</span></a>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<div class='col d-block'>
+<div class='h-100'>
+<div class='position-relative'>
+<div class='d-flex flex-column img-frame' style='aspect-ratio: 1.75 / 1'>
+<div class='w-100 h-100'>
+<picture style='display: contents;'><source type='image/webp' srcset='https://cdn.dekudeals.com/images/8b4537182eca67c47cf22e9737afed29049986a8/w540.webp'/><img class='w-100 h-100 tiny' style=' background-image:url(data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASACADASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAUDBAYB/8QAJBAAAgICAAcAAwEAAAAAAAAAAQIDEQQABSETMRJBYSKBQnH/xAAXAQADAQAAAAAAAAAAAAAAAAABAgME/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAECEUH/2gAMAwEAAhEDEQA/AM3h4EjijGa9Gu+uOHcFSaRhIfAKPI2OdfNix8oxqFaRu1Chrvh+SjSg9QyULqweR73uhrAaQtDjQRp0UeO2AZnamKe/Gu3Ov0djw6yUXBZkmmW/EL+Z+2fQqv3rDIh4ejSDpSO0iMGkkYt01PpR/I2pk5WPw7CMHCgIxIPznJt5PtjZpVujOlwzyE9MD7rjhICFPABbB7ctNN00R4dy5ZFy8+nYXQNHvyG088VjxAch015D/BppqSFn/9k=); background-size: cover;' src='https://cdn.dekudeals.com/images/8b4537182eca67c47cf22e9737afed29049986a8/w540.jpg' width='1920' height='1080' alt=''  /></picture>
+</div>
+</div>
+<div class='d-flex flex-column' style='gap: 0.2rem;'>
+<div class='d-flex'>
+<a class='main-link flex-grow-1 w-100' href='/items/life-is-strange-double-exposure-deluxe-edition'>
+<h6 class='line-clamp-3-to-2 mt-1 tw:wrap-break-word' style='margin-bottom: 0rem;'>Life is Strange: Double Exposure Deluxe Edition</h6>
+</a>
+</div>
+<div class='d-flex align-items-center text-tight flex-wrap text-responsive' style='gap: 0.5rem; row-gap: 0.2rem;'>
+<strong>$59.99</strong>
+</div>
+<div class='d-none d-md-flex align-items-center' style='gap: 0.25rem'>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M60.67 13.246c2.935-.513 9.599-.653 31.778-.7 27.305-.046 28.097 0 28.563.84.326.652.466 36.243.466 111.805 0 101.93-.047 110.921-.746 111.62-.698.699-3.401.745-29.494.559-25.209-.14-29.123-.28-32.198-.978-23.577-5.497-40.165-22.129-45.337-45.468-.932-4.333-.979-5.637-1.119-61.726-.233-61.074-.093-65.686 1.957-73.56 5.685-21.801 23.717-38.386 46.13-42.392Zm42.169 17.423-18.033.046c-19.943.047-22.785.326-28.935 2.795-12.255 4.892-21.341 15.746-24.137 28.837-.978 4.612-.978 120.518.047 125.223 3.122 15.047 14.258 26.6 29.262 30.467 3.494.885 5.358.978 22.831 1.164l18.965.233V30.67ZM64.677 59.133c11.742-2.33 23.111 5.683 25.115 17.656 1.724 10.062-4.38 19.892-14.491 23.293-2.47.838-3.774.978-7.455.838-4.054-.14-4.846-.326-7.968-1.863-4.52-2.236-7.828-5.544-10.018-10.063-1.491-2.981-1.724-3.96-1.91-7.64-.373-7.08 2.05-13.09 6.942-17.33 2.376-2.096 6.85-4.332 9.785-4.891Zm79.492-46.307c.14-.186 9.459-.326 20.642-.326 16.215 0 21.247.14 24.509.7 24.323 4.192 42.821 22.5 47.434 46.771.653 3.401.746 11.367.746 64.801 0 66.944.093 64.615-2.843 73.373-.792 2.282-2.33 5.963-3.494 8.152-9.086 17.097-25.768 28.604-44.685 30.747-4.473.466-40.632.652-41.89.186-.699-.28-.745-10.575-.745-112.178 0-61.587.14-112.086.326-112.226Zm49.764 101.464c-11.649-3.028-23.764 3.68-27.258 15.094-1.165 3.634-1.212 9.597-.187 13.137 3.402 11.554 15.796 18.588 27.445 15.56 7.176-1.91 12.767-7.081 15.61-14.442 1.537-4.006 1.584-10.435.046-14.814-2.423-7.081-8.387-12.625-15.656-14.535Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M124.805 12.5c62.239 0 112.695 50.367 112.695 112.504 0 62.126-50.453 112.496-112.695 112.496-51.59 0-95.048-34.62-108.423-81.841l43.199 17.817c2.924 14.57 15.835 25.572 31.276 25.572 17.59 0 31.9-14.283 31.9-31.846 0-.503-.013-1.01-.038-1.505l38.31-27.288c.32.025.642.025.965.025 23.435 0 42.498-19.035 42.498-42.43 0-23.394-19.063-42.427-42.498-42.427-23.437 0-42.5 19.033-42.5 42.427v.55L92.633 135.42a37.425 37.425 0 0 0-1.779-.054 31.739 31.739 0 0 0-17.952 5.542L12.5 115.979C17.108 58.068 65.606 12.5 124.805 12.5ZM83.12 183.201c8.985 3.741 19.31-.5 23.048-9.473 3.744-8.97-.505-19.27-9.49-23.008l-14.3-5.902c5.514-2.078 11.788-2.167 17.645.267 5.903 2.456 10.493 7.06 12.926 12.962a23.674 23.674 0 0 1-.036 18.283c-5.077 12.171-19.121 17.942-31.304 12.876-5.635-2.345-9.879-6.615-12.332-11.714l13.843 5.71Zm107.187-87.197c0 15.587-12.702 28.267-28.318 28.267-15.614 0-28.318-12.677-28.318-28.267 0-15.587 12.704-28.27 28.318-28.27 15.616 0 28.318 12.683 28.318 28.27Zm-49.544-.048c0 11.726 9.525 21.235 21.274 21.235 11.75 0 21.275-9.506 21.275-21.235s-9.525-21.235-21.275-21.235c-11.749 0-21.274 9.506-21.274 21.235Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M235.498 171.082c-4.395 5.545-15.162 9.5-15.162 9.5l-80.105 28.773v-21.219l58.951-21.004c6.69-2.398 7.717-5.785 2.28-7.565-5.427-1.783-15.256-1.271-21.95 1.135l-39.28 13.834v-22.021l2.264-.766s11.35-4.017 27.311-5.785c15.96-1.758 35.503.24 50.845 6.055 17.29 5.464 19.236 13.517 14.846 19.063Zm-87.64-36.132V80.686c0-6.373-1.177-12.24-7.156-13.9-4.579-1.467-7.42 2.785-7.42 9.152v135.89l-36.648-11.631V38.17c15.582 2.892 38.283 9.73 50.487 13.844 31.036 10.656 41.56 23.918 41.56 53.8 0 29.125-17.98 40.164-40.824 29.135Zm-118.47 50.968c-17.748-4.999-20.703-15.413-12.612-21.413 7.476-5.54 20.192-9.71 20.192-9.71l52.546-18.685v21.301l-37.813 13.533c-6.68 2.397-7.707 5.79-2.278 7.569 5.431 1.778 15.264 1.272 21.954-1.13l18.137-6.582v19.057c-1.15.205-2.432.41-3.618.608-18.143 2.965-37.465 1.727-56.507-4.548Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" fill="currentColor" viewBox="0 0 250 250"><path d="M3.393 13.268A6.96 6.96 0 0 0 8 15a6.963 6.963 0 0 0 4.61-1.732C13.704 12.154 10.092 8.189 8 6.61c-2.09 1.579-5.703 5.544-4.607 6.658Zm6.51-8.4c1.458 1.726 4.366 6.014 3.546 7.53A6.968 6.968 0 0 0 15 8.002a6.963 6.963 0 0 0-2.082-4.979c-1.335-1.312-.016-.014-.048-.025a.457.457 0 0 0-.164-.024c-.344 0-1.157.252-2.802 1.893l-.001.001Zm-6.772-1.87c-.032.011-.048.025-.05.025A6.974 6.974 0 0 0 1 8.003c0 1.665.581 3.192 1.552 4.392-.816-1.517 2.087-5.803 3.548-7.528-1.645-1.644-2.461-1.894-2.805-1.894a.388.388 0 0 0-.165.028v-.002l.001-.001ZM8 3.072S6.281 2.067 4.94 2.018c-.527-.017-.848.172-.888.199C5.305 1.377 6.635 1 7.991 1H8c1.363 0 2.686.376 3.947 1.217-.04-.028-.359-.217-.887-.199C9.718 2.067 8 3.069 8 3.069v.004-.001Z" style="fill-rule:nonzero" transform="translate(-3.571 -3.571) scale(16.0714)"/></svg>
+
+</div>
+</div>
+</div>
+<div>
+
+</div>
+</div>
+<div style='margin-top: 0.2rem'>
+<div class='watch-area'>
+<div class='details-area'>
+</div>
+<div>
+<div class='dropdown add-dropdown w-100'>
+<div class='w-100 add-dropdown-toggle cursor-pointer' data-toggle='dropdown'>
+<button class='btn btn-outline-secondary dropdown-toggle add-button text-responsive' type='button'>
+Add to ..
+</button>
+</div>
+<div class='dropdown-menu watch-button-dropdown'>
+<div class='btn-group-vertical w-100'>
+<a class='btn watch-button text-responsive watch btn-outline-info' href='/signup'><span class='symbol far'>&#x1f514;</span>&nbsp;<span class='text'>Add to wishlist</span></a>
+
+<a class='btn watch-button text-responsive owned btn-outline-primary' href='/signup'><span class='symbol far'>&#xf058;</span>&nbsp;<span class='text'>Add to collection</span></a>
+
+<form action='/items/aa1700a5-f350-4c9e-911f-f753fe5863fc/rating' class='rating-input btn-group dummy-rating-input' method='POST'><div class='btn btn-outline-secondary'>
+<span><a aria-label='1 star' class='star' data-value='1'></a><a aria-label='2 stars' class='star' data-value='2'></a><a aria-label='3 stars' class='star' data-value='3'></a><a aria-label='4 stars' class='star' data-value='4'></a><a aria-label='5 stars' class='star' data-value='5'></a></span>
+</div></form>
+<a class='btn watch-button text-responsive hide btn-outline-dark' href='/signup'><span class='symbol fas'>&#xf070;</span>&nbsp;<span class='text'>Hide</span></a>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<div class='col d-block'>
+<div class='h-100'>
+<div class='position-relative'>
+<div class='d-flex flex-column img-frame' style='aspect-ratio: 1.75 / 1'>
+<div class='w-100 h-100'>
+<picture style='display: contents;'><source type='image/webp' srcset='https://cdn.dekudeals.com/images/89d855f181819571d48706ceb82d356cf1b566b8/w540.webp'/><img class='w-100 h-100 tiny' style=' background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASACADAREAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAgMEAAb/xAAnEAABAwIEBQUAAAAAAAAAAAABAgMRABIEIUGRBRMiMYEVM1Fhcf/EABkBAAMBAQEAAAAAAAAAAAAAAAEDBAIFAP/EACERAAICAgIDAAMAAAAAAAAAAAECAAMRIQRBEhMxIjJx/9oADAMBAAIRAxEAPwDlVYjHJHvK8pFdhxyF+NGjlWEZDR2H4m+20UuOuSDJiMxtU7PfnZh99h7h4vibjjaUtOugkgyogiNqC2W500977R3EJfxikXB9R/ADVSe478poX3kZBhEwDcoknQnKrA4IyTuJNCr1AReXkc0JtkdOhE/WlRchmAwxhXyLASzijKnH0uqRy0AWAgzdFY4tYKDcfcAW3EtrDI6EKJ+SK6QZUGIFsCfqJM2lM9htU1KjPyS4EJ/K2MunSl3j8x/JpdKY1on08iTHO7eKHH7iwTmYKIjM702w6jkO5//Z); background-size: cover;' src='https://cdn.dekudeals.com/images/89d855f181819571d48706ceb82d356cf1b566b8/w540.jpg' width='1920' height='1080' alt=''  /></picture>
+</div>
+</div>
+<div class='d-flex flex-column' style='gap: 0.2rem;'>
+<div class='d-flex'>
+<a class='main-link flex-grow-1 w-100' href='/items/life-is-strange-true-colors-deluxe-upgrade'>
+<h6 class='line-clamp-3-to-2 mt-1 tw:wrap-break-word' style='margin-bottom: 0rem;'>Life is Strange: True Colors - Deluxe Upgrade</h6>
+</a>
+</div>
+<div class='d-flex align-items-center text-tight flex-wrap text-responsive' style='gap: 0.5rem; row-gap: 0.2rem;'>
+<strong>$12.99</strong>
+</div>
+<div class='d-none d-md-flex align-items-center' style='gap: 0.25rem'>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M60.67 13.246c2.935-.513 9.599-.653 31.778-.7 27.305-.046 28.097 0 28.563.84.326.652.466 36.243.466 111.805 0 101.93-.047 110.921-.746 111.62-.698.699-3.401.745-29.494.559-25.209-.14-29.123-.28-32.198-.978-23.577-5.497-40.165-22.129-45.337-45.468-.932-4.333-.979-5.637-1.119-61.726-.233-61.074-.093-65.686 1.957-73.56 5.685-21.801 23.717-38.386 46.13-42.392Zm42.169 17.423-18.033.046c-19.943.047-22.785.326-28.935 2.795-12.255 4.892-21.341 15.746-24.137 28.837-.978 4.612-.978 120.518.047 125.223 3.122 15.047 14.258 26.6 29.262 30.467 3.494.885 5.358.978 22.831 1.164l18.965.233V30.67ZM64.677 59.133c11.742-2.33 23.111 5.683 25.115 17.656 1.724 10.062-4.38 19.892-14.491 23.293-2.47.838-3.774.978-7.455.838-4.054-.14-4.846-.326-7.968-1.863-4.52-2.236-7.828-5.544-10.018-10.063-1.491-2.981-1.724-3.96-1.91-7.64-.373-7.08 2.05-13.09 6.942-17.33 2.376-2.096 6.85-4.332 9.785-4.891Zm79.492-46.307c.14-.186 9.459-.326 20.642-.326 16.215 0 21.247.14 24.509.7 24.323 4.192 42.821 22.5 47.434 46.771.653 3.401.746 11.367.746 64.801 0 66.944.093 64.615-2.843 73.373-.792 2.282-2.33 5.963-3.494 8.152-9.086 17.097-25.768 28.604-44.685 30.747-4.473.466-40.632.652-41.89.186-.699-.28-.745-10.575-.745-112.178 0-61.587.14-112.086.326-112.226Zm49.764 101.464c-11.649-3.028-23.764 3.68-27.258 15.094-1.165 3.634-1.212 9.597-.187 13.137 3.402 11.554 15.796 18.588 27.445 15.56 7.176-1.91 12.767-7.081 15.61-14.442 1.537-4.006 1.584-10.435.046-14.814-2.423-7.081-8.387-12.625-15.656-14.535Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M124.805 12.5c62.239 0 112.695 50.367 112.695 112.504 0 62.126-50.453 112.496-112.695 112.496-51.59 0-95.048-34.62-108.423-81.841l43.199 17.817c2.924 14.57 15.835 25.572 31.276 25.572 17.59 0 31.9-14.283 31.9-31.846 0-.503-.013-1.01-.038-1.505l38.31-27.288c.32.025.642.025.965.025 23.435 0 42.498-19.035 42.498-42.43 0-23.394-19.063-42.427-42.498-42.427-23.437 0-42.5 19.033-42.5 42.427v.55L92.633 135.42a37.425 37.425 0 0 0-1.779-.054 31.739 31.739 0 0 0-17.952 5.542L12.5 115.979C17.108 58.068 65.606 12.5 124.805 12.5ZM83.12 183.201c8.985 3.741 19.31-.5 23.048-9.473 3.744-8.97-.505-19.27-9.49-23.008l-14.3-5.902c5.514-2.078 11.788-2.167 17.645.267 5.903 2.456 10.493 7.06 12.926 12.962a23.674 23.674 0 0 1-.036 18.283c-5.077 12.171-19.121 17.942-31.304 12.876-5.635-2.345-9.879-6.615-12.332-11.714l13.843 5.71Zm107.187-87.197c0 15.587-12.702 28.267-28.318 28.267-15.614 0-28.318-12.677-28.318-28.267 0-15.587 12.704-28.27 28.318-28.27 15.616 0 28.318 12.683 28.318 28.27Zm-49.544-.048c0 11.726 9.525 21.235 21.274 21.235 11.75 0 21.275-9.506 21.275-21.235s-9.525-21.235-21.275-21.235c-11.749 0-21.274 9.506-21.274 21.235Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M235.498 171.082c-4.395 5.545-15.162 9.5-15.162 9.5l-80.105 28.773v-21.219l58.951-21.004c6.69-2.398 7.717-5.785 2.28-7.565-5.427-1.783-15.256-1.271-21.95 1.135l-39.28 13.834v-22.021l2.264-.766s11.35-4.017 27.311-5.785c15.96-1.758 35.503.24 50.845 6.055 17.29 5.464 19.236 13.517 14.846 19.063Zm-87.64-36.132V80.686c0-6.373-1.177-12.24-7.156-13.9-4.579-1.467-7.42 2.785-7.42 9.152v135.89l-36.648-11.631V38.17c15.582 2.892 38.283 9.73 50.487 13.844 31.036 10.656 41.56 23.918 41.56 53.8 0 29.125-17.98 40.164-40.824 29.135Zm-118.47 50.968c-17.748-4.999-20.703-15.413-12.612-21.413 7.476-5.54 20.192-9.71 20.192-9.71l52.546-18.685v21.301l-37.813 13.533c-6.68 2.397-7.707 5.79-2.278 7.569 5.431 1.778 15.264 1.272 21.954-1.13l18.137-6.582v19.057c-1.15.205-2.432.41-3.618.608-18.143 2.965-37.465 1.727-56.507-4.548Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" fill="currentColor" viewBox="0 0 250 250"><path d="M3.393 13.268A6.96 6.96 0 0 0 8 15a6.963 6.963 0 0 0 4.61-1.732C13.704 12.154 10.092 8.189 8 6.61c-2.09 1.579-5.703 5.544-4.607 6.658Zm6.51-8.4c1.458 1.726 4.366 6.014 3.546 7.53A6.968 6.968 0 0 0 15 8.002a6.963 6.963 0 0 0-2.082-4.979c-1.335-1.312-.016-.014-.048-.025a.457.457 0 0 0-.164-.024c-.344 0-1.157.252-2.802 1.893l-.001.001Zm-6.772-1.87c-.032.011-.048.025-.05.025A6.974 6.974 0 0 0 1 8.003c0 1.665.581 3.192 1.552 4.392-.816-1.517 2.087-5.803 3.548-7.528-1.645-1.644-2.461-1.894-2.805-1.894a.388.388 0 0 0-.165.028v-.002l.001-.001ZM8 3.072S6.281 2.067 4.94 2.018c-.527-.017-.848.172-.888.199C5.305 1.377 6.635 1 7.991 1H8c1.363 0 2.686.376 3.947 1.217-.04-.028-.359-.217-.887-.199C9.718 2.067 8 3.069 8 3.069v.004-.001Z" style="fill-rule:nonzero" transform="translate(-3.571 -3.571) scale(16.0714)"/></svg>
+
+</div>
+</div>
+</div>
+<div>
+
+</div>
+</div>
+<div style='margin-top: 0.2rem'>
+<div class='watch-area'>
+<div class='details-area'>
+</div>
+<div>
+<div class='dropdown add-dropdown w-100'>
+<div class='w-100 add-dropdown-toggle cursor-pointer' data-toggle='dropdown'>
+<button class='btn btn-outline-secondary dropdown-toggle add-button text-responsive' type='button'>
+Add to ..
+</button>
+</div>
+<div class='dropdown-menu watch-button-dropdown'>
+<div class='btn-group-vertical w-100'>
+<a class='btn watch-button text-responsive watch btn-outline-info' href='/signup'><span class='symbol far'>&#x1f514;</span>&nbsp;<span class='text'>Add to wishlist</span></a>
+
+<a class='btn watch-button text-responsive owned btn-outline-primary' href='/signup'><span class='symbol far'>&#xf058;</span>&nbsp;<span class='text'>Add to collection</span></a>
+
+<form action='/items/93160ead-0d8b-4c88-b435-465dcbd14d3a/rating' class='rating-input btn-group dummy-rating-input' method='POST'><div class='btn btn-outline-secondary'>
+<span><a aria-label='1 star' class='star' data-value='1'></a><a aria-label='2 stars' class='star' data-value='2'></a><a aria-label='3 stars' class='star' data-value='3'></a><a aria-label='4 stars' class='star' data-value='4'></a><a aria-label='5 stars' class='star' data-value='5'></a></span>
+</div></form>
+<a class='btn watch-button text-responsive hide btn-outline-dark' href='/signup'><span class='symbol fas'>&#xf070;</span>&nbsp;<span class='text'>Hide</span></a>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<div class='col d-block'>
+<div class='h-100'>
+<div class='position-relative'>
+<div class='d-flex flex-column img-frame' style='aspect-ratio: 1.75 / 1'>
+<div class='w-100 h-100'>
+<picture style='display: contents;'><source type='image/webp' srcset='https://cdn.dekudeals.com/images/a102de217062212d18f260aee1ad1b8fe9ab8c01/w540.webp'/><img class='w-100 h-100 tiny' style=' background-image:url(data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASACADASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAYEBQID/8QAJxAAAgEDAgUEAwAAAAAAAAAAAQIDEQAEEiGBBVExQZETFSIjYbH/xAAYAQADAQEAAAAAAAAAAAAAAAABAgMABP/EABwRAAICAgMAAAAAAAAAAAAAAAEAEQMSMTJBcf/aAAwDAQACEQMRAD8Acc3MlhkEcCKxpqNa7Chr/B63vHyWkyGikUCigghSK8brsvHhfIkEjstWqdC+D++JsxIETIjIncgOGoy7bDrxJsZCYTBZEnMvcXKjhj/NBGWKk13FdrUMpixca3kR49aszFqcTfTm8ryZ+QiaUkLkEhtJcA+eouBLmKoMAdpZWJLMWqAOl4E5BaQAQvM5NO5uIrNU7n1ssu40or3OEX46R9I1ByAabj7XSRgCeSg7LtZZfPXyaWdeP//Z); background-size: cover;' src='https://cdn.dekudeals.com/images/a102de217062212d18f260aee1ad1b8fe9ab8c01/w540.jpg' width='1920' height='1080' alt=''  /></picture>
+</div>
+</div>
+<div class='d-flex flex-column' style='gap: 0.2rem;'>
+<div class='d-flex'>
+<a class='main-link flex-grow-1 w-100' href='/items/life-is-strange-double-exposure-ultimate-upgrade'>
+<h6 class='line-clamp-3-to-2 mt-1 tw:wrap-break-word' style='margin-bottom: 0rem;'>Life is Strange: Double Exposure Ultimate Upgrade</h6>
+</a>
+</div>
+<div class='d-flex align-items-center text-tight flex-wrap text-responsive' style='gap: 0.5rem; row-gap: 0.2rem;'>
+<strong>$20.00</strong>
+</div>
+<div class='d-none d-md-flex align-items-center' style='gap: 0.25rem'>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M60.67 13.246c2.935-.513 9.599-.653 31.778-.7 27.305-.046 28.097 0 28.563.84.326.652.466 36.243.466 111.805 0 101.93-.047 110.921-.746 111.62-.698.699-3.401.745-29.494.559-25.209-.14-29.123-.28-32.198-.978-23.577-5.497-40.165-22.129-45.337-45.468-.932-4.333-.979-5.637-1.119-61.726-.233-61.074-.093-65.686 1.957-73.56 5.685-21.801 23.717-38.386 46.13-42.392Zm42.169 17.423-18.033.046c-19.943.047-22.785.326-28.935 2.795-12.255 4.892-21.341 15.746-24.137 28.837-.978 4.612-.978 120.518.047 125.223 3.122 15.047 14.258 26.6 29.262 30.467 3.494.885 5.358.978 22.831 1.164l18.965.233V30.67ZM64.677 59.133c11.742-2.33 23.111 5.683 25.115 17.656 1.724 10.062-4.38 19.892-14.491 23.293-2.47.838-3.774.978-7.455.838-4.054-.14-4.846-.326-7.968-1.863-4.52-2.236-7.828-5.544-10.018-10.063-1.491-2.981-1.724-3.96-1.91-7.64-.373-7.08 2.05-13.09 6.942-17.33 2.376-2.096 6.85-4.332 9.785-4.891Zm79.492-46.307c.14-.186 9.459-.326 20.642-.326 16.215 0 21.247.14 24.509.7 24.323 4.192 42.821 22.5 47.434 46.771.653 3.401.746 11.367.746 64.801 0 66.944.093 64.615-2.843 73.373-.792 2.282-2.33 5.963-3.494 8.152-9.086 17.097-25.768 28.604-44.685 30.747-4.473.466-40.632.652-41.89.186-.699-.28-.745-10.575-.745-112.178 0-61.587.14-112.086.326-112.226Zm49.764 101.464c-11.649-3.028-23.764 3.68-27.258 15.094-1.165 3.634-1.212 9.597-.187 13.137 3.402 11.554 15.796 18.588 27.445 15.56 7.176-1.91 12.767-7.081 15.61-14.442 1.537-4.006 1.584-10.435.046-14.814-2.423-7.081-8.387-12.625-15.656-14.535Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M124.805 12.5c62.239 0 112.695 50.367 112.695 112.504 0 62.126-50.453 112.496-112.695 112.496-51.59 0-95.048-34.62-108.423-81.841l43.199 17.817c2.924 14.57 15.835 25.572 31.276 25.572 17.59 0 31.9-14.283 31.9-31.846 0-.503-.013-1.01-.038-1.505l38.31-27.288c.32.025.642.025.965.025 23.435 0 42.498-19.035 42.498-42.43 0-23.394-19.063-42.427-42.498-42.427-23.437 0-42.5 19.033-42.5 42.427v.55L92.633 135.42a37.425 37.425 0 0 0-1.779-.054 31.739 31.739 0 0 0-17.952 5.542L12.5 115.979C17.108 58.068 65.606 12.5 124.805 12.5ZM83.12 183.201c8.985 3.741 19.31-.5 23.048-9.473 3.744-8.97-.505-19.27-9.49-23.008l-14.3-5.902c5.514-2.078 11.788-2.167 17.645.267 5.903 2.456 10.493 7.06 12.926 12.962a23.674 23.674 0 0 1-.036 18.283c-5.077 12.171-19.121 17.942-31.304 12.876-5.635-2.345-9.879-6.615-12.332-11.714l13.843 5.71Zm107.187-87.197c0 15.587-12.702 28.267-28.318 28.267-15.614 0-28.318-12.677-28.318-28.267 0-15.587 12.704-28.27 28.318-28.27 15.616 0 28.318 12.683 28.318 28.27Zm-49.544-.048c0 11.726 9.525 21.235 21.274 21.235 11.75 0 21.275-9.506 21.275-21.235s-9.525-21.235-21.275-21.235c-11.749 0-21.274 9.506-21.274 21.235Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M235.498 171.082c-4.395 5.545-15.162 9.5-15.162 9.5l-80.105 28.773v-21.219l58.951-21.004c6.69-2.398 7.717-5.785 2.28-7.565-5.427-1.783-15.256-1.271-21.95 1.135l-39.28 13.834v-22.021l2.264-.766s11.35-4.017 27.311-5.785c15.96-1.758 35.503.24 50.845 6.055 17.29 5.464 19.236 13.517 14.846 19.063Zm-87.64-36.132V80.686c0-6.373-1.177-12.24-7.156-13.9-4.579-1.467-7.42 2.785-7.42 9.152v135.89l-36.648-11.631V38.17c15.582 2.892 38.283 9.73 50.487 13.844 31.036 10.656 41.56 23.918 41.56 53.8 0 29.125-17.98 40.164-40.824 29.135Zm-118.47 50.968c-17.748-4.999-20.703-15.413-12.612-21.413 7.476-5.54 20.192-9.71 20.192-9.71l52.546-18.685v21.301l-37.813 13.533c-6.68 2.397-7.707 5.79-2.278 7.569 5.431 1.778 15.264 1.272 21.954-1.13l18.137-6.582v19.057c-1.15.205-2.432.41-3.618.608-18.143 2.965-37.465 1.727-56.507-4.548Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" fill="currentColor" viewBox="0 0 250 250"><path d="M3.393 13.268A6.96 6.96 0 0 0 8 15a6.963 6.963 0 0 0 4.61-1.732C13.704 12.154 10.092 8.189 8 6.61c-2.09 1.579-5.703 5.544-4.607 6.658Zm6.51-8.4c1.458 1.726 4.366 6.014 3.546 7.53A6.968 6.968 0 0 0 15 8.002a6.963 6.963 0 0 0-2.082-4.979c-1.335-1.312-.016-.014-.048-.025a.457.457 0 0 0-.164-.024c-.344 0-1.157.252-2.802 1.893l-.001.001Zm-6.772-1.87c-.032.011-.048.025-.05.025A6.974 6.974 0 0 0 1 8.003c0 1.665.581 3.192 1.552 4.392-.816-1.517 2.087-5.803 3.548-7.528-1.645-1.644-2.461-1.894-2.805-1.894a.388.388 0 0 0-.165.028v-.002l.001-.001ZM8 3.072S6.281 2.067 4.94 2.018c-.527-.017-.848.172-.888.199C5.305 1.377 6.635 1 7.991 1H8c1.363 0 2.686.376 3.947 1.217-.04-.028-.359-.217-.887-.199C9.718 2.067 8 3.069 8 3.069v.004-.001Z" style="fill-rule:nonzero" transform="translate(-3.571 -3.571) scale(16.0714)"/></svg>
+
+</div>
+</div>
+</div>
+<div>
+
+</div>
+</div>
+<div style='margin-top: 0.2rem'>
+<div class='watch-area'>
+<div class='details-area'>
+</div>
+<div>
+<div class='dropdown add-dropdown w-100'>
+<div class='w-100 add-dropdown-toggle cursor-pointer' data-toggle='dropdown'>
+<button class='btn btn-outline-secondary dropdown-toggle add-button text-responsive' type='button'>
+Add to ..
+</button>
+</div>
+<div class='dropdown-menu watch-button-dropdown'>
+<div class='btn-group-vertical w-100'>
+<a class='btn watch-button text-responsive watch btn-outline-info' href='/signup'><span class='symbol far'>&#x1f514;</span>&nbsp;<span class='text'>Add to wishlist</span></a>
+
+<a class='btn watch-button text-responsive owned btn-outline-primary' href='/signup'><span class='symbol far'>&#xf058;</span>&nbsp;<span class='text'>Add to collection</span></a>
+
+<form action='/items/ebdae2ea-f84c-4b3a-840e-efc43fa317f3/rating' class='rating-input btn-group dummy-rating-input' method='POST'><div class='btn btn-outline-secondary'>
+<span><a aria-label='1 star' class='star' data-value='1'></a><a aria-label='2 stars' class='star' data-value='2'></a><a aria-label='3 stars' class='star' data-value='3'></a><a aria-label='4 stars' class='star' data-value='4'></a><a aria-label='5 stars' class='star' data-value='5'></a></span>
+</div></form>
+<a class='btn watch-button text-responsive hide btn-outline-dark' href='/signup'><span class='symbol fas'>&#xf070;</span>&nbsp;<span class='text'>Hide</span></a>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<div class='col d-block'>
+<div class='h-100'>
+<div class='position-relative'>
+<div class='d-flex flex-column img-frame' style='aspect-ratio: 1.75 / 1'>
+<div class='w-100 h-100'>
+<picture style='display: contents;'><source type='image/webp' srcset='https://cdn.dekudeals.com/images/9fe5934ecb811eb1092e77c478fd9bb5e8b8af72/w540.webp'/><img class='w-100 h-100 tiny' style=' background-image:url(data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASACADAREAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAABQQBAwb/xAAnEAABAwQBBAAHAAAAAAAAAAABAgMRBBIABSETUTFBBiIjMqHh8P/EABkBAAIDAQAAAAAAAAAAAAAAAAMEBQECAP/EACERAAICAgEFAQEAAAAAAAAAAAECABEDEkEEMVEhIkJx/9oADAMBAAIRAxEAPwDl2df1KltpSrQtQSVR4xtl0xl5IPio1InWKNPUO/N9JQCQE/fyQcIuXVsa0PrvFGx+ifEi9epunpngFHrXcWnggxmXy7ZHXxBNjpQfMM0OqioU2okhKoBIgkR2xVXLLcy+MK1RZ9t16pZLQhN0Xdj/AAwvUuKAk31iMci6wpSVIGoaZU5YQIiJ89z684ke9yPAr1F6utpjr1KC4KCFADuT+81jtWnbczTQ1Tbzq19QqVdHI9esMSLodph/qCdkTY2JMXT+MPlAsSX678/2DkuL6zC71XhKYVPIxahqZD8ia1RIZfAJg2yMo8SuDGvhkkOrAPFwyxKE/9k=); background-size: cover;' src='https://cdn.dekudeals.com/images/9fe5934ecb811eb1092e77c478fd9bb5e8b8af72/w540.jpg' width='1920' height='1080' alt=''  /></picture>
+</div>
+</div>
+<div class='d-flex flex-column' style='gap: 0.2rem;'>
+<div class='d-flex'>
+<a class='main-link flex-grow-1 w-100' href='/items/life-is-strange-true-colors-alex-outfit-pack'>
+<h6 class='line-clamp-3-to-2 mt-1 tw:wrap-break-word' style='margin-bottom: 0rem;'>Life is Strange: True Colors - Alex Outfit Pack</h6>
+</a>
+</div>
+<div class='d-flex align-items-center text-tight flex-wrap text-responsive' style='gap: 0.5rem; row-gap: 0.2rem;'>
+<strong>$3.99</strong>
+</div>
+<div class='d-none d-md-flex align-items-center' style='gap: 0.25rem'>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M60.67 13.246c2.935-.513 9.599-.653 31.778-.7 27.305-.046 28.097 0 28.563.84.326.652.466 36.243.466 111.805 0 101.93-.047 110.921-.746 111.62-.698.699-3.401.745-29.494.559-25.209-.14-29.123-.28-32.198-.978-23.577-5.497-40.165-22.129-45.337-45.468-.932-4.333-.979-5.637-1.119-61.726-.233-61.074-.093-65.686 1.957-73.56 5.685-21.801 23.717-38.386 46.13-42.392Zm42.169 17.423-18.033.046c-19.943.047-22.785.326-28.935 2.795-12.255 4.892-21.341 15.746-24.137 28.837-.978 4.612-.978 120.518.047 125.223 3.122 15.047 14.258 26.6 29.262 30.467 3.494.885 5.358.978 22.831 1.164l18.965.233V30.67ZM64.677 59.133c11.742-2.33 23.111 5.683 25.115 17.656 1.724 10.062-4.38 19.892-14.491 23.293-2.47.838-3.774.978-7.455.838-4.054-.14-4.846-.326-7.968-1.863-4.52-2.236-7.828-5.544-10.018-10.063-1.491-2.981-1.724-3.96-1.91-7.64-.373-7.08 2.05-13.09 6.942-17.33 2.376-2.096 6.85-4.332 9.785-4.891Zm79.492-46.307c.14-.186 9.459-.326 20.642-.326 16.215 0 21.247.14 24.509.7 24.323 4.192 42.821 22.5 47.434 46.771.653 3.401.746 11.367.746 64.801 0 66.944.093 64.615-2.843 73.373-.792 2.282-2.33 5.963-3.494 8.152-9.086 17.097-25.768 28.604-44.685 30.747-4.473.466-40.632.652-41.89.186-.699-.28-.745-10.575-.745-112.178 0-61.587.14-112.086.326-112.226Zm49.764 101.464c-11.649-3.028-23.764 3.68-27.258 15.094-1.165 3.634-1.212 9.597-.187 13.137 3.402 11.554 15.796 18.588 27.445 15.56 7.176-1.91 12.767-7.081 15.61-14.442 1.537-4.006 1.584-10.435.046-14.814-2.423-7.081-8.387-12.625-15.656-14.535Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M124.805 12.5c62.239 0 112.695 50.367 112.695 112.504 0 62.126-50.453 112.496-112.695 112.496-51.59 0-95.048-34.62-108.423-81.841l43.199 17.817c2.924 14.57 15.835 25.572 31.276 25.572 17.59 0 31.9-14.283 31.9-31.846 0-.503-.013-1.01-.038-1.505l38.31-27.288c.32.025.642.025.965.025 23.435 0 42.498-19.035 42.498-42.43 0-23.394-19.063-42.427-42.498-42.427-23.437 0-42.5 19.033-42.5 42.427v.55L92.633 135.42a37.425 37.425 0 0 0-1.779-.054 31.739 31.739 0 0 0-17.952 5.542L12.5 115.979C17.108 58.068 65.606 12.5 124.805 12.5ZM83.12 183.201c8.985 3.741 19.31-.5 23.048-9.473 3.744-8.97-.505-19.27-9.49-23.008l-14.3-5.902c5.514-2.078 11.788-2.167 17.645.267 5.903 2.456 10.493 7.06 12.926 12.962a23.674 23.674 0 0 1-.036 18.283c-5.077 12.171-19.121 17.942-31.304 12.876-5.635-2.345-9.879-6.615-12.332-11.714l13.843 5.71Zm107.187-87.197c0 15.587-12.702 28.267-28.318 28.267-15.614 0-28.318-12.677-28.318-28.267 0-15.587 12.704-28.27 28.318-28.27 15.616 0 28.318 12.683 28.318 28.27Zm-49.544-.048c0 11.726 9.525 21.235 21.274 21.235 11.75 0 21.275-9.506 21.275-21.235s-9.525-21.235-21.275-21.235c-11.749 0-21.274 9.506-21.274 21.235Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M235.498 171.082c-4.395 5.545-15.162 9.5-15.162 9.5l-80.105 28.773v-21.219l58.951-21.004c6.69-2.398 7.717-5.785 2.28-7.565-5.427-1.783-15.256-1.271-21.95 1.135l-39.28 13.834v-22.021l2.264-.766s11.35-4.017 27.311-5.785c15.96-1.758 35.503.24 50.845 6.055 17.29 5.464 19.236 13.517 14.846 19.063Zm-87.64-36.132V80.686c0-6.373-1.177-12.24-7.156-13.9-4.579-1.467-7.42 2.785-7.42 9.152v135.89l-36.648-11.631V38.17c15.582 2.892 38.283 9.73 50.487 13.844 31.036 10.656 41.56 23.918 41.56 53.8 0 29.125-17.98 40.164-40.824 29.135Zm-118.47 50.968c-17.748-4.999-20.703-15.413-12.612-21.413 7.476-5.54 20.192-9.71 20.192-9.71l52.546-18.685v21.301l-37.813 13.533c-6.68 2.397-7.707 5.79-2.278 7.569 5.431 1.778 15.264 1.272 21.954-1.13l18.137-6.582v19.057c-1.15.205-2.432.41-3.618.608-18.143 2.965-37.465 1.727-56.507-4.548Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" fill="currentColor" viewBox="0 0 250 250"><path d="M3.393 13.268A6.96 6.96 0 0 0 8 15a6.963 6.963 0 0 0 4.61-1.732C13.704 12.154 10.092 8.189 8 6.61c-2.09 1.579-5.703 5.544-4.607 6.658Zm6.51-8.4c1.458 1.726 4.366 6.014 3.546 7.53A6.968 6.968 0 0 0 15 8.002a6.963 6.963 0 0 0-2.082-4.979c-1.335-1.312-.016-.014-.048-.025a.457.457 0 0 0-.164-.024c-.344 0-1.157.252-2.802 1.893l-.001.001Zm-6.772-1.87c-.032.011-.048.025-.05.025A6.974 6.974 0 0 0 1 8.003c0 1.665.581 3.192 1.552 4.392-.816-1.517 2.087-5.803 3.548-7.528-1.645-1.644-2.461-1.894-2.805-1.894a.388.388 0 0 0-.165.028v-.002l.001-.001ZM8 3.072S6.281 2.067 4.94 2.018c-.527-.017-.848.172-.888.199C5.305 1.377 6.635 1 7.991 1H8c1.363 0 2.686.376 3.947 1.217-.04-.028-.359-.217-.887-.199C9.718 2.067 8 3.069 8 3.069v.004-.001Z" style="fill-rule:nonzero" transform="translate(-3.571 -3.571) scale(16.0714)"/></svg>
+
+</div>
+</div>
+</div>
+<div>
+
+</div>
+</div>
+<div style='margin-top: 0.2rem'>
+<div class='watch-area'>
+<div class='details-area'>
+</div>
+<div>
+<div class='dropdown add-dropdown w-100'>
+<div class='w-100 add-dropdown-toggle cursor-pointer' data-toggle='dropdown'>
+<button class='btn btn-outline-secondary dropdown-toggle add-button text-responsive' type='button'>
+Add to ..
+</button>
+</div>
+<div class='dropdown-menu watch-button-dropdown'>
+<div class='btn-group-vertical w-100'>
+<a class='btn watch-button text-responsive watch btn-outline-info' href='/signup'><span class='symbol far'>&#x1f514;</span>&nbsp;<span class='text'>Add to wishlist</span></a>
+
+<a class='btn watch-button text-responsive owned btn-outline-primary' href='/signup'><span class='symbol far'>&#xf058;</span>&nbsp;<span class='text'>Add to collection</span></a>
+
+<form action='/items/0c46ed46-db2c-40e6-a307-4da7086d66ba/rating' class='rating-input btn-group dummy-rating-input' method='POST'><div class='btn btn-outline-secondary'>
+<span><a aria-label='1 star' class='star' data-value='1'></a><a aria-label='2 stars' class='star' data-value='2'></a><a aria-label='3 stars' class='star' data-value='3'></a><a aria-label='4 stars' class='star' data-value='4'></a><a aria-label='5 stars' class='star' data-value='5'></a></span>
+</div></form>
+<a class='btn watch-button text-responsive hide btn-outline-dark' href='/signup'><span class='symbol fas'>&#xf070;</span>&nbsp;<span class='text'>Hide</span></a>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<div class='col d-block'>
+<div class='h-100'>
+<div class='position-relative'>
+<div class='d-flex flex-column img-frame' style='aspect-ratio: 1.75 / 1'>
+<div class='w-100 h-100'>
+<picture style='display: contents;'><source type='image/webp' srcset='https://cdn.dekudeals.com/images/87d516e6974202eb2cf503182cc4b60570f3c213/w540.webp'/><img class='w-100 h-100 tiny' style=' background-image:url(data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASACADASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAMFBgQC/8QAJxAAAgICAQMCBwEAAAAAAAAAAQIDEQQAIRIFMWGBFEFRcZGhseH/xAAXAQADAQAAAAAAAAAAAAAAAAABAgAD/8QAHBEAAgICAwAAAAAAAAAAAAAAAQACETEDIUGB/9oADAMBAAIRAxEAPwC5ZuZLC4SGMO1Wbvgc3/B+d6xsppch4nULSgggHn32Mz1xvipFlkkUlrPRGTwR9a9Tq8doopA6zSt0XJTxkDgVVn1OmimnV3DMmg7kkdMUbp6Qvg+bvYbvhZsyVX6/IEYHjorn967HRl7dktlKhYyFubogmx9/81UWay4bNPE6tRpa4vViDyVzQDYJia8nY/JYnHkBJrjj3003XoqBqOO7t3LMVmYrcnBPHF7uLMcY2xPHzOmmnVktPEfX/9k=); background-size: cover;' src='https://cdn.dekudeals.com/images/87d516e6974202eb2cf503182cc4b60570f3c213/w540.jpg' width='1920' height='1080' alt=''  /></picture>
+</div>
+</div>
+<div class='d-flex flex-column' style='gap: 0.2rem;'>
+<div class='d-flex'>
+<a class='main-link flex-grow-1 w-100' href='/items/life-is-strange-double-exposure-deluxe-upgrade'>
+<h6 class='line-clamp-3-to-2 mt-1 tw:wrap-break-word' style='margin-bottom: 0rem;'>Life is Strange: Double Exposure Deluxe Upgrade</h6>
+</a>
+</div>
+<div class='d-flex align-items-center text-tight flex-wrap text-responsive' style='gap: 0.5rem; row-gap: 0.2rem;'>
+<strong>$10.00</strong>
+</div>
+<div class='d-none d-md-flex align-items-center' style='gap: 0.25rem'>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M60.67 13.246c2.935-.513 9.599-.653 31.778-.7 27.305-.046 28.097 0 28.563.84.326.652.466 36.243.466 111.805 0 101.93-.047 110.921-.746 111.62-.698.699-3.401.745-29.494.559-25.209-.14-29.123-.28-32.198-.978-23.577-5.497-40.165-22.129-45.337-45.468-.932-4.333-.979-5.637-1.119-61.726-.233-61.074-.093-65.686 1.957-73.56 5.685-21.801 23.717-38.386 46.13-42.392Zm42.169 17.423-18.033.046c-19.943.047-22.785.326-28.935 2.795-12.255 4.892-21.341 15.746-24.137 28.837-.978 4.612-.978 120.518.047 125.223 3.122 15.047 14.258 26.6 29.262 30.467 3.494.885 5.358.978 22.831 1.164l18.965.233V30.67ZM64.677 59.133c11.742-2.33 23.111 5.683 25.115 17.656 1.724 10.062-4.38 19.892-14.491 23.293-2.47.838-3.774.978-7.455.838-4.054-.14-4.846-.326-7.968-1.863-4.52-2.236-7.828-5.544-10.018-10.063-1.491-2.981-1.724-3.96-1.91-7.64-.373-7.08 2.05-13.09 6.942-17.33 2.376-2.096 6.85-4.332 9.785-4.891Zm79.492-46.307c.14-.186 9.459-.326 20.642-.326 16.215 0 21.247.14 24.509.7 24.323 4.192 42.821 22.5 47.434 46.771.653 3.401.746 11.367.746 64.801 0 66.944.093 64.615-2.843 73.373-.792 2.282-2.33 5.963-3.494 8.152-9.086 17.097-25.768 28.604-44.685 30.747-4.473.466-40.632.652-41.89.186-.699-.28-.745-10.575-.745-112.178 0-61.587.14-112.086.326-112.226Zm49.764 101.464c-11.649-3.028-23.764 3.68-27.258 15.094-1.165 3.634-1.212 9.597-.187 13.137 3.402 11.554 15.796 18.588 27.445 15.56 7.176-1.91 12.767-7.081 15.61-14.442 1.537-4.006 1.584-10.435.046-14.814-2.423-7.081-8.387-12.625-15.656-14.535Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M124.805 12.5c62.239 0 112.695 50.367 112.695 112.504 0 62.126-50.453 112.496-112.695 112.496-51.59 0-95.048-34.62-108.423-81.841l43.199 17.817c2.924 14.57 15.835 25.572 31.276 25.572 17.59 0 31.9-14.283 31.9-31.846 0-.503-.013-1.01-.038-1.505l38.31-27.288c.32.025.642.025.965.025 23.435 0 42.498-19.035 42.498-42.43 0-23.394-19.063-42.427-42.498-42.427-23.437 0-42.5 19.033-42.5 42.427v.55L92.633 135.42a37.425 37.425 0 0 0-1.779-.054 31.739 31.739 0 0 0-17.952 5.542L12.5 115.979C17.108 58.068 65.606 12.5 124.805 12.5ZM83.12 183.201c8.985 3.741 19.31-.5 23.048-9.473 3.744-8.97-.505-19.27-9.49-23.008l-14.3-5.902c5.514-2.078 11.788-2.167 17.645.267 5.903 2.456 10.493 7.06 12.926 12.962a23.674 23.674 0 0 1-.036 18.283c-5.077 12.171-19.121 17.942-31.304 12.876-5.635-2.345-9.879-6.615-12.332-11.714l13.843 5.71Zm107.187-87.197c0 15.587-12.702 28.267-28.318 28.267-15.614 0-28.318-12.677-28.318-28.267 0-15.587 12.704-28.27 28.318-28.27 15.616 0 28.318 12.683 28.318 28.27Zm-49.544-.048c0 11.726 9.525 21.235 21.274 21.235 11.75 0 21.275-9.506 21.275-21.235s-9.525-21.235-21.275-21.235c-11.749 0-21.274 9.506-21.274 21.235Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M235.498 171.082c-4.395 5.545-15.162 9.5-15.162 9.5l-80.105 28.773v-21.219l58.951-21.004c6.69-2.398 7.717-5.785 2.28-7.565-5.427-1.783-15.256-1.271-21.95 1.135l-39.28 13.834v-22.021l2.264-.766s11.35-4.017 27.311-5.785c15.96-1.758 35.503.24 50.845 6.055 17.29 5.464 19.236 13.517 14.846 19.063Zm-87.64-36.132V80.686c0-6.373-1.177-12.24-7.156-13.9-4.579-1.467-7.42 2.785-7.42 9.152v135.89l-36.648-11.631V38.17c15.582 2.892 38.283 9.73 50.487 13.844 31.036 10.656 41.56 23.918 41.56 53.8 0 29.125-17.98 40.164-40.824 29.135Zm-118.47 50.968c-17.748-4.999-20.703-15.413-12.612-21.413 7.476-5.54 20.192-9.71 20.192-9.71l52.546-18.685v21.301l-37.813 13.533c-6.68 2.397-7.707 5.79-2.278 7.569 5.431 1.778 15.264 1.272 21.954-1.13l18.137-6.582v19.057c-1.15.205-2.432.41-3.618.608-18.143 2.965-37.465 1.727-56.507-4.548Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" fill="currentColor" viewBox="0 0 250 250"><path d="M3.393 13.268A6.96 6.96 0 0 0 8 15a6.963 6.963 0 0 0 4.61-1.732C13.704 12.154 10.092 8.189 8 6.61c-2.09 1.579-5.703 5.544-4.607 6.658Zm6.51-8.4c1.458 1.726 4.366 6.014 3.546 7.53A6.968 6.968 0 0 0 15 8.002a6.963 6.963 0 0 0-2.082-4.979c-1.335-1.312-.016-.014-.048-.025a.457.457 0 0 0-.164-.024c-.344 0-1.157.252-2.802 1.893l-.001.001Zm-6.772-1.87c-.032.011-.048.025-.05.025A6.974 6.974 0 0 0 1 8.003c0 1.665.581 3.192 1.552 4.392-.816-1.517 2.087-5.803 3.548-7.528-1.645-1.644-2.461-1.894-2.805-1.894a.388.388 0 0 0-.165.028v-.002l.001-.001ZM8 3.072S6.281 2.067 4.94 2.018c-.527-.017-.848.172-.888.199C5.305 1.377 6.635 1 7.991 1H8c1.363 0 2.686.376 3.947 1.217-.04-.028-.359-.217-.887-.199C9.718 2.067 8 3.069 8 3.069v.004-.001Z" style="fill-rule:nonzero" transform="translate(-3.571 -3.571) scale(16.0714)"/></svg>
+
+</div>
+</div>
+</div>
+<div>
+
+</div>
+</div>
+<div style='margin-top: 0.2rem'>
+<div class='watch-area'>
+<div class='details-area'>
+</div>
+<div>
+<div class='dropdown add-dropdown w-100'>
+<div class='w-100 add-dropdown-toggle cursor-pointer' data-toggle='dropdown'>
+<button class='btn btn-outline-secondary dropdown-toggle add-button text-responsive' type='button'>
+Add to ..
+</button>
+</div>
+<div class='dropdown-menu watch-button-dropdown'>
+<div class='btn-group-vertical w-100'>
+<a class='btn watch-button text-responsive watch btn-outline-info' href='/signup'><span class='symbol far'>&#x1f514;</span>&nbsp;<span class='text'>Add to wishlist</span></a>
+
+<a class='btn watch-button text-responsive owned btn-outline-primary' href='/signup'><span class='symbol far'>&#xf058;</span>&nbsp;<span class='text'>Add to collection</span></a>
+
+<form action='/items/2995f9d0-2dde-4ae6-af15-52224cb5f2e2/rating' class='rating-input btn-group dummy-rating-input' method='POST'><div class='btn btn-outline-secondary'>
+<span><a aria-label='1 star' class='star' data-value='1'></a><a aria-label='2 stars' class='star' data-value='2'></a><a aria-label='3 stars' class='star' data-value='3'></a><a aria-label='4 stars' class='star' data-value='4'></a><a aria-label='5 stars' class='star' data-value='5'></a></span>
+</div></form>
+<a class='btn watch-button text-responsive hide btn-outline-dark' href='/signup'><span class='symbol fas'>&#xf070;</span>&nbsp;<span class='text'>Hide</span></a>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<div class='col d-block'>
+<div class='h-100'>
+<div class='position-relative'>
+<div class='d-flex flex-column img-frame' style='aspect-ratio: 1.75 / 1'>
+<div class='w-100 h-100'>
+<picture style='display: contents;'><source type='image/webp' srcset='https://cdn.dekudeals.com/images/a6de5359e824902848e0a1e88ce2af0bd5384654/w540.webp'/><img class='w-100 h-100 tiny' style=' background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASACADAREAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAgMEBgH/xAAlEAACAQMDAgcAAAAAAAAAAAABAgMABBESIVExYQUTFDJBQnH/xAAZAQADAAMAAAAAAAAAAAAAAAACAwQAAQX/xAAdEQADAQACAwEAAAAAAAAAAAAAARECEjEDISJB/9oADAMBAAIRAxEAPwDYCaLGda4HemtMxCIo3n1eVflsn6427Ul9hrone5W1v47SfxN2lkxhCnJ5FA9JOBLDapb663a4aAPhxz0rKguDlMZCzambWwJAB32xVDUdBTkULLeVLeANHKobrp0nY8Zpe1Srxr64JehcriR1unjDOhwrkbj8qTWlz4/pU84TSEy3DBncN7jvv880U+pA84ytADpXRZyM9nKTov8AEBSipCZSc1o2f//Z); background-size: cover;' src='https://cdn.dekudeals.com/images/a6de5359e824902848e0a1e88ce2af0bd5384654/w540.jpg' width='1920' height='1080' alt=''  /></picture>
+</div>
+</div>
+<div class='d-flex flex-column' style='gap: 0.2rem;'>
+<div class='d-flex'>
+<a class='main-link flex-grow-1 w-100' href='/items/life-is-strange-2-arcadia-bay-patches-and-mascot-bundle'>
+<h6 class='line-clamp-3-to-2 mt-1 tw:wrap-break-word' style='margin-bottom: 0rem;'>Life is Strange 2 - Arcadia Bay Patches and Mascot Bundle</h6>
+</a>
+</div>
+<div class='d-flex align-items-center text-tight flex-wrap text-responsive' style='gap: 0.5rem; row-gap: 0.2rem;'>
+<strong>$1.99</strong>
+</div>
+<div class='d-none d-md-flex align-items-center' style='gap: 0.25rem'>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M60.67 13.246c2.935-.513 9.599-.653 31.778-.7 27.305-.046 28.097 0 28.563.84.326.652.466 36.243.466 111.805 0 101.93-.047 110.921-.746 111.62-.698.699-3.401.745-29.494.559-25.209-.14-29.123-.28-32.198-.978-23.577-5.497-40.165-22.129-45.337-45.468-.932-4.333-.979-5.637-1.119-61.726-.233-61.074-.093-65.686 1.957-73.56 5.685-21.801 23.717-38.386 46.13-42.392Zm42.169 17.423-18.033.046c-19.943.047-22.785.326-28.935 2.795-12.255 4.892-21.341 15.746-24.137 28.837-.978 4.612-.978 120.518.047 125.223 3.122 15.047 14.258 26.6 29.262 30.467 3.494.885 5.358.978 22.831 1.164l18.965.233V30.67ZM64.677 59.133c11.742-2.33 23.111 5.683 25.115 17.656 1.724 10.062-4.38 19.892-14.491 23.293-2.47.838-3.774.978-7.455.838-4.054-.14-4.846-.326-7.968-1.863-4.52-2.236-7.828-5.544-10.018-10.063-1.491-2.981-1.724-3.96-1.91-7.64-.373-7.08 2.05-13.09 6.942-17.33 2.376-2.096 6.85-4.332 9.785-4.891Zm79.492-46.307c.14-.186 9.459-.326 20.642-.326 16.215 0 21.247.14 24.509.7 24.323 4.192 42.821 22.5 47.434 46.771.653 3.401.746 11.367.746 64.801 0 66.944.093 64.615-2.843 73.373-.792 2.282-2.33 5.963-3.494 8.152-9.086 17.097-25.768 28.604-44.685 30.747-4.473.466-40.632.652-41.89.186-.699-.28-.745-10.575-.745-112.178 0-61.587.14-112.086.326-112.226Zm49.764 101.464c-11.649-3.028-23.764 3.68-27.258 15.094-1.165 3.634-1.212 9.597-.187 13.137 3.402 11.554 15.796 18.588 27.445 15.56 7.176-1.91 12.767-7.081 15.61-14.442 1.537-4.006 1.584-10.435.046-14.814-2.423-7.081-8.387-12.625-15.656-14.535Z"/></svg>
+
+</div>
+</div>
+</div>
+<div>
+
+</div>
+</div>
+<div style='margin-top: 0.2rem'>
+<div class='watch-area'>
+<div class='details-area'>
+</div>
+<div>
+<div class='dropdown add-dropdown w-100'>
+<div class='w-100 add-dropdown-toggle cursor-pointer' data-toggle='dropdown'>
+<button class='btn btn-outline-secondary dropdown-toggle add-button text-responsive' type='button'>
+Add to ..
+</button>
+</div>
+<div class='dropdown-menu watch-button-dropdown'>
+<div class='btn-group-vertical w-100'>
+<a class='btn watch-button text-responsive watch btn-outline-info' href='/signup'><span class='symbol far'>&#x1f514;</span>&nbsp;<span class='text'>Add to wishlist</span></a>
+
+<a class='btn watch-button text-responsive owned btn-outline-primary' href='/signup'><span class='symbol far'>&#xf058;</span>&nbsp;<span class='text'>Add to collection</span></a>
+
+<form action='/items/54ad21f5-e3a4-4d39-adcf-a1d5f8ce7eae/rating' class='rating-input btn-group dummy-rating-input' method='POST'><div class='btn btn-outline-secondary'>
+<span><a aria-label='1 star' class='star' data-value='1'></a><a aria-label='2 stars' class='star' data-value='2'></a><a aria-label='3 stars' class='star' data-value='3'></a><a aria-label='4 stars' class='star' data-value='4'></a><a aria-label='5 stars' class='star' data-value='5'></a></span>
+</div></form>
+<a class='btn watch-button text-responsive hide btn-outline-dark' href='/signup'><span class='symbol fas'>&#xf070;</span>&nbsp;<span class='text'>Hide</span></a>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<div class='col d-block'>
+<div class='h-100'>
+<div class='position-relative'>
+<div class='d-flex flex-column img-frame' style='aspect-ratio: 1.75 / 1'>
+<div class='w-100 h-100'>
+<picture style='display: contents;'><source type='image/webp' srcset='https://cdn.dekudeals.com/images/eea26d4b1458345e1af89b20c127923f6775d803/w540.webp'/><img class='w-100 h-100 ' style='  background-size: cover;' src='https://cdn.dekudeals.com/images/eea26d4b1458345e1af89b20c127923f6775d803/w540.jpg' width='1920' height='1080' alt='' loading='lazy' /></picture>
+</div>
+</div>
+<div class='d-flex flex-column' style='gap: 0.2rem;'>
+<div class='d-flex'>
+<a class='main-link flex-grow-1 w-100' href='/items/life-is-strange-remastered'>
+<h6 class='line-clamp-3-to-2 mt-1 tw:wrap-break-word' style='margin-bottom: 0rem;'>Life is Strange Remastered</h6>
+</a>
+</div>
+<div class='d-flex align-items-center text-tight flex-wrap text-responsive' style='gap: 0.5rem; row-gap: 0.2rem;'>
+<div class='text-sm text-muted'>Unavailable</div>
+</div>
+<div class='d-none d-md-flex align-items-center' style='gap: 0.25rem'>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M60.67 13.246c2.935-.513 9.599-.653 31.778-.7 27.305-.046 28.097 0 28.563.84.326.652.466 36.243.466 111.805 0 101.93-.047 110.921-.746 111.62-.698.699-3.401.745-29.494.559-25.209-.14-29.123-.28-32.198-.978-23.577-5.497-40.165-22.129-45.337-45.468-.932-4.333-.979-5.637-1.119-61.726-.233-61.074-.093-65.686 1.957-73.56 5.685-21.801 23.717-38.386 46.13-42.392Zm42.169 17.423-18.033.046c-19.943.047-22.785.326-28.935 2.795-12.255 4.892-21.341 15.746-24.137 28.837-.978 4.612-.978 120.518.047 125.223 3.122 15.047 14.258 26.6 29.262 30.467 3.494.885 5.358.978 22.831 1.164l18.965.233V30.67ZM64.677 59.133c11.742-2.33 23.111 5.683 25.115 17.656 1.724 10.062-4.38 19.892-14.491 23.293-2.47.838-3.774.978-7.455.838-4.054-.14-4.846-.326-7.968-1.863-4.52-2.236-7.828-5.544-10.018-10.063-1.491-2.981-1.724-3.96-1.91-7.64-.373-7.08 2.05-13.09 6.942-17.33 2.376-2.096 6.85-4.332 9.785-4.891Zm79.492-46.307c.14-.186 9.459-.326 20.642-.326 16.215 0 21.247.14 24.509.7 24.323 4.192 42.821 22.5 47.434 46.771.653 3.401.746 11.367.746 64.801 0 66.944.093 64.615-2.843 73.373-.792 2.282-2.33 5.963-3.494 8.152-9.086 17.097-25.768 28.604-44.685 30.747-4.473.466-40.632.652-41.89.186-.699-.28-.745-10.575-.745-112.178 0-61.587.14-112.086.326-112.226Zm49.764 101.464c-11.649-3.028-23.764 3.68-27.258 15.094-1.165 3.634-1.212 9.597-.187 13.137 3.402 11.554 15.796 18.588 27.445 15.56 7.176-1.91 12.767-7.081 15.61-14.442 1.537-4.006 1.584-10.435.046-14.814-2.423-7.081-8.387-12.625-15.656-14.535Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M124.805 12.5c62.239 0 112.695 50.367 112.695 112.504 0 62.126-50.453 112.496-112.695 112.496-51.59 0-95.048-34.62-108.423-81.841l43.199 17.817c2.924 14.57 15.835 25.572 31.276 25.572 17.59 0 31.9-14.283 31.9-31.846 0-.503-.013-1.01-.038-1.505l38.31-27.288c.32.025.642.025.965.025 23.435 0 42.498-19.035 42.498-42.43 0-23.394-19.063-42.427-42.498-42.427-23.437 0-42.5 19.033-42.5 42.427v.55L92.633 135.42a37.425 37.425 0 0 0-1.779-.054 31.739 31.739 0 0 0-17.952 5.542L12.5 115.979C17.108 58.068 65.606 12.5 124.805 12.5ZM83.12 183.201c8.985 3.741 19.31-.5 23.048-9.473 3.744-8.97-.505-19.27-9.49-23.008l-14.3-5.902c5.514-2.078 11.788-2.167 17.645.267 5.903 2.456 10.493 7.06 12.926 12.962a23.674 23.674 0 0 1-.036 18.283c-5.077 12.171-19.121 17.942-31.304 12.876-5.635-2.345-9.879-6.615-12.332-11.714l13.843 5.71Zm107.187-87.197c0 15.587-12.702 28.267-28.318 28.267-15.614 0-28.318-12.677-28.318-28.267 0-15.587 12.704-28.27 28.318-28.27 15.616 0 28.318 12.683 28.318 28.27Zm-49.544-.048c0 11.726 9.525 21.235 21.274 21.235 11.75 0 21.275-9.506 21.275-21.235s-9.525-21.235-21.275-21.235c-11.749 0-21.274 9.506-21.274 21.235Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M235.498 171.082c-4.395 5.545-15.162 9.5-15.162 9.5l-80.105 28.773v-21.219l58.951-21.004c6.69-2.398 7.717-5.785 2.28-7.565-5.427-1.783-15.256-1.271-21.95 1.135l-39.28 13.834v-22.021l2.264-.766s11.35-4.017 27.311-5.785c15.96-1.758 35.503.24 50.845 6.055 17.29 5.464 19.236 13.517 14.846 19.063Zm-87.64-36.132V80.686c0-6.373-1.177-12.24-7.156-13.9-4.579-1.467-7.42 2.785-7.42 9.152v135.89l-36.648-11.631V38.17c15.582 2.892 38.283 9.73 50.487 13.844 31.036 10.656 41.56 23.918 41.56 53.8 0 29.125-17.98 40.164-40.824 29.135Zm-118.47 50.968c-17.748-4.999-20.703-15.413-12.612-21.413 7.476-5.54 20.192-9.71 20.192-9.71l52.546-18.685v21.301l-37.813 13.533c-6.68 2.397-7.707 5.79-2.278 7.569 5.431 1.778 15.264 1.272 21.954-1.13l18.137-6.582v19.057c-1.15.205-2.432.41-3.618.608-18.143 2.965-37.465 1.727-56.507-4.548Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" fill="currentColor" viewBox="0 0 250 250"><path d="M3.393 13.268A6.96 6.96 0 0 0 8 15a6.963 6.963 0 0 0 4.61-1.732C13.704 12.154 10.092 8.189 8 6.61c-2.09 1.579-5.703 5.544-4.607 6.658Zm6.51-8.4c1.458 1.726 4.366 6.014 3.546 7.53A6.968 6.968 0 0 0 15 8.002a6.963 6.963 0 0 0-2.082-4.979c-1.335-1.312-.016-.014-.048-.025a.457.457 0 0 0-.164-.024c-.344 0-1.157.252-2.802 1.893l-.001.001Zm-6.772-1.87c-.032.011-.048.025-.05.025A6.974 6.974 0 0 0 1 8.003c0 1.665.581 3.192 1.552 4.392-.816-1.517 2.087-5.803 3.548-7.528-1.645-1.644-2.461-1.894-2.805-1.894a.388.388 0 0 0-.165.028v-.002l.001-.001ZM8 3.072S6.281 2.067 4.94 2.018c-.527-.017-.848.172-.888.199C5.305 1.377 6.635 1 7.991 1H8c1.363 0 2.686.376 3.947 1.217-.04-.028-.359-.217-.887-.199C9.718 2.067 8 3.069 8 3.069v.004-.001Z" style="fill-rule:nonzero" transform="translate(-3.571 -3.571) scale(16.0714)"/></svg>
+
+</div>
+</div>
+</div>
+<div>
+
+</div>
+</div>
+<div style='margin-top: 0.2rem'>
+<div class='watch-area'>
+<div class='details-area'>
+</div>
+<div>
+<div class='dropdown add-dropdown w-100'>
+<div class='w-100 add-dropdown-toggle cursor-pointer' data-toggle='dropdown'>
+<button class='btn btn-outline-secondary dropdown-toggle add-button text-responsive' type='button'>
+Add to ..
+</button>
+</div>
+<div class='dropdown-menu watch-button-dropdown'>
+<div class='btn-group-vertical w-100'>
+<a class='btn watch-button text-responsive watch btn-outline-info' href='/signup'><span class='symbol far'>&#x1f514;</span>&nbsp;<span class='text'>Add to wishlist</span></a>
+
+<a class='btn watch-button text-responsive owned btn-outline-primary' href='/signup'><span class='symbol far'>&#xf058;</span>&nbsp;<span class='text'>Add to collection</span></a>
+
+<form action='/items/7cac4cae-a36d-495a-b3e2-6b04a469661d/rating' class='rating-input btn-group dummy-rating-input' method='POST'><div class='btn btn-outline-secondary'>
+<span><a aria-label='1 star' class='star' data-value='1'></a><a aria-label='2 stars' class='star' data-value='2'></a><a aria-label='3 stars' class='star' data-value='3'></a><a aria-label='4 stars' class='star' data-value='4'></a><a aria-label='5 stars' class='star' data-value='5'></a></span>
+</div></form>
+<a class='btn watch-button text-responsive hide btn-outline-dark' href='/signup'><span class='symbol fas'>&#xf070;</span>&nbsp;<span class='text'>Hide</span></a>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<div class='col d-block'>
+<div class='h-100'>
+<div class='position-relative'>
+<div class='d-flex flex-column img-frame' style='aspect-ratio: 1.75 / 1'>
+<div class='w-100 h-100'>
+<picture style='display: contents;'><source type='image/webp' srcset='https://cdn.dekudeals.com/images/3dafb2115b75f687f50e25d6cffb6ed7094e1cd9/w540.webp'/><img class='w-100 h-100 ' style='  background-size: cover;' src='https://cdn.dekudeals.com/images/3dafb2115b75f687f50e25d6cffb6ed7094e1cd9/w540.jpg' width='1920' height='1080' alt='' loading='lazy' /></picture>
+</div>
+</div>
+<div class='d-flex flex-column' style='gap: 0.2rem;'>
+<div class='d-flex'>
+<a class='main-link flex-grow-1 w-100' href='/items/life-is-strange-before-the-storm-remastered'>
+<h6 class='line-clamp-3-to-2 mt-1 tw:wrap-break-word' style='margin-bottom: 0rem;'>Life is Strange: Before the Storm Remastered</h6>
+</a>
+</div>
+<div class='d-flex align-items-center text-tight flex-wrap text-responsive' style='gap: 0.5rem; row-gap: 0.2rem;'>
+<div class='text-sm text-muted'>Unavailable</div>
+</div>
+<div class='d-none d-md-flex align-items-center' style='gap: 0.25rem'>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M60.67 13.246c2.935-.513 9.599-.653 31.778-.7 27.305-.046 28.097 0 28.563.84.326.652.466 36.243.466 111.805 0 101.93-.047 110.921-.746 111.62-.698.699-3.401.745-29.494.559-25.209-.14-29.123-.28-32.198-.978-23.577-5.497-40.165-22.129-45.337-45.468-.932-4.333-.979-5.637-1.119-61.726-.233-61.074-.093-65.686 1.957-73.56 5.685-21.801 23.717-38.386 46.13-42.392Zm42.169 17.423-18.033.046c-19.943.047-22.785.326-28.935 2.795-12.255 4.892-21.341 15.746-24.137 28.837-.978 4.612-.978 120.518.047 125.223 3.122 15.047 14.258 26.6 29.262 30.467 3.494.885 5.358.978 22.831 1.164l18.965.233V30.67ZM64.677 59.133c11.742-2.33 23.111 5.683 25.115 17.656 1.724 10.062-4.38 19.892-14.491 23.293-2.47.838-3.774.978-7.455.838-4.054-.14-4.846-.326-7.968-1.863-4.52-2.236-7.828-5.544-10.018-10.063-1.491-2.981-1.724-3.96-1.91-7.64-.373-7.08 2.05-13.09 6.942-17.33 2.376-2.096 6.85-4.332 9.785-4.891Zm79.492-46.307c.14-.186 9.459-.326 20.642-.326 16.215 0 21.247.14 24.509.7 24.323 4.192 42.821 22.5 47.434 46.771.653 3.401.746 11.367.746 64.801 0 66.944.093 64.615-2.843 73.373-.792 2.282-2.33 5.963-3.494 8.152-9.086 17.097-25.768 28.604-44.685 30.747-4.473.466-40.632.652-41.89.186-.699-.28-.745-10.575-.745-112.178 0-61.587.14-112.086.326-112.226Zm49.764 101.464c-11.649-3.028-23.764 3.68-27.258 15.094-1.165 3.634-1.212 9.597-.187 13.137 3.402 11.554 15.796 18.588 27.445 15.56 7.176-1.91 12.767-7.081 15.61-14.442 1.537-4.006 1.584-10.435.046-14.814-2.423-7.081-8.387-12.625-15.656-14.535Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="currentColor" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 250 250"><path d="M124.805 12.5c62.239 0 112.695 50.367 112.695 112.504 0 62.126-50.453 112.496-112.695 112.496-51.59 0-95.048-34.62-108.423-81.841l43.199 17.817c2.924 14.57 15.835 25.572 31.276 25.572 17.59 0 31.9-14.283 31.9-31.846 0-.503-.013-1.01-.038-1.505l38.31-27.288c.32.025.642.025.965.025 23.435 0 42.498-19.035 42.498-42.43 0-23.394-19.063-42.427-42.498-42.427-23.437 0-42.5 19.033-42.5 42.427v.55L92.633 135.42a37.425 37.425 0 0 0-1.779-.054 31.739 31.739 0 0 0-17.952 5.542L12.5 115.979C17.108 58.068 65.606 12.5 124.805 12.5ZM83.12 183.201c8.985 3.741 19.31-.5 23.048-9.473 3.744-8.97-.505-19.27-9.49-23.008l-14.3-5.902c5.514-2.078 11.788-2.167 17.645.267 5.903 2.456 10.493 7.06 12.926 12.962a23.674 23.674 0 0 1-.036 18.283c-5.077 12.171-19.121 17.942-31.304 12.876-5.635-2.345-9.879-6.615-12.332-11.714l13.843 5.71Zm107.187-87.197c0 15.587-12.702 28.267-28.318 28.267-15.614 0-28.318-12.677-28.318-28.267 0-15.587 12.704-28.27 28.318-28.27 15.616 0 28.318 12.683 28.318 28.27Zm-49.544-.048c0 11.726 9.525 21.235 21.274 21.235 11.75 0 21.275-9.506 21.275-21.235s-9.525-21.235-21.275-21.235c-11.749 0-21.274 9.506-21.274 21.235Z"/></svg>
+
+</div>
+<div class='platform-family-icon'>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" fill="currentColor" viewBox="0 0 250 250"><path d="M3.393 13.268A6.96 6.96 0 0 0 8 15a6.963 6.963 0 0 0 4.61-1.732C13.704 12.154 10.092 8.189 8 6.61c-2.09 1.579-5.703 5.544-4.607 6.658Zm6.51-8.4c1.458 1.726 4.366 6.014 3.546 7.53A6.968 6.968 0 0 0 15 8.002a6.963 6.963 0 0 0-2.082-4.979c-1.335-1.312-.016-.014-.048-.025a.457.457 0 0 0-.164-.024c-.344 0-1.157.252-2.802 1.893l-.001.001Zm-6.772-1.87c-.032.011-.048.025-.05.025A6.974 6.974 0 0 0 1 8.003c0 1.665.581 3.192 1.552 4.392-.816-1.517 2.087-5.803 3.548-7.528-1.645-1.644-2.461-1.894-2.805-1.894a.388.388 0 0 0-.165.028v-.002l.001-.001ZM8 3.072S6.281 2.067 4.94 2.018c-.527-.017-.848.172-.888.199C5.305 1.377 6.635 1 7.991 1H8c1.363 0 2.686.376 3.947 1.217-.04-.028-.359-.217-.887-.199C9.718 2.067 8 3.069 8 3.069v.004-.001Z" style="fill-rule:nonzero" transform="translate(-3.571 -3.571) scale(16.0714)"/></svg>
+
+</div>
+</div>
+</div>
+<div>
+
+</div>
+</div>
+<div style='margin-top: 0.2rem'>
+<div class='watch-area'>
+<div class='details-area'>
+</div>
+<div>
+<div class='dropdown add-dropdown w-100'>
+<div class='w-100 add-dropdown-toggle cursor-pointer' data-toggle='dropdown'>
+<button class='btn btn-outline-secondary dropdown-toggle add-button text-responsive' type='button'>
+Add to ..
+</button>
+</div>
+<div class='dropdown-menu watch-button-dropdown'>
+<div class='btn-group-vertical w-100'>
+<a class='btn watch-button text-responsive watch btn-outline-info' href='/signup'><span class='symbol far'>&#x1f514;</span>&nbsp;<span class='text'>Add to wishlist</span></a>
+
+<a class='btn watch-button text-responsive owned btn-outline-primary' href='/signup'><span class='symbol far'>&#xf058;</span>&nbsp;<span class='text'>Add to collection</span></a>
+
+<form action='/items/3a61da53-5f57-45e6-886a-85ec15427221/rating' class='rating-input btn-group dummy-rating-input' method='POST'><div class='btn btn-outline-secondary'>
+<span><a aria-label='1 star' class='star' data-value='1'></a><a aria-label='2 stars' class='star' data-value='2'></a><a aria-label='3 stars' class='star' data-value='3'></a><a aria-label='4 stars' class='star' data-value='4'></a><a aria-label='5 stars' class='star' data-value='5'></a></span>
+</div></form>
+<a class='btn watch-button text-responsive hide btn-outline-dark' href='/signup'><span class='symbol fas'>&#xf070;</span>&nbsp;<span class='text'>Hide</span></a>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class='pagination_controls text-right mb-2'>
+14 items
+</div>
+
 </div>
 </div>
 
