@@ -305,7 +305,7 @@ function renderLib(){
     $('#lcount').textContent = `${r.length} juegos puntuados`;
     $('#lgrid').className = '';
     $('#lgrid').innerHTML = r.length ? `<ol class="rank">${r.map((g,i)=>{ const im=imgOf(g), ms=myScore(g.k), t=tier(ms);
-      return `<li data-k="${g.k}"><span class="pos">${i+1}</span><div class="im">${im?`<img src="${esc(im.src)}" alt="" loading="lazy">`:phHTML(g)}</div>
+      return `<li data-k="${g.k}"><span class="pos">${i+1}</span><div class="im">${frameHTML(g, im)}</div>
         <div><h3>${esc(g.t)}</h3><div class="meta"><span class="pl" style="--c:${pc(g.p)}">${esc(pn(g.p))}</span>${g.g?`<span>${esc(GEN[g.g])}</span>`:''}${g.m?`<span>MC ${g.m}</span>`:''}</div>
         <div class="meta"><span class="tier" style="background:${t[1]}">${t[0]}</span></div></div><span class="big">${ms}</span></li>`; }).join('')}</ol>`
       : `<p class="empty">Aún no has puntuado ningún juego con estos filtros.<br>Abre cualquier juego y ponle tu nota estilo SwitchUp: Historia, Jugabilidad, Sonido, Gráficos y Valor, cada una sobre 20.</p>`;
@@ -315,13 +315,22 @@ function renderLib(){
   $('#lgrid').className = 'lgrid';
   $('#lgrid').innerHTML = list.length ? list.map(g => {
     const im = imgOf(g), ms = myScore(g.k), st = (S.sc[g.k]||{}).st;
-    return `<button class="gc" data-k="${g.k}"><div class="im">${im?`<img src="${esc(im.src)}" alt="" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(window.__ph('${g.k}')))">`:phHTML(g)}
-      ${st?`<span class="st">${esc(STATUS[st])}</span>`:''}${ms!=null?`<span class="score">${ms}</span>`:''}</div>
+    return `<button class="gc" data-k="${g.k}"><div class="im">${frameHTML(g, im, `${st?`<span class="st">${esc(STATUS[st])}</span>`:''}${ms!=null?`<span class="score">${ms}</span>`:''}`)}</div>
       <h3>${esc(g.t)}</h3><div class="meta"><span class="pl" style="--c:${pc(g.p)}">${esc(pn(g.p))}</span><span>${g.y}</span>
       ${g.m?`<span class="mc" style="background:${mcCol(g.m)}">${g.m}</span>`:''}${g.h?`<span>⏱ ${g.h} h</span>`:''}</div></button>`;
   }).join('') : `<p class="empty">Ningún juego coincide con los filtros.</p>`;
 }
 window.__ph = k => phHTML(findGame(k));
+// Marco con el formato real de la portada (vertical, cuadrada o apaisada), sin recortarla
+function frameHTML(g, im, extra=''){
+  const ar = im ? im.ar : .72;
+  return `<div class="fr${ar>=1?' wide':''}" style="--ar:${ar}">${im?`<img src="${esc(im.src)}" alt="" loading="lazy" onload="__fr(this)" onerror="this.replaceWith(document.createRange().createContextualFragment(window.__ph('${g.k}')))">`:phHTML(g)}${extra}</div>`;
+}
+window.__fr = img => {
+  const f = img.parentElement, r = img.naturalWidth / img.naturalHeight;
+  if(!r || Math.abs(r - parseFloat(f.style.getPropertyValue('--ar'))) < .03) return;
+  f.style.setProperty('--ar', r.toFixed(3)); f.classList.toggle('wide', r >= 1);
+};
 
 /* ================= Hoja de detalle ================= */
 function openSheet(html, onClose){
