@@ -29,7 +29,7 @@ def get(url, ua=UA, tries=3, as_json=False):
             if i == tries - 1:
                 LOG['errors'].append(f'{url[:120]}: {e}')
                 return None
-            time.sleep(2 + i * 3)
+            time.sleep(5 + i * 10)
 
 
 def load(path, default):
@@ -304,19 +304,19 @@ def update_media(user):
         u = wiki_thumb(title=art)
         if u and save_img(u, f'consoles/{p}.png', 420):
             media['cons'][p] = f'consoles/{p}.png'
-        time.sleep(.5)
+        time.sleep(2)
     games = load(D('games.json'), [])
     todo = [('L%d' % g['i'], g['t'], g['p']) for g in games if not g.get('c') and not (g.get('sw') or {}).get('ic')]
     todo += [('U' + g['id'], g['t'], g['p']) for g in user.get('lib', []) if not g.get('img')]
     n = 0
     for k, t, p in todo:
-        if k in media['wk'] or n >= 60:
+        if k in media['wk'] or n >= 25:
             continue
         u = wiki_thumb(search=f'{t} video game')
         if u and save_img(u, f'covers/wk_{k}.jpg', 360):
             media['wk'][k] = f'covers/wk_{k}.jpg'
             n += 1
-        time.sleep(.5)
+        time.sleep(3)
     dump(D('media.json'), media)
     LOG['notes'].append(f"consolas {len(media['cons'])} · carátulas Wikipedia {len(media['wk'])}")
 

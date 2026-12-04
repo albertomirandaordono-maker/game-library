@@ -418,7 +418,9 @@ function lenTag(h){ return h==null ? null : h<10 ? 'Corto' : h<30 ? 'Medio' : 'L
 function evalWish(w){
   const C = S.crit, info = wishInfo(w), pr = priceRows(w);
   const int = ((w.int||3)-1)/4;
-  const qs = [info.mc!=null?info.mc/100:null, w.su!=null&&w.su!==''?w.su/100:null].filter(v=>v!=null);
+  const SUG = {comprar:.88, 'quizá':.6, quiza:.6, no:.3};
+  const sug = w.sug ? SUG[norm(w.sug).split(' ')[0]] ?? SUG[w.sug.toLowerCase().split(' ')[0]] : null;
+  const qs = [info.mc!=null?info.mc/100:null, w.mcu!=null?w.mcu/10:null, w.su!=null&&w.su!==''?w.su/100:null, sug].filter(v=>v!=null);
   const qual = qs.length ? qs.reduce((a,b)=>a+b,0)/qs.length : .6;
   let deal = .5;
   if(pr.best && pr.low) deal = clamp(1 - (pr.best.eur - pr.low)/pr.low*2);
@@ -438,7 +440,7 @@ function evalWish(w){
   if(rel && rel > today()) v = ['Aún no ha salido','v-soon'];
   else if(pr.best && pr.low && pr.best.eur <= pr.low*1.05) v = ['Mínimo histórico · cómpralo','v-buy'];
   else if(score>=70 && deal>=.6) v = ['Buen momento para comprar','v-buy'];
-  else if(qual<.6 && (w.int||3)<=2) v = ['Quizá no merece la pena','v-skip'];
+  else if((qual<.6 && (w.int||3)<=2) || /^no\b/i.test(w.sug||'')) v = ['Quizá no merece la pena','v-skip'];
   else if(pr.best) v = ['Espera a una rebaja','v-wait'];
   else v = ['Sin precio todavía','v-skip'];
   return {score, verdict:v, info, pr, deal, qual};
@@ -466,8 +468,10 @@ function renderWish(){
       <div class="facts"><span class="pl" style="--c:${pc(w.p)}">${esc(pn(w.p))}</span>
         ${e.info.rel?`<span class="fact">📅 ${esc(fmtDate(e.info.rel))}</span>`:''}
         ${e.info.mc!=null?`<span class="fact"><span class="mc" style="background:${mcCol(e.info.mc)}">${e.info.mc}</span> MC</span>`:''}
+        ${w.mcu!=null?`<span class="fact">👥 ${w.mcu}/10</span>`:''}
         ${w.su!=null&&w.su!==''?`<span class="fact">SwitchUp ${w.su}%</span>`:''}
         ${e.info.h!=null?`<span class="fact">⏱ ${e.info.h} h · ${lt}</span>`:''}
+        ${w.sug?`<span class="fact sug sug-${esc(norm(w.sug).split(' ')[0])}">💬 ${esc(w.sug)}</span>`:''}
         <span class="fact">${'★'.repeat(w.int||3)}${'☆'.repeat(5-(w.int||3))}</span></div>
       ${rows.length?`<div class="prices"><span class="h">Tienda</span><span class="h">Precio</span><span class="h">≈ €</span>
         ${rows.map(r=>`<span${r===e.pr.best?' class="best"':''}>${esc(r.l)}</span><span${r===e.pr.best?' class="best"':''}>${money(r.v,r.cur)}${r.reg&&r.reg>r.v?` <s>${money(r.reg,r.cur)}</s>`:''}</span><span${r===e.pr.best?' class="best"':''}>${r.eur!=null?Math.round(r.eur*100)/100+' €':'—'}</span>`).join('')}
@@ -498,6 +502,8 @@ function openWish(id){
   openSheet(`<div class="dh" style="background-image:url('${esc(e.info.img)}')"></div><div class="db">
     <h2 id="sheetTitle">${esc(w.t)}</h2>
     <div class="facts"><span class="pl" style="--c:${pc(w.p)}">${esc(pn(w.p))}</span><span class="fact">Puntuación de compra: <b>&nbsp;${e.score}</b></span><span class="fact">${esc(e.verdict[0])}</span></div>
+    ${w.like||w.focus?`<p class="s">${w.like?`<b>${esc(w.like)}</b><br>`:''}${esc(w.focus||'')}</p>`:''}
+    ${w.q||w.a?`<div class="box"><h4>¿Me va a gustar?</h4>${w.q?`<p style="margin:0 0 8px;font-style:italic">«${esc(w.q)}»</p>`:''}${w.a?`<p style="margin:0;color:var(--mute)">${esc(w.a)}</p>`:''}</div>`:''}
     <div class="box"><h4>Mis ganas</h4><div class="stars" id="wint">${[1,2,3,4,5].map(n=>`<button data-n="${n}" class="${n<=(w.int||3)?'on':''}" aria-label="${n} de 5">★</button>`).join('')}</div></div>
     <div class="box"><h4>Opiniones y datos</h4>
       <div class="row2"><label class="field">Nota de SwitchUp (%)<input id="wsu" type="number" inputmode="numeric" min="0" max="100" value="${esc(w.su??'')}" placeholder="p. ej. 86"></label>
@@ -723,7 +729,12 @@ async function init(){
   if(prices) PRICES = {items:{}, ...prices};
   if(fx && fx.rates) FX = {...fx, rates:{EUR:1, ...fx.rates}};
   if(deku) DEKU = deku;
-  if(remote && remote.v===1 && (remote.ts||0) > (S.ts||0)){ S = {...blank(), ...remote}; lsSet('gl-state', S); }
+  if(remote && remote.v===1 && (remote.ts||0) > (S.ts||0)){ S = {...blank(), ...remote}; S.cfg = {...blank().cfg, ...(remote.cfg||{})}; if(remote.seed) S.cfg.seed = remote.seed; lsSet('gl-state', S); }
+  else if(remote && remote.seed && S.cfg.seed !== remote.seed){
+    // lista inicial añadida en el repositorio: se suma a lo que ya tengas
+    (remote.wish||[]).forEach(w => { if(!S.wish.some(x => x.id===w.id || norm(x.t)===norm(w.t))) S.wish.push(w); });
+    S.cfg.seed = remote.seed; lsSet('gl-state', S);
+  }
   buildTL(); buildLibFilters();
   setTab(lsGet('gl-tab','timeline'));
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
