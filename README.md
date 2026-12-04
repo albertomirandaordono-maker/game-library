@@ -27,3 +27,7 @@ Las notas, puntuaciones, wishlist y listas se guardan en el iPhone. En **Ajustes
 - `data/prices.json`, `data/fx.json`, `data/media.json`, `data/dekudeals.json`: los rellena la actualización automática.
 - `data/update_log.json` y `data/debug_dekudeals.txt`: registro de la última actualización, para arreglar problemas.
 - `tools/`: los scripts de actualización.
+
+## Créditos
+
+El dibujo del mando de Nintendo 64 del icono viene de [RetroArch assets](https://github.com/libretro/retroarch-assets) (libretro), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Se ha cambiado el color y se ha convertido en contorno.
