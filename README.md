@@ -15,6 +15,10 @@ Dos procesos automáticos de GitHub (pestaña **Actions** del repositorio):
 
 Puedes lanzar cualquiera a mano: Actions → elige el proceso → **Run workflow**.
 
+## Bandas sonoras (Spotify)
+
+La actualización diaria busca en Spotify la banda sonora oficial de cada juego y la muestra en su ficha, y en «Mi historia» con el botón «♪ Escuchar». Necesita dos secretos del repositorio (Settings → Secrets and variables → Actions): `SPOTIFY_ID` y `SPOTIFY_SECRET`, de una app creada en developer.spotify.com. Sin ellos, todo lo demás funciona igual. Si una banda sonora no es la correcta, cámbiala desde la ficha del juego.
+
 ## Tus datos
 
 Las notas, puntuaciones, wishlist y listas se guardan en el iPhone. En **Ajustes → Sincronizar con GitHub** puedes guardarlas en `data/user.json` de este repositorio (copia de seguridad + para que la actualización diaria sepa qué juegos buscar). Ojo: si el repositorio es público, ese archivo también lo es.

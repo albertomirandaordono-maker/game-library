@@ -25,6 +25,9 @@ jobs:
           python-version: '3.12'
       - run: pip install pillow
       - run: python tools/update.py
+        env:
+          SPOTIFY_ID: ${{ secrets.SPOTIFY_ID }}
+          SPOTIFY_SECRET: ${{ secrets.SPOTIFY_SECRET }}
       - name: Guardar cambios
         run: |
           git config user.name "ludoteca-bot"

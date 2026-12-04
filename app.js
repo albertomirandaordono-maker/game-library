@@ -51,6 +51,7 @@ let G = [];            // biblioteca base (data/games.json)
 let MEDIA = {wk:{}, cons:{}};
 let PRICES = {items:{}};
 let FX = DEF_FX;
+let MUSIC = {items:{}};  // bandas sonoras de Spotify (las busca la actualización diaria)
 let DEKU = null;       // juegos importados de tu wishlist de DekuDeals
 let CATALOG = null;    // buscador de la eShop (se carga al buscar)
 let S = blank();
@@ -74,6 +75,34 @@ function imgOf(g){
   if(g.img) return {src:g.img, ar:ar||.72};
   if(g.sw && g.sw.ic) return {src:CDN+g.sw.ic, ar:1};
   return null;
+}
+const NINP = new Set(['NES','GB','GBC','SNES','N64','DS','WII','WIIU','NSW','NS2']);
+// Banda sonora: la que pongas tú (o «none») manda sobre la encontrada automáticamente
+function spOf(g){
+  const mine = (S.sc[g.k]||{}).sp;
+  if(mine) return mine === 'none' ? null : mine;
+  const m = MUSIC.items[g.k]; return m ? 'album/'+m.id : null;
+}
+function spParse(u){ const m = String(u).match(/(album|playlist|track)[\/:]([A-Za-z0-9]{22})/); return m ? m[1]+'/'+m[2] : null; }
+const spEmbed = (sp, h=152) => `<iframe class="spf" src="https://open.spotify.com/embed/${sp}?utm_source=generator&theme=0" height="${h}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Banda sonora en Spotify"></iframe>`;
+function ostBox(g){
+  const sp = spOf(g), auto = !(S.sc[g.k]||{}).sp && MUSIC.items[g.k];
+  const q = encodeURIComponent(g.t+' soundtrack');
+  return `<div class="box ost"><h4><span>Banda sonora</span>${auto?`<span class="note">${esc(auto.n)}</span>`:''}</h4>
+    ${sp ? spEmbed(sp) : NINP.has(g.p)
+      ? `<p class="note">Nintendo no suele publicar su música en Spotify: búscala en la app <b>Nintendo Music</b>.</p>`
+      : `<p class="note">No la he encontrado en Spotify.</p>`}
+    <details><summary>${sp?'¿No es esta? Cámbiala':'Poner un enlace de Spotify'}</summary>
+      <label class="field">Enlace de un álbum, playlist o canción de Spotify<input id="spIn" inputmode="url" placeholder="https://open.spotify.com/album/…" value="${(S.sc[g.k]||{}).sp && (S.sc[g.k]||{}).sp!=='none' ? 'https://open.spotify.com/'+esc(S.sc[g.k].sp) : ''}"></label>
+      <div class="actions"><button class="btn sm" id="spSave">Guardar</button>${sp?`<button class="btn sm ghost" id="spNone">No tiene banda sonora</button>`:''}${(S.sc[g.k]||{}).sp?`<button class="btn sm ghost" id="spAuto">Volver a la automática</button>`:''}
+      <a class="btn sm ghost" href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Buscar en Spotify</a></div>
+    </details></div>`;
+}
+function bindOst(k){
+  const set = v => { const c = S.sc[k] = S.sc[k] || {}; if(v) c.sp = v; else delete c.sp; save(); closeSheet(); openGame(k); };
+  const sv = $('#spSave'); if(sv) sv.onclick = () => { const v = spParse($('#spIn').value); if(!v) return toast('Pega un enlace de Spotify de álbum, playlist o canción'); set(v); };
+  const n = $('#spNone'); if(n) n.onclick = () => set('none');
+  const a = $('#spAuto'); if(a) a.onclick = () => set(null);
 }
 function bannerOf(g){
   if(g.sw && g.sw.bn) return CDN+g.sw.bn;
@@ -144,9 +173,10 @@ function buildTL(){
     const cnt = {}; list.forEach(g => cnt[g.p]=(cnt[g.p]||0)+1);
     const mainP = Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
     const cons = MEDIA.cons && MEDIA.cons[mainP];
+    const og = list.find(g => spOf(g));
     h += `<section class="scene yr" id="y${y}" data-kind="yr" data-y="${y}"><div class="stage">
       <div class="bgimg" data-bg="${esc(bannerOf(star))}"></div>
-      <div class="yhead"><h2 class="ynum">${y}</h2><div class="ymeta"><b>${list.length}</b><span>juego${list.length===1?'':'s'}</span></div></div>
+      <div class="yhead"><h2 class="ynum">${y}</h2><div class="ymeta"><b>${list.length}</b><span>juego${list.length===1?'':'s'}</span>${og?`<button class="ostb" data-ost="${og.k}" aria-label="Escuchar la banda sonora de ${esc(og.t)}">♪ Escuchar</button>`:''}</div></div>
       <div class="console">${cons?`<img src="${esc(cons)}" alt="${esc(pn(mainP))}" loading="lazy">`:`<div class="cph" style="--c:${pc(mainP)}">${esc(pn(mainP))}</div>`}
         <div class="pls">${Object.keys(cnt).sort((a,b)=>PORDER.indexOf(a)-PORDER.indexOf(b)).map(p=>`<span class="pl" style="--c:${pc(p)}">${esc(pn(p))}${cnt[p]>1?' · '+cnt[p]:''}</span>`).join('')}</div></div>
       <div class="strip"><div class="track">${list.map((g,i)=>tileHTML(g, i===0 && rankVal(g)>0)).join('')}</div></div>
@@ -255,6 +285,8 @@ addEventListener('scroll', onScroll, {passive:true});
 let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(layoutTL, 150); });
 $('#rail').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; const s=scenes.find(s=>s.y===b.dataset.y); if(s) scrollTo({top:s.top + VH*.3, behavior: reduce?'auto':'smooth'}); });
 $('#tl').addEventListener('click', e => {
+  const o = e.target.closest('[data-ost]'); if(o){ const g = findGame(o.dataset.ost);
+    return openSheet(`<div class="db"><h2 id="sheetTitle">♪ ${esc(g.t)}</h2><p class="note">${g.y} · ${esc(pn(g.p))}</p>${spEmbed(spOf(g), 352)}<div class="actions"><button class="btn ghost" data-game="${g.k}">Ver el juego</button></div></div>`); }
   const t = e.target.closest('.tile'); if(t) return openGame(t.dataset.k);
   const go = e.target.closest('[data-go]'); if(go) setTab(go.dataset.go);
 });
@@ -338,7 +370,8 @@ function openSheet(html, onClose){
   document.documentElement.style.overflow = 'hidden'; openSheet.cb = onClose;
 }
 function closeSheet(){ $('#sheet').hidden = true; document.documentElement.style.overflow = ''; const cb=openSheet.cb; openSheet.cb=null; if(cb) cb(); }
-$('#sheet').addEventListener('click', e => { if(e.target.closest('[data-close]')) closeSheet(); });
+$('#sheet').addEventListener('click', e => { if(e.target.closest('[data-close]')) closeSheet();
+  const g = e.target.closest('[data-game]'); if(g){ closeSheet(); openGame(g.dataset.game); } });
 addEventListener('keydown', e => { if(e.key==='Escape' && !$('#sheet').hidden) closeSheet(); });
 
 function openGame(k){
@@ -357,6 +390,7 @@ function openGame(k){
       ${g.h?`<span class="fact">⏱ ${g.h} h HLTB</span>`:''}</div>
     ${g.s?`<p class="s">${esc(g.s)}</p>`:''}
     ${shots.length?`<div class="shots">${shots.map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join('')}</div>`:''}
+    ${ostBox(g)}
     <div class="box" id="scorebox"><h4><span>Mi nota · sistema SwitchUp</span><span class="tot" id="tot">${ms??'—'}</span></h4>
       <div id="tierline" style="margin:-4px 0 8px">${t?`<span class="tier" style="background:${t[1]}">${t[0]}</span>`:'<span class="note">Mueve los deslizadores: cada categoría vale hasta 20 puntos.</span>'}</div>
       ${CATS.map(([c,l]) => `<label class="sl"><span>${l}</span><input type="range" min="0" max="20" step="1" data-c="${c}" value="${sc[c]??10}"><output>${sc[c]??'–'}</output></label>`).join('')}
@@ -369,6 +403,7 @@ function openGame(k){
     ${k[0]==='U'?`<div class="actions" style="margin-top:16px"><button class="btn ghost" id="delLib">Quitar de la biblioteca</button></div>`:''}
   </div>`, () => { if(curTab==='library') renderLib(); });
 
+  bindOst(k);
   const box = $('#scorebox');
   box.addEventListener('input', e => {
     const r = e.target.closest('input[type=range]'); if(!r) return;
@@ -752,9 +787,10 @@ function renderSettings(){
 function rebuildAll(){ buildTL(); buildLibFilters(); if(curTab==='library') renderLib(); if(curTab==='wish') renderWish(); }
 async function init(){
   load();
-  const [games, media, prices, fx, deku, remote] = await Promise.all([
-    getJSON('data/games.json'), getJSON('data/media.json'), getJSON('data/prices.json'), getJSON('data/fx.json'), getJSON('data/dekudeals.json'), getJSON('data/user.json')
+  const [games, media, prices, fx, deku, remote, music] = await Promise.all([
+    getJSON('data/games.json'), getJSON('data/media.json'), getJSON('data/prices.json'), getJSON('data/fx.json'), getJSON('data/dekudeals.json'), getJSON('data/user.json'), getJSON('data/music.json')
   ]);
+  if(music && music.items) MUSIC = music;
   G = games || [];
   if(media) MEDIA = {wk:{}, cons:{}, ...media};
   if(prices) PRICES = {items:{}, ...prices};

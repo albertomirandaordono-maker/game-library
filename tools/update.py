@@ -4,6 +4,7 @@ Hace cuatro cosas y escribe el resultado en data/:
   1. fx.json          tipos de cambio (BCE, vía frankfurter.app)
   2. dekudeals.json   juegos de tu wishlist pública de DekuDeals (si pusiste el enlace en Ajustes)
   3. prices.json      precios eShop oficiales (España y EE. UU.) + DekuDeals (ES, HK, US: tiendas, PS Store, mínimo histórico)
+  5. music.json       bandas sonoras de Spotify (si hay clave SPOTIFY_ID / SPOTIFY_SECRET en los secretos)
   4. media.json       portadas (Steam, DekuDeals o Wikipedia) para juegos sin imagen y fotos de las consolas
 
 Nada de esto es crítico: si una fuente falla, se registra en data/update_log.json y se sigue.
@@ -452,12 +453,107 @@ def update_media(user):
     LOG['notes'].append(f"consolas {len(media['cons'])} · portadas nuevas {n} {src} · total {len(media['wk'])}")
 
 
+NINTENDO_P = {'NES', 'GB', 'GBC', 'SNES', 'N64', 'DS', 'WII', 'WIIU', 'NSW', 'NS2'}
+OST_WORDS = re.compile(r'soundtrack|\bost\b|original score|score|music from|musique|banda sonora|game music|sound ?track|sound collection|original sound', re.I)
+
+
+def spotify_token():
+    import base64
+    cid, sec = os.environ.get('SPOTIFY_ID', '').strip(), os.environ.get('SPOTIFY_SECRET', '').strip()
+    if not cid or not sec:
+        return None
+    req = urllib.request.Request('https://accounts.spotify.com/api/token', data=b'grant_type=client_credentials',
+                                 headers={'Authorization': 'Basic ' + base64.b64encode(f'{cid}:{sec}'.encode()).decode(),
+                                          'Content-Type': 'application/x-www-form-urlencoded'})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read())['access_token']
+    except Exception as e:
+        LOG['errors'].append(f'spotify token: {e}')
+        return None
+
+
+def spotify_search(tok, q):
+    u = 'https://api.spotify.com/v1/search?type=album&limit=20&market=ES&q=' + urllib.parse.quote(q)
+    for i in range(3):
+        try:
+            req = urllib.request.Request(u, headers={'Authorization': 'Bearer ' + tok})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return (json.loads(r.read()).get('albums') or {}).get('items') or []
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                time.sleep(min(60, int(e.headers.get('Retry-After', '10')) + 1))
+                continue
+            LOG['errors'].append(f'spotify {q[:40]}: {e}')
+            return []
+        except Exception as e:
+            LOG['errors'].append(f'spotify {q[:40]}: {e}')
+            return []
+    return []
+
+
+OST_FILL = set('''original game video videogame soundtrack soundtracks ost score music musique from the of a an official sound track tracks
+collection selections selection complete deluxe edition expanded extended digital remastered vol volume 1 i one part disc
+banda sonora del de la juego videojuego playstation nintendo and with orchestral orchestra arrangements arranged themes theme songs'''.split())
+
+
+def ost_match(title, album):
+    """El álbum es la banda sonora de ESE juego: lleva el título completo y el resto son palabras de «banda sonora».
+    Así «God of War» no coge «God of War Ragnarök OST» ni «Uncharted» coge «Uncharted 2»."""
+    c = lambda x: re.sub(r'[^a-z0-9]+', ' ', x.lower().replace('&', 'and').replace('ö', 'o').replace('é', 'e')).strip()
+    t, a = c(title), c(album)
+    if not t or f' {t} ' not in f' {a} ' or not OST_WORDS.search(album):
+        return False
+    rest = f' {a} '.replace(f' {t} ', ' ', 1).split()
+    return all(w in OST_FILL for w in rest)
+
+
+def update_music(user):
+    tok = spotify_token()
+    mus = load(D('music.json'), {'items': {}, 'miss': {}})
+    if not tok:
+        LOG['notes'].append('Spotify: sin clave (añade SPOTIFY_ID y SPOTIFY_SECRET en Settings → Secrets)')
+        return
+    games = [('L%d' % g['i'], g['t'], g['p']) for g in load(D('games.json'), [])][::-1]   # primero los más recientes
+    games += [('U' + g['id'], g['t'], g['p']) for g in user.get('lib', [])]
+    today = datetime.now(timezone.utc).strftime('%Y%m%d')
+    found = tried = 0
+    for k, t, p in games:
+        if k in mus['items'] or (user.get('sc') or {}).get(k, {}).get('sp'):
+            continue
+        if k in mus['miss'] and int(today) - int(mus['miss'][k]) < 300:   # se reintenta cada ~3 meses
+            continue
+        if tried >= 220:
+            break
+        tried += 1
+        best = None
+        for q in (f'{t} soundtrack', f'{t} original soundtrack', t):
+            items = [a for a in spotify_search(tok, q) if ost_match(t, a.get('name', ''))]
+            if items:
+                items.sort(key=lambda a: (-('original' in a['name'].lower()), -a.get('total_tracks', 0)))
+                best = items[0]
+                break
+            time.sleep(.4)
+        if best:
+            imgs = best.get('images') or [{}]
+            mus['items'][k] = {'id': best['id'], 'n': best['name'], 'y': (best.get('release_date') or '')[:4], 'a': ', '.join(x['name'] for x in best.get('artists', [])[:2]),
+                               'img': (imgs[-2] if len(imgs) > 1 else imgs[0]).get('url')}
+            mus['miss'].pop(k, None)
+            found += 1
+        else:
+            mus['miss'][k] = today
+        time.sleep(.4)
+    mus['updated'] = datetime.now(timezone.utc).isoformat()
+    dump(D('music.json'), mus)
+    LOG['notes'].append(f"Spotify: {found} bandas sonoras nuevas de {tried} búsquedas · total {len(mus['items'])}")
+
+
 def main():
     for f in ('debug_search.txt', 'debug_dekudeals.txt'):
         if os.path.exists(D(f)):
             os.remove(D(f))
     user = load(D('user.json'), {})
-    for step, fn in (('fx', update_fx), ('media', lambda: update_media(user))):
+    for step, fn in (('fx', update_fx), ('media', lambda: update_media(user)), ('music', lambda: update_music(user))):
         try:
             fn()
         except Exception:

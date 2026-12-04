@@ -257,3 +257,9 @@ body[data-tab=timeline] #tabs button[aria-current=page]{color:#fff}
 .sug-comprar{background:rgba(31,157,85,.18)!important;color:var(--good)}.sug-quiza,.sug-quiz{background:rgba(217,138,0,.18)!important;color:var(--warn)}.sug-no{background:rgba(214,69,69,.15)!important;color:var(--bad)}
 /* Los números usan Jersey 15 (solo tiene grosor normal): sin negrita falsa */
 body{font-synthesis-weight:none}
+/* Banda sonora (Spotify) */
+.spf{display:block;width:100%;border:0;border-radius:12px;margin:2px 0 8px;background:#191414}
+.ost h4 .note{font-weight:500;font-size:12px;max-width:60%;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ost details summary{cursor:pointer;font-size:13px;color:var(--mute);margin-top:4px}
+.ostb{display:block;margin:10px 0 0 auto;border:0;border-radius:999px;padding:6px 12px;font:700 12px var(--sans);color:#fff;background:#1db954;
+  box-shadow:0 4px 14px rgba(29,185,84,.35)}
