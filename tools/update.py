@@ -385,13 +385,17 @@ def deku_cover(t):
 
 def wiki_cover(t, p):
     """Portada del cuadro de la ficha de Wikipedia (las carátulas no salen en las miniaturas normales)."""
-    d = get(WIKI.split('?')[0] + '?format=json&action=query&list=search&srlimit=3&srsearch=' + urllib.parse.quote(f'{t} video game'), ua=WIKI_UA, as_json=True, tries=2)
+    d = get(WIKI.split('?')[0] + '?format=json&action=query&list=search&srlimit=5&srsearch=' + urllib.parse.quote(f'{t} video game'), ua=WIKI_UA, as_json=True, tries=2)
     hits = ((d or {}).get('query') or {}).get('search') or []
-    hits = [x for x in hits if similar(t, re.sub(r'\s*\(.*?\)', '', x['title'])) > .6]
-    if not hits:
+    titles = [x['title'] for x in hits if same_game(t, re.sub(r'\s*\(.*?\)', '', x['title']))]
+    titles.sort(key=lambda x: 'video game' not in x)   # primero «Juego (1998 video game)», no la saga
+    for title in [f'{t} (video game)'] + titles:
+        d = get(WIKI.split('?')[0] + '?format=json&action=parse&prop=wikitext&section=0&redirects=1&page=' + urllib.parse.quote(title), ua=WIKI_UA, as_json=True, tries=1)
+        wt = (((d or {}).get('parse') or {}).get('wikitext') or {}).get('*', '')
+        if wt and re.search(r'Infobox video game(?! series)', wt, re.I):
+            break
+    else:
         return []
-    d = get(WIKI.split('?')[0] + '?format=json&action=parse&prop=wikitext&section=0&redirects=1&page=' + urllib.parse.quote(hits[0]['title']), ua=WIKI_UA, as_json=True, tries=2)
-    wt = (((d or {}).get('parse') or {}).get('wikitext') or {}).get('*', '')
     m = re.search(r'\|\s*(?:image|cover)\s*=\s*(?:\[\[)?(?:File:|Image:)?([^|\]\n]+?\.(?:jpe?g|png|gif|webp))', wt, re.I)
     if not m:
         return []
@@ -421,7 +425,7 @@ def update_media(user):
         if k in media['wk'] or n >= 60:
             continue
         nintendo = p in ('NSW', 'NS2', 'WIIU', 'WII', '3DS', 'DS')
-        order = (deku_cover, steam_cover) if nintendo or p.startswith('PS') else (steam_cover, deku_cover)
+        order = (deku_cover, steam_cover) if nintendo or p.startswith('PS') else (steam_cover,)
         for fn in order + (lambda x: wiki_cover(x, p),):
             urls = []
             try:
