@@ -473,18 +473,30 @@ def spotify_token():
         return None
 
 
+SPOTIFY_STOP = {'why': None}
+
+
 def spotify_search(tok, q):
+    """Busca álbumes. Si Spotify pide esperar mucho (límite de peticiones), se para la búsqueda en esta pasada."""
+    if SPOTIFY_STOP['why']:
+        return []
     u = 'https://api.spotify.com/v1/search?type=album&limit=10&market=ES&q=' + urllib.parse.quote(q)
-    for i in range(3):
+    for i in range(2):
         try:
             req = urllib.request.Request(u, headers={'Authorization': 'Bearer ' + tok})
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with urllib.request.urlopen(req, timeout=20) as r:
                 return (json.loads(r.read()).get('albums') or {}).get('items') or []
         except urllib.error.HTTPError as e:
             if e.code == 429:
-                time.sleep(min(60, int(e.headers.get('Retry-After', '10')) + 1))
+                wait = int(e.headers.get('Retry-After', '30') or 30)
+                if wait > 30 or i:
+                    SPOTIFY_STOP['why'] = f'Spotify pide esperar {wait} s'
+                    return []
+                time.sleep(wait + 1)
                 continue
             LOG['errors'].append(f'spotify {q[:40]}: {e} {e.read()[:200]!r}')
+            if e.code in (400, 401, 403):
+                SPOTIFY_STOP['why'] = f'Spotify responde {e.code}'
             return []
         except Exception as e:
             LOG['errors'].append(f'spotify {q[:40]}: {e}')
@@ -523,7 +535,7 @@ def update_music(user):
             continue
         if k in mus['miss'] and int(today) - int(mus['miss'][k]) < 300:   # se reintenta cada ~3 meses
             continue
-        if tried >= 220:
+        if tried >= 120 or SPOTIFY_STOP['why']:
             break
         tried += 1
         best = None
@@ -534,6 +546,8 @@ def update_music(user):
                 best = items[0]
                 break
             time.sleep(.4)
+        if SPOTIFY_STOP['why']:
+            break
         if best:
             imgs = best.get('images') or [{}]
             mus['items'][k] = {'id': best['id'], 'n': best['name'], 'y': (best.get('release_date') or '')[:4], 'a': ', '.join(x['name'] for x in best.get('artists', [])[:2]),
@@ -542,10 +556,10 @@ def update_music(user):
             found += 1
         else:
             mus['miss'][k] = today
-        time.sleep(.4)
+        time.sleep(1)
     mus['updated'] = datetime.now(timezone.utc).isoformat()
     dump(D('music.json'), mus)
-    LOG['notes'].append(f"Spotify: {found} bandas sonoras nuevas de {tried} búsquedas · total {len(mus['items'])}")
+    LOG['notes'].append(f"Spotify: {found} bandas sonoras nuevas de {tried} juegos · total {len(mus['items'])}" + (f" · parado: {SPOTIFY_STOP['why']}" if SPOTIFY_STOP['why'] else ''))
 
 
 def main():
