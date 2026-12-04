@@ -23,6 +23,6 @@ jobs:
           git config user.email "ludoteca-bot@users.noreply.github.com"
           git checkout --orphan cover-candidates
           git rm -rq --cached .
-          git add candidates
+          git add -f candidates
           git commit -qm "Portadas candidatas"
           git push -f origin cover-candidates
