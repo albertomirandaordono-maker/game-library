@@ -70,6 +70,7 @@ function libAll(){
 function findGame(k){ return libAll().find(g => g.k===k); }
 function imgOf(g){
   const ar = (MEDIA.ar||{})[g.k];
+  if(MEDIA.ov && MEDIA.ov[g.k]) return {src:MEDIA.ov[g.k], ar:ar||.72};   // portada elegida a mano (plataforma correcta)
   if(g.c) return {src:'covers/'+g.c, ar:g.a||.72};
   if(MEDIA.wk && MEDIA.wk[g.k]) return {src:MEDIA.wk[g.k], ar:ar||.72};
   if(g.img) return {src:g.img, ar:ar||.72};

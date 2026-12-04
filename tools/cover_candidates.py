@@ -49,8 +49,10 @@ def main():
                 games.append((el.findtext('Name') or '', p, el.findtext('DatabaseID')))
             el.clear()
         elif el.tag == 'GameImage':
-            if (el.findtext('Type') or '') == 'Box - Front':
-                images.setdefault(el.findtext('DatabaseID'), []).append((el.findtext('Region'), el.findtext('FileName')))
+            ty = el.findtext('Type') or ''
+            if ty in ('Box - Front', 'Box - Front - Reconstructed', 'Fanart - Box - Front'):
+                reg = el.findtext('Region') if ty == 'Box - Front' else f"{el.findtext('Region')} ({ty.split(' - ')[-1]})"
+                images.setdefault(el.findtext('DatabaseID'), []).append((reg, el.findtext('FileName')))
             el.clear()
     print(len(games), 'juegos en esas plataformas')
     index = {}
@@ -58,15 +60,22 @@ def main():
         want = norm(r['t'])
         cands = [g for g in games if g[1] == r['p']]
         cands.sort(key=lambda g: -difflib.SequenceMatcher(None, want, norm(g[0])).ratio())
+        for sub in r.get('q', []):   # nombres alternativos: también vale si el nombre contiene el texto
+            cands = [g for g in games if g[1] == r['p'] and norm(sub) in norm(g[0])] + cands
+            print('   ', r['k'], sub, '→', [g[0] for g in games if g[1] == r['p'] and norm(sub) in norm(g[0])][:8])
         picks = []
-        for gname, p, gid in cands[:3]:
-            if difflib.SequenceMatcher(None, want, norm(gname)).ratio() < .75:
+        seen = set()
+        for gname, p, gid in cands[:4]:
+            if gid in seen:
+                continue
+            seen.add(gid)
+            if not r.get('q') and difflib.SequenceMatcher(None, want, norm(gname)).ratio() < .75:
                 continue
             imgs = sorted(images.get(gid, []), key=lambda x: REG.index(x[0]) if x[0] in REG else 99)
             for reg, fn in imgs:
                 picks.append({'game': gname, 'region': reg, 'url': 'https://images.launchbox-app.com/' + urllib.parse.quote(fn)})
         index[r['k']] = []
-        for n, c in enumerate(picks[:6]):
+        for n, c in enumerate(picks[:r.get('max', 6)]):
             b = get(c['url'], tries=2)
             if not b:
                 continue
