@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = lambda *p: os.path.join(ROOT, 'data', *p)
 UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
-WIKI_UA = 'MiLudotecaBot/1.0 (personal game library; github actions)'
+WIKI_UA = 'MiLudotecaBot/1.0 (https://github.com/albertomirandaordono-maker/game-library)'
 LOG = {'started': datetime.now(timezone.utc).isoformat(), 'errors': [], 'notes': []}
 
 
@@ -158,7 +158,10 @@ def deku_search(title):
     h = get('https://www.dekudeals.com/search?q=' + urllib.parse.quote(title))
     if not h:
         return None
-    m = re.search(r'href="/items/([a-z0-9\-]+)"', h)
+    if not os.path.exists(D('debug_search.txt')):
+        with open(D('debug_search.txt'), 'w') as f:
+            f.write(h[:30000])
+    m = re.search(r'href="(?:https?://www\.dekudeals\.com)?/items/([^"?#/]+)', h)
     return m.group(1) if m else None
 
 
@@ -169,7 +172,7 @@ def deku_wishlist(url):
         if not h:
             break
         found = 0
-        for m in re.finditer(r'<a[^>]+href="/items/([a-z0-9\-]+)"[^>]*>(.*?)</a>', h, re.S):
+        for m in re.finditer(r'<a[^>]+href="(?:https?://www\.dekudeals\.com)?/items/([^"?#/]+)"[^>]*>(.*?)</a>', h, re.S):
             slug, inner = m.group(1), m.group(2)
             if slug in seen:
                 continue
@@ -322,6 +325,9 @@ def update_media(user):
 
 
 def main():
+    for f in ('debug_search.txt', 'debug_dekudeals.txt'):
+        if os.path.exists(D(f)):
+            os.remove(D(f))
     user = load(D('user.json'), {})
     for step, fn in (('fx', update_fx), ('media', lambda: update_media(user))):
         try:
