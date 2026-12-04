@@ -474,7 +474,7 @@ def spotify_token():
 
 
 def spotify_search(tok, q):
-    u = 'https://api.spotify.com/v1/search?type=album&limit=20&market=ES&q=' + urllib.parse.quote(q)
+    u = 'https://api.spotify.com/v1/search?type=album&limit=10&market=ES&q=' + urllib.parse.quote(q)
     for i in range(3):
         try:
             req = urllib.request.Request(u, headers={'Authorization': 'Bearer ' + tok})
@@ -484,7 +484,7 @@ def spotify_search(tok, q):
             if e.code == 429:
                 time.sleep(min(60, int(e.headers.get('Retry-After', '10')) + 1))
                 continue
-            LOG['errors'].append(f'spotify {q[:40]}: {e}')
+            LOG['errors'].append(f'spotify {q[:40]}: {e} {e.read()[:200]!r}')
             return []
         except Exception as e:
             LOG['errors'].append(f'spotify {q[:40]}: {e}')
