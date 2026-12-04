@@ -324,7 +324,12 @@ def save_img(url, path, w):
         req = urllib.request.Request(url, headers={'User-Agent': WIKI_UA})
         b = urllib.request.urlopen(req, timeout=30).read()
         im = Image.open(io.BytesIO(b))
-        im = im.convert('RGBA' if path.endswith('.png') else 'RGB')
+        if path.endswith('.png'):
+            im = im.convert('RGBA')
+        else:
+            im = im.convert('RGBA')
+            bg = Image.new('RGBA', im.size, (255, 255, 255, 255))
+            im = Image.alpha_composite(bg, im).convert('RGB')
         if im.width > w:
             im = im.resize((w, round(im.height * w / im.width)))
         im.save(os.path.join(ROOT, path), quality=82)
@@ -340,11 +345,26 @@ def similar(a, b):
     return difflib.SequenceMatcher(None, n(a), n(b)).ratio()
 
 
+EDITION = re.compile(r'^(remaster(ed)?|definitive(edition)?|goty|gameoftheyear(edition)?|complete(edition)?|enhanced(edition)?|hd|'
+                     r'deluxe(edition)?|ultimate(edition)?|special(edition)?|anniversary(edition)?|legendary(edition)?|nintendoswitch(edition)?|ps4|ps5)?$')
+
+
+def same_game(a, b):
+    """Mismo juego: nombres iguales salvo una coletilla de edición (evita «StarCraft» → «Star Crafter»)."""
+    c = lambda x: re.sub(r'[^a-z0-9]+', '', x.lower().replace('&', 'and'))
+    a, b = c(a), c(b)
+    if not a or not b:
+        return False
+    if len(a) > len(b):
+        a, b = b, a
+    return b.startswith(a) and bool(EDITION.match(b[len(a):]))
+
+
 def steam_cover(t):
     """Carátula vertical de Steam (600x900) si el juego está en Steam con un nombre parecido."""
     d = get('https://store.steampowered.com/api/storesearch/?l=spanish&cc=es&term=' + urllib.parse.quote(t), as_json=True, tries=2)
     best = max(((d or {}).get('items') or []), key=lambda i: similar(t, i.get('name', '')), default=None)
-    if not best or similar(t, best['name']) < .72:
+    if not best or not same_game(t, best['name']):
         return []
     a = best['id']
     return [f'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{a}/library_600x900_2x.jpg',
@@ -355,7 +375,7 @@ def steam_cover(t):
 def deku_cover(t):
     """Imagen de la ficha de DekuDeals (sirve para Switch, Switch 2 y PlayStation)."""
     slug = deku_search(t)
-    if not slug or similar(t, slug.replace('-', ' ')) < .6:
+    if not slug or not same_game(t, slug.replace('-', ' ')):
         return []
     h = get('https://www.dekudeals.com/items/' + slug, tries=2)
     m = h and (re.search(r'<meta[^>]+property=[\'"]og:image[\'"][^>]*content=[\'"]([^\'"]+)', h) or
