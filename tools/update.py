@@ -383,23 +383,25 @@ def deku_cover(t):
     return [html.unescape(m.group(1))] if m else []
 
 
-def wiki_cover(t, p):
+def wiki_cover(t, p, lang='en'):
     """Portada del cuadro de la ficha de Wikipedia (las carátulas no salen en las miniaturas normales)."""
-    d = get(WIKI.split('?')[0] + '?format=json&action=query&list=search&srlimit=5&srsearch=' + urllib.parse.quote(f'{t} video game'), ua=WIKI_UA, as_json=True, tries=2)
+    W = WIKI.split('?')[0].replace('en.wikipedia', lang + '.wikipedia')
+    vg = 'videojuego' if lang == 'es' else 'video game'
+    d = get(W + '?format=json&action=query&list=search&srlimit=5&srsearch=' + urllib.parse.quote(f'{t} {vg}'), ua=WIKI_UA, as_json=True, tries=2)
     hits = ((d or {}).get('query') or {}).get('search') or []
     titles = [x['title'] for x in hits if same_game(t, re.sub(r'\s*\(.*?\)', '', x['title']))]
-    titles.sort(key=lambda x: 'video game' not in x)   # primero «Juego (1998 video game)», no la saga
-    for title in [f'{t} (video game)'] + titles:
-        d = get(WIKI.split('?')[0] + '?format=json&action=parse&prop=wikitext&section=0&redirects=1&page=' + urllib.parse.quote(title), ua=WIKI_UA, as_json=True, tries=1)
+    titles.sort(key=lambda x: vg not in x)   # primero «Juego (1998 video game)», no la saga
+    for title in [f'{t} ({vg})'] + titles:
+        d = get(W + '?format=json&action=parse&prop=wikitext&section=0&redirects=1&page=' + urllib.parse.quote(title), ua=WIKI_UA, as_json=True, tries=1)
         wt = (((d or {}).get('parse') or {}).get('wikitext') or {}).get('*', '')
-        if wt and re.search(r'Infobox video game(?! series)', wt, re.I):
+        if wt and re.search(r'Infobox video game(?! series)|Ficha de videojuego', wt, re.I):
             break
     else:
         return []
-    m = re.search(r'\|\s*(?:image|cover)\s*=\s*(?:\[\[)?(?:File:|Image:)?([^|\]\n]+?\.(?:jpe?g|png|gif|webp))', wt, re.I)
+    m = re.search(r'\|\s*(?:image|cover|imagen)\s*=\s*(?:\[\[)?(?:File:|Image:|Archivo:)?([^|\]\n]+?\.(?:jpe?g|png|gif|webp))', wt, re.I)
     if not m:
         return []
-    d = get(WIKI.split('?')[0] + '?format=json&action=query&prop=imageinfo&iiprop=url&iiurlwidth=480&titles=' + urllib.parse.quote('File:' + m.group(1).strip()), ua=WIKI_UA, as_json=True, tries=2)
+    d = get(W + '?format=json&action=query&prop=imageinfo&iiprop=url&iiurlwidth=480&titles=' + urllib.parse.quote('File:' + m.group(1).strip()), ua=WIKI_UA, as_json=True, tries=2)
     for pg in ((d or {}).get('query') or {}).get('pages', {}).values():
         for ii in pg.get('imageinfo') or []:
             return [ii.get('thumburl') or ii.get('url')]
@@ -426,7 +428,7 @@ def update_media(user):
             continue
         nintendo = p in ('NSW', 'NS2', 'WIIU', 'WII', '3DS', 'DS')
         order = (deku_cover, steam_cover) if nintendo or p.startswith('PS') else (steam_cover,)
-        for fn in order + (lambda x: wiki_cover(x, p),):
+        for fn in order + (lambda x: wiki_cover(x, p), lambda x: wiki_cover(x, p, 'es')):
             urls = []
             try:
                 urls = fn(t)
