@@ -536,7 +536,7 @@ def update_music(user):
     today = datetime.now(timezone.utc).strftime('%Y%m%d')
     found = tried = 0
     for k, t, p in games:
-        if k in mus['items'] or (user.get('sc') or {}).get(k, {}).get('sp'):
+        if k in mus['items'] or k in mus.get('block', {}) or (user.get('sc') or {}).get(k, {}).get('sp'):   # block: revisados a mano y descartados
             continue
         if k in mus['miss'] and int(today) - int(mus['miss'][k]) < 300:   # se reintenta cada ~3 meses
             continue
