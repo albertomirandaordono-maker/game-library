@@ -1,0 +1,54 @@
+{
+ "L424": [
+  {
+   "game": "Ridge Racer 64",
+   "region": "Europe",
+   "url": "https://images.launchbox-app.com/c2e49c6e-5efa-46a1-94de-60ef69c5ba3f.jpg",
+   "f": "L424_0.jpg"
+  },
+  {
+   "game": "Ridge Racer 64",
+   "region": "North America",
+   "url": "https://images.launchbox-app.com/0bf1098c-783b-4efc-a360-9be1c53e4d1b.jpg",
+   "f": "L424_1.jpg"
+  }
+ ],
+ "L425": [
+  {
+   "game": "Blast Corps",
+   "region": "Europe",
+   "url": "https://images.launchbox-app.com/feaf480c-d288-4018-ab66-f3d113778ba4.jpg",
+   "f": "L425_0.jpg"
+  },
+  {
+   "game": "Blast Corps",
+   "region": "North America",
+   "url": "https://images.launchbox-app.com/48eee44b-6bae-4db1-a1e5-2f42fff8a884.jpg",
+   "f": "L425_1.jpg"
+  },
+  {
+   "game": "Blast Corps",
+   "region": "Japan",
+   "url": "https://images.launchbox-app.com/c9b5cacb-53b6-43ba-8e87-a97a141c2a96.jpg",
+   "f": "L425_2.jpg"
+  },
+  {
+   "game": "Blast Corps",
+   "region": "Germany",
+   "url": "https://images.launchbox-app.com/fc57b697-659f-41c3-9a94-9a41a01156e8.png",
+   "f": "L425_3.jpg"
+  },
+  {
+   "game": "Blast Corps",
+   "region": "Europe (Reconstructed)",
+   "url": "https://images.launchbox-app.com/2c787fca-430f-48c0-863e-1dc0e1643cd0.jpg",
+   "f": "L425_4.jpg"
+  },
+  {
+   "game": "Blast Corps",
+   "region": "North America (Reconstructed)",
+   "url": "https://images.launchbox-app.com/r2_fadf058b-2d14-45e0-acb0-db3d317f1ab5.jpg",
+   "f": "L425_5.jpg"
+  }
+ ]
+}
