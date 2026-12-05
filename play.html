@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Jugar · Mi Ludoteca</title>
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+  html,body{margin:0;height:100%;background:#000;color:#f5f5f7;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  #wrap{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  #game{width:100%;height:100%}
+  #back{position:fixed;z-index:99;top:calc(env(safe-area-inset-top) + 8px);left:calc(env(safe-area-inset-left) + 8px);border:0;border-radius:999px;
+    padding:8px 14px;font:600 14px inherit;font-family:inherit;color:#fff;background:rgba(40,40,46,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #msg[hidden]{display:none}
+  #msg{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px}
+  #msg a{color:#fff;background:#e60012;border-radius:12px;padding:10px 16px;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="game"></div></div>
+<button id="back" aria-label="Volver a la biblioteca">‹ Volver</button>
+<div id="msg" hidden></div>
+<script src="roms.js"></script>
+<script>
+(async () => {
+  const k = new URLSearchParams(location.search).get('k') || '';
+  const goBack = () => { if (history.length > 1) history.back(); else location.href = './'; };
+  document.getElementById('back').onclick = goBack;
+  const fail = t => { const m = document.getElementById('msg'); m.hidden = false; m.innerHTML = `<p>${t}</p><a href="./">Volver a Mi Ludoteca</a>`; };
+  let rom, game;
+  try {
+    rom = await ROMS.get(k);
+    const games = await fetch('data/games.json').then(r => r.json());
+    game = games.find(g => 'L' + g.i === k);
+  } catch (e) { return fail('No se pudo abrir el almacenamiento del iPhone.'); }
+  if (!rom) return fail('Este juego no tiene ROM en este dispositivo. Añádela desde su ficha en la Biblioteca.');
+  const sys = ROMS.SYS[(game && game.p) || ''] || (/\.(sfc|smc)$/i.test(rom.name) ? ROMS.SYS.SNES : ROMS.SYS.NES);
+  document.title = (game ? game.t : rom.name) + ' · Mi Ludoteca';
+  ROMS.persist();
+  // Configuración de EmulatorJS (alojado en emu/, licencia GPL-3.0)
+  window.EJS_player = '#game';
+  window.EJS_core = sys.core;
+  window.EJS_gameName = k;                          // nombre para las partidas guardadas
+  window.EJS_gameUrl = new File([rom.blob], rom.name);
+  window.EJS_pathtodata = 'emu/data/';
+  window.EJS_DEBUG_XX = true;                       // usa los archivos sin minificar que vienen en el paquete
+  window.EJS_language = 'es-ES';
+  window.EJS_color = '#e60012';
+  window.EJS_backgroundColor = '#000000';
+  window.EJS_startButtonName = 'Jugar';
+  window.EJS_disableDatabases = true;               // la ROM ya está guardada; no duplicarla
+  window.EJS_threads = false;
+  window.EJS_Buttons = {netplay: false, cheat: false};
+  const s = document.createElement('script'); s.src = 'emu/data/loader.js'; document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

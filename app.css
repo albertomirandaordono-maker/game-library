@@ -290,3 +290,9 @@ body{font-synthesis-weight:none}
 #v-library .searchrow{flex-wrap:wrap}
 #v-library .searchrow #lq{flex:1 1 100%}
 #v-library .searchrow select{flex:1 1 auto;max-width:none}
+/* Jugar (emulador) */
+.play .playbtn{display:flex;justify-content:center;font-size:17px;padding:14px;background:var(--acc);color:#fff;border-radius:14px;text-decoration:none;font-weight:700}
+.play label.btn{cursor:pointer}
+.pl-on{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;
+  background:var(--acc);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.play label.btn{display:inline-flex;align-items:center}

@@ -86,6 +86,30 @@ function spOf(g){
 }
 function spParse(u){ const m = String(u).match(/(album|playlist|track)[\/:]([A-Za-z0-9]{22})/); return m ? m[1]+'/'+m[2] : null; }
 const spEmbed = (sp, h=152) => `<iframe class="spf" src="https://open.spotify.com/embed/${sp}?utm_source=generator&theme=0" height="${h}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Banda sonora en Spotify"></iframe>`;
+// Jugar en el iPhone (NES y SNES): la ROM se guarda solo en este dispositivo
+let ROMSET = new Set();
+const canPlay = g => !!(window.ROMS && ROMS.SYS[g.p]);
+function playBox(g){
+  if(!canPlay(g)) return '';
+  const has = ROMSET.has(g.k);
+  return `<div class="box play"><h4><span>🎮 Jugar en el iPhone</span>${has?'<span class="note" id="romInfo"></span>':''}</h4>
+    ${has ? `<a class="btn playbtn" href="play.html?k=${encodeURIComponent(g.k)}">▶ Jugar</a>
+      <div class="actions" style="margin-top:8px"><label class="btn sm ghost">Cambiar ROM<input type="file" id="romIn" accept="${ROMS.SYS[g.p].ext}" hidden></label><button class="btn sm ghost" id="romDel">Quitar ROM</button></div>`
+    : `<p class="note" style="margin:0 0 8px">Elige tu archivo (${ROMS.SYS[g.p].ext.replace(/,/g,' ')}) desde la app Archivos. Se guarda solo en este iPhone, nunca se sube a internet.</p>
+      <label class="btn">Añadir ROM<input type="file" id="romIn" accept="${ROMS.SYS[g.p].ext}" hidden></label>`}
+  </div>`;
+}
+function bindPlay(g, reopen){
+  const inp = $('#romIn');
+  if(inp) inp.onchange = async () => { const f = inp.files[0]; if(!f) return;
+    if(f.size > 16*1024*1024) return toast('Ese archivo es demasiado grande para una ROM de '+pn(g.p));
+    try{ await ROMS.put(g.k, f); ROMSET.add(g.k); ROMS.persist(); toast('ROM guardada en este iPhone ✓'); reopen(); }
+    catch(e){ toast('No se pudo guardar la ROM'); } };
+  const d = $('#romDel');
+  if(d) d.onclick = async () => { if(!confirm('¿Quitar la ROM de este iPhone? Las partidas guardadas no se borran.')) return; await ROMS.del(g.k); ROMSET.delete(g.k); reopen(); };
+  const info = $('#romInfo');
+  if(info) ROMS.get(g.k).then(r => { if(r) info.textContent = `${r.name} · ${Math.max(1, Math.round(r.size/1024))} KB`; });
+}
 function ostBox(g){
   const sp = spOf(g), auto = !(S.sc[g.k]||{}).sp && MUSIC.items[g.k];
   const q = encodeURIComponent(g.t+' soundtrack');
@@ -423,7 +447,7 @@ function renderLib(){
   $('#lgrid').className = 'lgrid';
   $('#lgrid').innerHTML = list.length ? list.map(g => {
     const im = imgOf(g), ms = myScore(g.k), st = (S.sc[g.k]||{}).st;
-    return `<button class="gc" data-k="${g.k}"><div class="im">${frameHTML(g, im, `${st?`<span class="st">${esc(STATUS[st])}</span>`:''}${ms!=null?`<span class="score" style="${tierStyle(ms)}">${ms}</span>`:''}`)}</div>
+    return `<button class="gc" data-k="${g.k}"><div class="im">${frameHTML(g, im, `${st?`<span class="st">${esc(STATUS[st])}</span>`:''}${ROMSET.has(g.k)?'<span class="pl-on" aria-label="Se puede jugar">▶</span>':''}${ms!=null?`<span class="score" style="${tierStyle(ms)}">${ms}</span>`:''}`)}</div>
       <h3>${esc(g.t)}</h3><div class="meta"><span class="pl" style="--c:${pc(g.p)}">${esc(pn(g.p))}</span><span>${g.y}</span>
       ${g.m?`<span class="mc" style="background:${mcCol(g.m)}">${g.m}</span>`:''}${g.h?`<span>⏱ ${g.h} h</span>`:''}</div></button>`;
   }).join('') : `<p class="empty">Ningún juego coincide con los filtros.</p>`;
@@ -466,6 +490,7 @@ function openGame(k){
       ${g.h?`<span class="fact">⏱ ${g.h} h HLTB</span>`:''}</div>
     ${g.s?`<p class="s">${esc(g.s)}</p>`:''}
     ${shots.length?`<div class="shots">${shots.map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join('')}</div>`:''}
+    ${playBox(g)}
     ${ostBox(g)}
     ${isBl(k)?`<div class="box"><h4>Mi nota</h4><p class="note" style="margin:0">Está en tu <b>backlog</b>: lo puntuarás cuando lo juegues. Cambia su estado para poder ponerle nota.</p></div>`:`<div class="box" id="scorebox"><h4><span>Mi nota · sistema SwitchUp</span><span class="tot" id="tot">${ms??'—'}</span></h4>
       <div id="tierline" style="margin:-4px 0 8px">${t?`<span class="tier" style="background:${t[1]};color:${t[2]}">${t[0]}</span>`:'<span class="note">Mueve los deslizadores: cada categoría vale hasta 20 puntos.</span>'}</div>
@@ -482,6 +507,7 @@ function openGame(k){
 
   bindOst(k);
   const reopen = () => { const y = $('.panel').scrollTop; openSheet.cb = null; openGame(k); $('.panel').scrollTop = y; };
+  bindPlay(g, reopen);
   $('#stset').onclick = e => { const b=e.target.closest('button'); if(!b) return; const cur=S.sc[k]=S.sc[k]||{};
     cur.st = cur.st===b.dataset.s ? undefined : b.dataset.s;
     if(cur.st!=='back' && cur.bl){ delete cur.bl; S.blo = S.blo.filter(x => x!==k); }
@@ -887,6 +913,7 @@ async function init(){
     (remote.wish||[]).forEach(w => { if(!S.wish.some(x => x.id===w.id || norm(x.t)===norm(w.t))) S.wish.push(w); });
     S.cfg.seed = remote.seed; lsSet('gl-state', S);
   }
+  try{ if(window.ROMS) ROMSET = new Set(await ROMS.keys()); }catch(e){}
   buildTL(); buildLibFilters();
   setTab(lsGet('gl-tab','timeline'));
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});

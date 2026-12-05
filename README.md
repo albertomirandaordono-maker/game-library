@@ -32,6 +32,10 @@ Las notas, puntuaciones, wishlist y listas se guardan en el iPhone. En **Ajustes
 - `data/update_log.json` y `data/debug_dekudeals.txt`: registro de la última actualización, para arreglar problemas.
 - `tools/`: los scripts de actualización.
 
+## Jugar (NES y SNES)
+
+En la ficha de cada juego de NES o Super Nintendo puedes añadir tu ROM desde la app Archivos y jugar en el iPhone. La ROM se guarda solo en el dispositivo (IndexedDB) y nunca se sube al repositorio. El emulador es [EmulatorJS](https://github.com/EmulatorJS/EmulatorJS) 4.2.3 (núcleos FCEUmm y Snes9x), licencia GPL-3.0, alojado en `emu/` (ver `emu/LICENSE`).
+
 ## Créditos
 
 El dibujo del mando de Nintendo 64 del icono viene de [RetroArch assets](https://github.com/libretro/retroarch-assets) (libretro), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Se ha cambiado el color y se ha convertido en contorno.
