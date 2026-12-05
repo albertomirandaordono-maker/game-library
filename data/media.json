@@ -213,7 +213,9 @@
   "L217": 0.619,
   "L82": 0.774,
   "L1": 1.013,
-  "L141": 0.832
+  "L141": 0.832,
+  "L424": 1.437,
+  "L425": 1.441
  },
  "ov": {
   "L356": "covers/lb_L356.jpg",
@@ -256,6 +258,8 @@
   "L217": "covers/lb_L217.jpg",
   "L82": "covers/lb_L82.jpg",
   "L1": "covers/lb_L1.jpg",
-  "L141": "covers/lb_L141.jpg"
+  "L141": "covers/lb_L141.jpg",
+  "L424": "covers/lb_L424.jpg",
+  "L425": "covers/lb_L425.jpg"
  }
 }
