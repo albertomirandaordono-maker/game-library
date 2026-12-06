@@ -206,7 +206,7 @@ OpenCritic:
 How Long To Beat
 : Main Story: 23 hours
 Main + Extra: 30 hours
-Completionist: 50½ hours
+Completionist: 50 hours
 PEGI Rating: 18
 Play modes: TV, Tabletop, Handheld
 Languages: Japanese, English, Spanish, Portuguese, French, German, Italian, Russian, Korean, Chinese (Simplified), Chinese (Traditional), Polish
@@ -231,7 +231,7 @@ Switch 2
 Physical
 Unavailable
 As of
-12/5/2026 9:49 AM UTC
+12/6/2026 4:27 AM UTC
 ( Details
 )
 Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon.es at the time of purchase will apply to the purchase of this product.
