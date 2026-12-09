@@ -40,8 +40,8 @@
 <meta content='Deku Deals' name='application-name'>
 <meta content='#ffc40d' name='msapplication-TileColor'>
 <link href='/assets3/www-styles-D5a4WO-S.css' rel='stylesheet'>
-<link href='/assets/app-a935ebbf16179f5f11e542c5f91002ccca6b6c24d93ed5799a94167baeed2fad.css' rel='stylesheet'>
-<script src='/assets3/www-Cpv7Cfam.js' type='module'></script>
+<link href='/assets/app-0bbb48341d9b91dbab6094a114ccc193ffc240756c11cf217d29d6d2ce318360.css' rel='stylesheet'>
+<script src='/assets3/www-DOpyNDEH.js' type='module'></script>
 <link as='script' href='/assets/price_history-41d053687c550f0ab4cb23af1dedb096f68727e64bd09ef29080a3dcc61f7c21.js' rel='prefetch'>
 <meta content='Find the deepest discounts on Switch, Playstation, or Xbox. Get alerted for the next big sale. From physical games to digital codes, never miss a deal with Deku Deals.' name='description' property='description'>
 <meta content='Find the deepest discounts on Switch, Playstation, or Xbox. Get alerted for the next big sale. From physical games to digital codes, never miss a deal with Deku Deals.' name='og:description' property='og:description'>
