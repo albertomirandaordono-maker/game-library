@@ -39,7 +39,7 @@
 <meta content='Deku Deals' name='apple-mobile-web-app-title'>
 <meta content='Deku Deals' name='application-name'>
 <meta content='#ffc40d' name='msapplication-TileColor'>
-<link href='/assets3/www-styles-D5a4WO-S.css' rel='stylesheet'>
+<link href='/assets3/www-styles-BJP9qk0g.css' rel='stylesheet'>
 <link href='/assets/app-0bbb48341d9b91dbab6094a114ccc193ffc240756c11cf217d29d6d2ce318360.css' rel='stylesheet'>
 <script src='/assets3/www-DOpyNDEH.js' type='module'></script>
 <link as='script' href='/assets/price_history-14df182cd7701739fed5d08509d8c32b148721c782ad41cca1b2ce9d35768155.js' rel='prefetch'>
