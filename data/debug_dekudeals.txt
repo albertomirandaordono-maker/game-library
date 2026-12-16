@@ -205,7 +205,7 @@ OpenCritic:
 85
 How Long To Beat
 : Main Story: 23 hours
-Main + Extra: 30½ hours
+Main + Extra: 30 hours
 Completionist: 49½ hours
 PEGI Rating: 18
 Play modes: TV, Tabletop, Handheld
@@ -234,7 +234,7 @@ Switch 2
 Physical
 Unavailable
 As of
-12/15/2026 6:39 AM UTC
+12/16/2026 5:38 AM UTC
 ( Details
 )
 Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon.es at the time of purchase will apply to the purchase of this product.
