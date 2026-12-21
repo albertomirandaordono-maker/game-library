@@ -39,9 +39,9 @@
 <meta content='Deku Deals' name='apple-mobile-web-app-title'>
 <meta content='Deku Deals' name='application-name'>
 <meta content='#ffc40d' name='msapplication-TileColor'>
-<link href='/assets3/www-styles-SAlN2b23.css' rel='stylesheet'>
-<link href='/assets/app-0bbb48341d9b91dbab6094a114ccc193ffc240756c11cf217d29d6d2ce318360.css' rel='stylesheet'>
-<script src='/assets3/www-DOpyNDEH.js' type='module'></script>
+<link href='/assets3/www-styles-BD4UsbCw.css' rel='stylesheet'>
+<link href='/assets/app-94b740b43efb08956f79b5acf62eaf191778764d31cf3c656c96e3e1c84d53af.css' rel='stylesheet'>
+<script src='/assets3/www-B6u2MMLL.js' type='module'></script>
 <link as='script' href='/assets/price_history-14df182cd7701739fed5d08509d8c32b148721c782ad41cca1b2ce9d35768155.js' rel='prefetch'>
 <meta content='Find the deepest discounts on Switch, Playstation, or Xbox. Get alerted for the next big sale. From physical games to digital codes, never miss a deal with Deku Deals.' name='description' property='description'>
 <meta content='Find the deepest discounts on Switch, Playstation, or Xbox. Get alerted for the next big sale. From physical games to digital codes, never miss a deal with Deku Deals.' name='og:description' property='og:description'>
@@ -218,7 +218,7 @@ or
 <style>#top_banner_desktop{display:none}@media(min-width:760px){#top_banner_desktop{display:flex;min-width:728px;min-height:90px !important}}@media(min-width:1000px){#top_banner_desktop{display:flex;min-width:970px;min-height:90px !important}}</style><div id="top_banner_desktop" class='ad-unit align-items-center justify-content-center mt-2'></div><style>[data-nudge-for="top_banner_desktop"]{display:none}html.ads-blocked #top_banner_desktop{display:none !important}@media(min-width:760px){html.ads-blocked [data-nudge-for="top_banner_desktop"]{display:flex;min-height:64px;max-width:728px;margin-left:auto;margin-right:auto}}@media(min-width:1000px){html.ads-blocked [data-nudge-for="top_banner_desktop"]{display:flex;min-height:64px;max-width:970px;margin-left:auto;margin-right:auto}}</style><div class='tw:items-center tw:gap-2 tw:my-2 tw:px-3 tw:border-2 tw:border-dashed tw:border-[#3B82C4]/70 tw:dark:border-[#4ABAEB]/60' data-nudge-for='top_banner_desktop'><a class='tw:flex tw:min-w-0 tw:flex-1 tw:self-stretch tw:items-center tw:justify-center tw:gap-3' data-promo-name='supporter_cta' data-promo-slot='adblock_top_banner_desktop' href='/supporters?ref=adblock_fallback'><div class='tw:min-w-0'><span class='tw:font-bold tw:text-[#3B0D5C] tw:dark:text-white'>Ads aren’t your thing?</span> <span class='tw:hidden tw:lg:inline tw:text-[#3B0D5C]/70 tw:dark:text-white/65'>Supporters enjoy real ad-free browsing and keep Deku Deals running.</span></div><span class='tw:font-bold tw:text-sm tw:underline tw:underline-offset-2 tw:shrink-0 tw:text-[#3B82C4] tw:dark:text-[#4ABAEB]'>Become a Supporter</span></a><button aria-label='Dismiss' class='tw:shrink-0 tw:px-1 tw:text-sm tw:leading-none tw:cursor-pointer tw:appearance-none tw:border-0 tw:bg-transparent tw:text-[#3B0D5C]/40 tw:hover:text-[#3B0D5C]/80 tw:dark:text-white/40 tw:dark:hover:text-white/80' data-nudge-dismiss type='button'><span aria-hidden='true' class='fa fa-regular'>&#xf00d;</span></button></div><script>if(window.innerWidth >= 760){window.ramp.que.push(function(){ window.ramp.spaAddAds([{"type":"leaderboard_atf","selectorId":"top_banner_desktop"}]) })};</script>
 <main class='container-fluidish mb-4 pt-2 search-container'>
 <div class='search-header d-flex flex-wrap'>
-<div class='mr-2 mb-2'>
+<div class='mb-2 tw:min-w-0 tw:max-w-full mr-2'>
 <h1 class='display-5 mb-0' id='search-title'>
 Search:
 <i>Marvel&#39;s Spider-Man: Miles Morales</i>
