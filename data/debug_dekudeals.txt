@@ -206,7 +206,7 @@ OpenCritic:
 How Long To Beat
 : Main Story: 23 hours
 Main + Extra: 30½ hours
-Completionist: 50 hours
+Completionist: 49½ hours
 PEGI Rating: 18
 Play modes: TV, Tabletop, Handheld
 Languages: Japanese, English, Spanish, Portuguese, French, German, Italian, Russian, Korean, Chinese (Simplified), Chinese (Traditional), Polish
@@ -234,7 +234,7 @@ Switch 2
 Physical
 Unavailable
 As of
-12/22/2026 5:36 AM UTC
+12/23/2026 5:41 AM UTC
 ( Details
 )
 Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon.es at the time of purchase will apply to the purchase of this product.
@@ -377,6 +377,8 @@ Resident Evil Requiem
 -50%
 Lowest price ever
 Sale ends January 8
+Castlevania: Belmont's Curse
+€29,99
 Deku Deals is made by Team Deku
 Get in touch at
 hello@dekudeals.com
